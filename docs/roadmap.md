@@ -1,0 +1,11 @@
+# Local release roadmap
+
+The release is intended for a bid manager reviewing changes to a selected English-language TED notice. The reviewer owns any decision about a deadline. An amendment can also point to a changed attachment whose contents are unavailable.
+
+| Milestone | Work | Acceptance |
+| --- | --- | --- |
+| 1. Review one amendment | Establish a source-verified case. Add a structured-field comparison and a local review record. Give an investigation agent read-only tools to inspect the two notices and cite the evidence it uses. | On the first case, a reviewer can see the conflicting submission dates, distinguish the question deadline, record a decision, and reopen it. Evaluate a real agent on the case alongside the structured-field comparison. |
+| 2. Evaluate different changes | Exercise ordinary extensions, conflicting dates, lot-specific changes and unavailable information. Select unseen cases and define expected evidence before running the final evaluation. | Report missed changes, incorrect alerts, unsupported claims and abstentions. Distinguish tool-call replay from observed model behavior and identify which cases the release supports. |
+| 3. Package and demonstrate the local workflow | Provide installation instructions, a way to reproduce the included cases, and a public walkthrough of recorded results suitable for sharing. | Verify a clean installation, reopen a saved decision, and check that each walkthrough example accurately identifies its sources and execution mode. |
+
+This release covers review and evidence capture. Calendar writes, bid submission, unrestricted monitoring and unattended resolution of conflicting deadlines are outside its scope.

@@ -1,0 +1,38 @@
+{
+  "caseId": "34468-2025",
+  "lotId": "LOT-0001",
+  "attribution": {
+    "publisher": "Publications Office of the European Union",
+    "service": "Tenders Electronic Daily (TED)",
+    "termsUrl": "https://ted.europa.eu/en/legal-notice"
+  },
+  "sources": {
+    "original": {
+      "noticeId": "751779-2024",
+      "publishedOn": "2024-12-09",
+      "xmlUrl": "https://ted.europa.eu/en/notice/751779-2024/xml",
+      "sha256": "97299b8f15eea8adc7c590b14711d89fb3206f4828f78c8291c4c5d4c431ae83",
+      "structuredSubmissionDeadline": "2025-01-30T12:00:00+01:00",
+      "structuredQuestionsDeadline": "2025-01-09T23:59:59+01:00"
+    },
+    "amendment": {
+      "noticeId": "34468-2025",
+      "replacesNoticeId": "751779-2024",
+      "publishedOn": "2025-01-17",
+      "xmlUrl": "https://ted.europa.eu/en/notice/34468-2025/xml",
+      "sha256": "810b87510d93f0042c80a94302de8a297e63d05e0ccf461812eeb5f44dc97f28",
+      "structuredSubmissionDeadline": "2025-01-30T12:00:00+01:00",
+      "structuredQuestionsDeadline": "2025-01-09T23:59:59+01:00",
+      "changeDescription": {
+        "previousSubmissionDate": "2025-01-30",
+        "reportedSubmissionDeadline": "2025-02-27T12:00:00+01:00",
+        "questionsDeadlineChanged": false
+      }
+    }
+  },
+  "expectedReview": {
+    "disposition": "human_review_required",
+    "affectedDeadline": "submission",
+    "questionsDeadlineChanged": false
+  }
+}
