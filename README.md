@@ -6,7 +6,13 @@ When a buyer changes a tender, a bid manager needs to know which part of the bid
 
 ## Verify the first case
 
-Download the original and amended XML records from TED into the same directory. With Python 3, run the verifier from the repository root. For example, in PowerShell:
+Run this command from the repository root with Python 3.8 or later. The two published XML documents are included for offline verification.
+
+```sh
+python scripts/verify_case.py cases/34468-2025/sources
+```
+
+To check an independent download, save the original and amended XML records from TED into the same directory. For example, in PowerShell:
 
 ```powershell
 New-Item -ItemType Directory -Force -Path sources | Out-Null

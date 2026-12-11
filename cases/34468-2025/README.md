@@ -8,7 +8,7 @@ The deadline for requesting additional information is a separate field. Both str
 
 The [offline case record](case.json) contains selected fields from the two TED XML documents published by the Publications Office of the European Union and the SHA-256 digest of each source download. The amendment identifies the earlier notice in `ChangedNoticeIdentifier` and the lot in `ChangedSectionIdentifier`. Compare its `ChangeDescription` with `TenderSubmissionDeadlinePeriod` and `AdditionalInformationRequestPeriod`. The expected review decision is a reference for testing. [TED reuse terms](https://ted.europa.eu/en/legal-notice)
 
-Save both linked XML downloads unchanged in one directory as `751779-2024.xml` and `34468-2025.xml`. From the repository root, run the verifier with Python 3.8 or later and supply the download directory.
+The [source directory](sources/) contains byte-for-byte copies of the original and amended notices as distributed by the Publications Office of the European Union through TED. To verify either these copies or fresh downloads, keep the filenames `751779-2024.xml` and `34468-2025.xml`. From the repository root, run the verifier with Python 3.8 or later and supply the directory.
 
 ```sh
 python3 scripts/verify_case.py /path/to/downloads

@@ -1,0 +1,2 @@
+# The source manifests identify the exact bytes distributed by TED.
+cases/*/sources/*.xml -text
