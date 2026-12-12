@@ -7,7 +7,7 @@ from unittest.mock import patch
 from xml.etree import ElementTree as ET
 
 from scripts import local_model as local
-from scripts.evidence import PAGE_SIZE, NS
+from scripts.evidence import Investigation, NS, PAGE_SIZE
 
 
 SOURCES = Path(__file__).resolve().parents[1] / "cases" / "34468-2025" / "sources"
@@ -19,10 +19,53 @@ LOOKUPS = [
     "read_deadline original submission", "read_deadline amendment submission",
 ]
 FINDINGS = {
-    "submission": {"assessment": "possible_conflict", "passage": "P1"},
-    "questions": {"assessment": "unchanged", "passage": "P3"},
+    "submission": {"wording": "changed", "passage": "P1"},
+    "questions": {"wording": "unchanged", "passage": "P3"},
 }
-UNCERTAIN = {"assessment": "uncertain", "passage": "none"}
+UNCERTAIN = {"wording": "uncertain", "passage": "none"}
+
+
+class RecordedInvestigationTests(unittest.TestCase):
+    """Resolve the recorded lookups again, without asking a model to reproduce them."""
+
+    def test_published_results_resolve_against_the_reference_pair(self):
+        def recorded(method):
+            path = SOURCES.parent / f"local-{method}-run.json"
+            return json.loads(path.read_text(encoding="utf-8"))
+
+        rejected = recorded("assessment")
+        accepted = recorded("wording")
+        self.assertEqual(rejected["status"], "stopped")
+        self.assertNotIn("findings", rejected)
+        self.assertEqual(accepted["status"], "for_review")
+        self.assertEqual(rejected["trace"], accepted["trace"])
+        case = Investigation(ORIGINAL, AMENDMENT, LOT)
+        citations = {}
+        for step in accepted["trace"]:
+            result = case.call(step["tool"], step["arguments"])
+            self.assertEqual(result.get("status", "available"), step["status"])
+            self.assertEqual(result.get("citationId"), step["citationId"])
+            if step["citationId"]:
+                citations[step["citationId"]] = case.resolve(step["citationId"])
+        self.assertEqual(accepted["citations"], citations)
+        self.assertEqual(len(citations), 5)
+
+        submission = "30/01/2025 to 27/02/2025, 12:00:00 CET"
+        questions = "NO change to Deadline for requesting additional information"
+        for name, wording, assessment, phrase in [
+            ("submission", "changed", "possible_conflict", submission),
+            ("questions", "unchanged", "unchanged", questions),
+        ]:
+            finding = accepted["findings"][name]
+            self.assertEqual(finding["wording"], wording)
+            self.assertEqual(finding["structuredComparison"], "unchanged")
+            self.assertEqual(finding["assessment"], assessment)
+            for role in ("original", "amendment"):
+                field = citations[finding[role]]
+                self.assertEqual((field["source"], field["deadline"]), (role, name))
+            self.assertIn(phrase, finding["excerpt"])
+            self.assertNotIn("28/02/2025", finding["excerpt"])
+            self.assertIn(finding["excerpt"], citations[finding["passage"]]["quote"])
 
 
 def response(reply, finish="stop"):
@@ -79,8 +122,15 @@ class LocalModelTests(unittest.TestCase):
         self.assertNotIn("read_change 1", second["actions"])
         self.assertEqual(list(second["evidence"]), ["read_change 1"])
         self.assertEqual(self.payload(-1)["actions"], [])
-        self.assertIn("27/02/2025", report["findings"]["submission"]["excerpt"])
-        self.assertIn("NO change", report["findings"]["questions"]["excerpt"])
+        self.assertNotIn("possible_conflict", str(self.server.request.call_args_list[-1]))
+        submission = report["findings"]["submission"]
+        questions = report["findings"]["questions"]
+        self.assertEqual(submission["wording"], "changed")
+        self.assertEqual(submission["structuredComparison"], "unchanged")
+        self.assertEqual(submission["assessment"], "possible_conflict")
+        self.assertEqual(questions["assessment"], "unchanged")
+        self.assertIn("27/02/2025", submission["excerpt"])
+        self.assertIn("NO change", questions["excerpt"])
         self.assertEqual(len(report["citations"]), 5)
 
     def test_can_inspect_metadata_and_abstain_without_findings(self):
@@ -112,23 +162,43 @@ class LocalModelTests(unittest.TestCase):
             report["findings"]["submission"]["passage"], report["trace"][-1]["citationId"],
         )
 
-    def test_conflict_with_field_comparison_names_the_deadline_and_withholds_all_findings(self):
-        for name in ("submission", "questions"):
-            with self.subTest(deadline=name):
-                bad = dict(FINDINGS[name], assessment="changed")
-                report = self.run_replies(LOOKUPS, {**FINDINGS, name: bad})
-                self.assertEqual(report["status"], "stopped")
-                self.assertEqual(
-                    report["reason"],
-                    f"{name.capitalize()} assessment disagrees with the structured deadlines",
-                )
-                self.assertNotIn("findings", report)
-                self.assertNotIn("citations", report)
+    def test_same_wording_against_two_changed_fields_moves_the_conflict_to_questions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "amendment.xml"
+            tree = ET.parse(AMENDMENT)
+            for name, date in [
+                ("TenderSubmissionDeadlinePeriod", "2025-02-27+01:00"),
+                ("AdditionalInformationRequestPeriod", "2025-01-16+01:00"),
+            ]:
+                tree.find(f".//cac:{name}/cbc:EndDate", NS).text = date
+            tree.write(path)
+            report = self.run_replies(LOOKUPS, FINDINGS, path)
+        self.assertEqual(report["status"], "for_review")
+        self.assertEqual(report["findings"]["submission"]["assessment"], "changed")
+        questions = report["findings"]["questions"]
+        self.assertEqual(questions["structuredComparison"], "changed")
+        self.assertEqual(questions["wording"], "unchanged")
+        self.assertEqual(questions["assessment"], "possible_conflict")
+
+    def test_wording_alone_cannot_replace_an_unavailable_timestamp(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "amendment.xml"
+            tree = ET.parse(AMENDMENT)
+            tree.find(".//cac:TenderSubmissionDeadlinePeriod/cbc:EndDate", NS).text = ""
+            tree.write(path)
+            invalid = self.run_replies(LOOKUPS, FINDINGS, path)
+            partial = self.run_replies(LOOKUPS, dict(FINDINGS, submission=UNCERTAIN), path)
+        self.assertEqual(invalid["status"], "stopped")
+        self.assertEqual(partial["status"], "partial")
+        self.assertIsNone(partial["findings"]["submission"])
 
     def test_unavailable_calls_or_fabricated_findings_stop_without_retry(self):
+        forbidden = {"wording": "possible_conflict", "passage": "P1"}
         for actions, final in [
             ([], {"action": "save_decision"}), ([], {"action": "read_change 2"}),
             (LOOKUPS[:1], {"action": LOOKUPS[0]}), (LOOKUPS[:3], FINDINGS),
+            (LOOKUPS, dict(FINDINGS, submission={"assessment": "changed", "passage": "P1"})),
+            (LOOKUPS, dict(FINDINGS, submission=forbidden)),
             (LOOKUPS, dict(FINDINGS, submission=dict(FINDINGS["submission"], passage="P99"))),
             (LOOKUPS, dict(FINDINGS, note="untrusted")),
         ]:

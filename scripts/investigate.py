@@ -27,8 +27,9 @@ Do not choose an authoritative deadline or record a decision."""
 
 
 def _check_finding(case, deadline, finding):
-    keys = {"assessment", "original", "amendment", "passage", "excerpt"}
-    if not isinstance(finding, dict) or finding.keys() != keys:
+    keys = {"original", "amendment", "passage", "excerpt"}
+    formats = (keys | {"assessment"}, keys | {"wording"})
+    if not isinstance(finding, dict) or finding.keys() not in formats:
         raise ValueError("Invalid finding format")
     evidence = {}
     for role in ("original", "amendment"):
@@ -47,8 +48,16 @@ def _check_finding(case, deadline, finding):
     before = datetime.fromisoformat(evidence["original"]["end"])
     after = datetime.fromisoformat(evidence["amendment"]["end"])
     comparison = "unchanged" if before == after else "changed"
-    if finding["assessment"] not in (comparison, "possible_conflict"):
-        raise ValueError(f"{deadline.capitalize()} assessment disagrees with the structured deadlines")
+    if "wording" in finding:
+        # A text-only claim and an assessment of both sources have different meanings.
+        if finding["wording"] not in ("changed", "unchanged"):
+            raise ValueError(f"Invalid {deadline} wording")
+        assessment = comparison if finding["wording"] == comparison else "possible_conflict"
+        finding = {**finding, "assessment": assessment}
+    elif finding["assessment"] not in (comparison, "possible_conflict"):
+        raise ValueError(
+            f"{deadline.capitalize()} assessment disagrees with the structured deadlines"
+        )
     citations = {finding[role]: item for role, item in evidence.items()}
     return {**finding, "structuredComparison": comparison}, citations
 
@@ -132,12 +141,14 @@ def investigate(original, amendment, lot_id, choose, *, max_turns=MAX_TURNS, max
 
 
 def print_report(report, title):
+    turns, calls = report["turns"], report["toolCalls"]
     print(
         f"{title} | {report['lotId']} | "
-        f"{report['turns']} turns | {report['toolCalls']} tool calls"
+        f"{turns} {'turn' if turns == 1 else 'turns'} | "
+        f"{calls} {'tool call' if calls == 1 else 'tool calls'}"
     )
     if report["status"] == "stopped":
-        print(f"Stopped: {report['reason']}")
+        print(f"Stopped: {report['reason'].replace('_', ' ')}")
         return
     for deadline, finding in report["findings"].items():
         if finding is None:
@@ -145,6 +156,11 @@ def print_report(report, title):
             continue
         assessment = finding["assessment"].replace("_", " ").capitalize()
         print(f"\n{deadline.capitalize()} | {assessment}")
+        if "wording" in finding:
+            print(
+                f"  Fields: {finding['structuredComparison']} | "
+                f"Model reads text as: {finding['wording']}"
+            )
         for role in ("original", "amendment"):
             field = report["citations"][finding[role]]
             print(f"  {role.capitalize():10} TED {field['noticeId']}  {field['end']}")

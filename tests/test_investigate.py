@@ -140,6 +140,25 @@ class InvestigationTests(unittest.TestCase):
                 self.assertNotIn("findings", result)
                 self.assertNotIn("citations", result)
 
+    def test_direct_assessments_still_require_agreement_with_the_fields(self):
+        for name in ("submission", "questions"):
+            with self.subTest(deadline=name):
+                actions = copy.deepcopy(self.actions)
+                finding = actions[-1]["findings"][name]
+                finding["assessment"] = "changed"
+                result = run_actions(actions)
+                self.assertEqual(result["status"], "stopped")
+                self.assertEqual(
+                    result["reason"],
+                    f"{name.capitalize()} assessment disagrees with the structured deadlines",
+                )
+                self.assertNotIn("findings", result)
+                finding["wording"] = "changed"
+                self.assertEqual(run_actions(actions)["status"], "stopped")
+                del finding["assessment"]
+                finding["wording"] = "possible_conflict"
+                self.assertEqual(run_actions(actions)["status"], "stopped")
+
     def test_reusing_an_id_without_requesting_it_in_this_run_fails(self):
         self.assertEqual(replay()["status"], "for_review")
         result = run_actions(self.actions[:3] + self.actions[4:])

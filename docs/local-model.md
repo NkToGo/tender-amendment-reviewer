@@ -1,6 +1,6 @@
 # Investigate with a local model
 
-The model chooses which evidence to request, assesses the two deadlines separately and selects a supporting quote for each. The application opens the selected notices and checks each proposed finding. Only a reviewer can [save a decision](../README.md#save-and-reopen-a-decision).
+The model chooses which evidence to request, interprets the buyer's wording for each deadline and selects supporting quotes. Python compares the timestamps and flags disagreements between the fields and the wording. Only a reviewer can [save a decision](../README.md#save-and-reopen-a-decision).
 
 ## Run the reference case
 
@@ -24,11 +24,15 @@ Stop the server after use. The client sends evidence to `127.0.0.1` on port 1876
 
 - [The adapter](../scripts/local_model.py) offers unused read-only lookups and abstention. Only the next unread text page is offered. Each request includes the selected lot and evidence from earlier calls. The model gets no files, reference answers, comparison output, scripted actions or review history.
 - The model chooses the lookups and their order. After the last page and at least one pair of fields it can report, including a partial finding. The host asks for a final answer when lookups are exhausted. The model can abstain on either deadline.
-- The adapter labels excerpts in reading order, splitting only on line breaks and spaced dashes. The model selects a label and an assessment. The host expands the label into the exact excerpt and page citation, attaches the retrieved field IDs for that deadline and applies the [investigation checks](investigation.md#how-the-application-checks-a-response). Review the full passage to check meaning. A valid citation alone cannot establish that an assessment is correct.
+- The adapter labels excerpts in reading order, splitting only on line breaks and spaced dashes. The model selects a label and describes the wording as `changed`, `unchanged` or `uncertain`. The host expands the label into the exact excerpt and page citation, attaches the retrieved field IDs for that deadline and applies the [investigation checks](investigation.md#how-the-application-checks-a-response).
+- Python compares the two timestamps as instants. If the model's reading and the fields disagree about whether the deadline moved, the result is `possible_conflict`. A `changed` result means both indicate a change. The program does not check whether a date written in prose matches the new timestamp exactly. Read the full cited passage before acting.
 
 ## Reference evaluation protocol
 
-Use the [verified notice pair](../cases/34468-2025/README.md) for lot LOT-0001. This is one known development case. Compare the [structured fields](../README.md#compare-the-structured-deadlines) to **one** local investigation on the same files. No retries or substitutions. Keep failures, partial answers and abstentions in the results. Preflight checks of sources, server health and model identity generate no answers.
+Use the [verified notice pair](../cases/34468-2025/README.md) for lot LOT-0001. This is one known development case. Compare the [structured fields](../README.md#compare-the-structured-deadlines) with two distinct approaches, each limited to **one** investigation. No retries or substitutions. Keep failures, partial answers and abstentions in the results. Preflight checks of sources, server health and model identity generate no answers.
+
+1. In the first investigation, the model was responsible for both reading the text and judging its agreement with the fields. Revision `9506ae9` preserves this method with an improved error message.
+2. The second investigation was designed after observing the first failure. The model interprets the wording. Python determines agreement with the fields. Keep the same model, notices, tools, evidence menu, limits and scoring criteria. Require the model to identify a change to submission and no change to questions, each with the correct supporting quote. Report the two outcomes separately.
 
 A pass requires `for_review`, the correct field citations from both notices for both deadlines, and both of these findings, checked against the buyer's text.
 
@@ -41,15 +45,25 @@ Record the order of the tools, outcome, number of requests, server-reported prom
 
 Each of at most nine turns allows one model request. The host permits eight tool calls. Each request uses temperature 0, seed 42, a 6,400-byte request limit and a 256-token generation limit. The server uses an 8,192-token context without context shifting. The client caps response bodies at 32,768 bytes, limits socket inactivity to 45 seconds and rejects new requests or answers after 180 seconds. This is an acceptance deadline. It does not kill a running server. A stopped run exits with status 1. Count all attempted requests even when a response has no usable token counts.
 
-## Observed result
+## Observed results
 
-**Failed the reference check.** The [recorded investigation](../cases/34468-2025/local-assessment-run.json) stopped at validation. No findings reached the reviewer. The reviewer can still [inspect the source text and save a decision](../README.md#review-a-tender-lot).
+The two investigations used the same public notices. A bid manager should [check the cited evidence](../README.md#review-a-tender-lot) and confirm the submission deadline with the buyer before changing the bid calendar.
 
-| Method | Submission | Questions |
-| --- | --- | --- |
-| Structured fields only | Unchanged, 30 January in both notices. Missed the extension in the text. | Unchanged, 9 January in both notices. |
-| Local model, one attempt | No accepted finding | No accepted finding |
+| Method | Submission | Questions | Outcome |
+| --- | --- | --- | --- |
+| Structured fields only | Unchanged, 30 January in both notices | Unchanged, 9 January in both notices | Missed the extension in the text |
+| [Direct model assessment](../cases/34468-2025/local-assessment-run.json) | No accepted finding | No accepted finding | Failed validation |
+| [Model reads wording, Python compares fields](../cases/34468-2025/local-wording-run.json) | Possible conflict, 30 January versus 27 February | Unchanged, 9 January | Passed the reference check |
 
-The model inspected the notices, read submission and questions in the original, read the same two fields in the amendment and retrieved the entire change description. All six lookups succeeded. The two structured pairs each contain equal timestamps. The model returned `changed` for at least one of them, so the host rejected the report. The trace did not identify which deadline triggered the rejection. Subsequent diagnostics name the affected deadline without publishing rejected findings.
+In both runs the model inspected the notices, read submission and questions in the original, read the same two fields in the amendment and retrieved the entire change description. All six lookups succeeded in the same order.
 
-The run used seven requests, 3,143 prompt tokens and 113 completion tokens in 1.844 seconds on a laptop RTX 5070 with the CUDA 12 llama.cpp build `59b7165`. This is a single observation on a known case. There is no estimate of performance on unseen amendments. The automated tests use simulated responses and do not rerun inference.
+**First investigation.** Both pairs of timestamps were equal. The model returned `changed` as its overall assessment for at least one of them, so the host rejected the report. The original trace did not identify which deadline triggered the rejection.
+
+**Second investigation.** The model identified the four-week extension to noon on 27 February and the explicit statement that the question deadline stayed in place. It selected the relevant excerpts for both, excluding the opening date of 28 February. The host linked them to the published change page and four field citations. It flagged only submission for confirmation.
+
+| Investigation | Requests | Prompt tokens | Completion tokens | Time excluding model load |
+| --- | ---: | ---: | ---: | ---: |
+| Direct assessment | 7 | 3,143 | 113 | 1.844 s |
+| Wording and field comparison | 7 | 3,158 | 115 | 1.891 s |
+
+These are individual observations on a laptop RTX 5070 with CUDA 12 and llama.cpp build `59b7165`. Neither run estimates performance on unseen amendments. The automated tests exercise simulated responses and check the recorded evidence against the source files without rerunning inference.

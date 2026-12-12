@@ -19,7 +19,12 @@ Use the [local review command](../README.md#review-a-tender-lot) to record a hum
 
 The host calls [`investigate`](../scripts/investigate.py) with the two XML paths, the lot ID and a `choose(request)` function. On each turn that function receives the task, lot, [tool definitions](evidence.md), remaining limits and a copy of prior calls and results. Its response is either one tool request or a final report. The host dispatches only the three read-only tools. The scripted example supplies responses in order. The [local model](local-model.md) chooses the next action based on earlier results.
 
-Each deadline requires a separate finding or an explicit `null` to abstain. A finding needs a citation for each notice's matching deadline and an exact excerpt from a cited change page. The host resolves the IDs against evidence retrieved in that run, checks that all change pages were retrieved and compares the two timestamps as instants. A claim of `changed` or `unchanged` must match that comparison. A `possible_conflict` flags a discrepancy for human review.
+Each deadline requires a separate finding or an explicit `null` to abstain. A finding needs a citation for each notice's matching deadline and an exact excerpt from a cited change page. The host resolves the IDs against evidence retrieved in that run, checks that all change pages were retrieved and compares the two timestamps as instants.
+
+A finding must supply exactly one of two interpretations.
+
+- A direct `assessment` of `changed` or `unchanged` must match the fields. The scripted example also allows `possible_conflict` to flag a discrepancy for human review.
+- The local model reports only the `wording` of the change description. The host compares that reading with the fields and sets the assessment to `possible_conflict` if they disagree about whether the deadline moved. Missing evidence cannot support a finding.
 
 An exact excerpt can still be misleading out of context. Read the full cited passage before relying on the proposed interpretation. In the JSON output, use the finding’s `passage` ID to look up its full `quote` under `citations`.
 
