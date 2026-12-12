@@ -1,0 +1,184 @@
+import http.client
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+from xml.etree import ElementTree as ET
+
+from scripts import local_model as local
+from scripts.evidence import PAGE_SIZE, NS
+
+
+SOURCES = Path(__file__).resolve().parents[1] / "cases" / "34468-2025" / "sources"
+ORIGINAL = SOURCES / "751779-2024.xml"
+AMENDMENT = SOURCES / "34468-2025.xml"
+LOT = "LOT-0001"
+LOOKUPS = [
+    "read_change 1", "read_deadline amendment questions", "read_deadline original questions",
+    "read_deadline original submission", "read_deadline amendment submission",
+]
+FINDINGS = {
+    "submission": {"assessment": "possible_conflict", "passage": "P1"},
+    "questions": {"assessment": "unchanged", "passage": "P3"},
+}
+UNCERTAIN = {"assessment": "uncertain", "passage": "none"}
+
+
+def response(reply, finish="stop"):
+    content = reply if isinstance(reply, str) else json.dumps(reply)
+    return json.dumps({
+        "model": local.MODEL,
+        "choices": [{
+            "finish_reason": finish,
+            "message": {"role": "assistant", "content": content},
+        }],
+        "usage": {"prompt_tokens": 123, "completion_tokens": 20},
+    }).encode()
+
+
+class LocalModelTests(unittest.TestCase):
+    def setUp(self):
+        connection = patch("scripts.local_model.http.client.HTTPConnection")
+        self.addCleanup(connection.stop)
+        self.connect = connection.start()
+        self.server = self.connect.return_value
+        self.http = self.server.getresponse.return_value
+        self.http.status = 200
+
+    def run_replies(self, actions, final, amendment=AMENDMENT):
+        replies = [response({"action": action}) for action in actions]
+        self.http.read.side_effect = replies + [response(final)]
+        return local.run_local(ORIGINAL, amendment, LOT)
+
+    def payload(self, turn):
+        method, path, body, headers = self.server.request.call_args_list[turn].args
+        self.assertEqual((method, path), ("POST", "/v1/chat/completions"))
+        self.assertEqual(headers, {"Content-Type": "application/json"})
+        self.assertLessEqual(len(body), local.MAX_REQUEST_BYTES)
+        data = json.loads(body)
+        self.assertEqual(data["max_tokens"], 256)
+        self.assertEqual(data["response_format"]["type"], "json_schema")
+        self.assertNotIn("case.json", str(data))
+        self.assertNotIn("scripted", str(data))
+        return json.loads(data["messages"][1]["content"])
+
+    def test_only_requested_evidence_is_visible_and_selected_quotes_are_resolved(self):
+        with patch("sqlite3.connect", side_effect=AssertionError), \
+                patch.object(Path, "read_text", side_effect=AssertionError):
+            report = self.run_replies(LOOKUPS, FINDINGS)
+        self.connect.assert_called_with("127.0.0.1", local.PORT, timeout=45)
+        self.assertEqual(report["mode"], "local_model")
+        self.assertEqual(report["status"], "for_review")
+        self.assertEqual((report["requests"], report["toolCalls"]), (6, 5))
+        self.assertEqual(len(report["usage"]), 6)
+        self.assertEqual(self.server.close.call_count, 6)
+        self.assertEqual(self.payload(0)["evidence"], {})
+        self.assertNotIn("27/02/2025", str(self.server.request.call_args_list[0]))
+        second = self.payload(1)
+        self.assertNotIn("read_change 1", second["actions"])
+        self.assertEqual(list(second["evidence"]), ["read_change 1"])
+        self.assertEqual(self.payload(-1)["actions"], [])
+        self.assertIn("27/02/2025", report["findings"]["submission"]["excerpt"])
+        self.assertIn("NO change", report["findings"]["questions"]["excerpt"])
+        self.assertEqual(len(report["citations"]), 5)
+
+    def test_can_inspect_metadata_and_abstain_without_findings(self):
+        report = self.run_replies(["inspect_notices"], {"action": "abstain"})
+        self.assertEqual(report["status"], "abstained")
+        self.assertEqual(self.payload(1)["evidence"]["inspect_notices"]["changePages"], 1)
+
+    def test_partial_report_keeps_only_the_supported_deadline(self):
+        report = self.run_replies(LOOKUPS[:3], dict(FINDINGS, submission=UNCERTAIN))
+        self.assertEqual(report["status"], "partial")
+        self.assertIsNone(report["findings"]["submission"])
+        self.assertEqual(len(report["citations"]), 3)
+
+    def test_next_page_is_offered_and_bound_to_its_own_citation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "amendment.xml"
+            tree = ET.parse(AMENDMENT)
+            change = tree.find(".//efac:Change/efbc:ChangeDescription", NS)
+            change.text = "X" * PAGE_SIZE + change.text
+            tree.write(path)
+            report = self.run_replies(LOOKUPS + ["read_change 2"], {
+                "submission": dict(FINDINGS["submission"], passage="P2"),
+                "questions": dict(FINDINGS["questions"], passage="P4"),
+            }, path)
+        self.assertEqual(report["status"], "for_review")
+        self.assertNotIn("read_change 2", self.payload(0)["actions"])
+        self.assertIn("read_change 2", self.payload(1)["actions"])
+        self.assertEqual(
+            report["findings"]["submission"]["passage"], report["trace"][-1]["citationId"],
+        )
+
+    def test_conflict_with_field_comparison_names_the_deadline_and_withholds_all_findings(self):
+        for name in ("submission", "questions"):
+            with self.subTest(deadline=name):
+                bad = dict(FINDINGS[name], assessment="changed")
+                report = self.run_replies(LOOKUPS, {**FINDINGS, name: bad})
+                self.assertEqual(report["status"], "stopped")
+                self.assertEqual(
+                    report["reason"],
+                    f"{name.capitalize()} assessment disagrees with the structured deadlines",
+                )
+                self.assertNotIn("findings", report)
+                self.assertNotIn("citations", report)
+
+    def test_unavailable_calls_or_fabricated_findings_stop_without_retry(self):
+        for actions, final in [
+            ([], {"action": "save_decision"}), ([], {"action": "read_change 2"}),
+            (LOOKUPS[:1], {"action": LOOKUPS[0]}), (LOOKUPS[:3], FINDINGS),
+            (LOOKUPS, dict(FINDINGS, submission=dict(FINDINGS["submission"], passage="P99"))),
+            (LOOKUPS, dict(FINDINGS, note="untrusted")),
+        ]:
+            with self.subTest(final=final):
+                report = self.run_replies(actions, final)
+                self.assertEqual(report["status"], "stopped")
+                self.assertNotIn("findings", report)
+                self.assertEqual(report["requests"], len(actions) + 1)
+
+    def test_fail_closed_on_invalid_or_truncated_response(self):
+        for raw in [
+            b"invalid", b"[]", b"x" * (local.MAX_RESPONSE_BYTES + 1),
+            response({"action": "abstain"}, finish="length"),
+            response('{"action":"abstain","action":"abstain"}'),
+            response({"action": "abstain"}).replace(local.MODEL.encode(), b"wrong"),
+        ]:
+            with self.subTest(size=len(raw)):
+                self.http.read.return_value = raw
+                report = local.run_local(ORIGINAL, AMENDMENT, LOT)
+                self.assertEqual(report["reason"], "invalid_response")
+                self.assertEqual(report["requests"], 1)
+                self.assertEqual(report["toolCalls"], 0)
+
+    def test_redirect_is_never_followed(self):
+        self.http.status = 307
+        report = local.run_local(ORIGINAL, AMENDMENT, LOT)
+        self.assertEqual(report["reason"], "http_error")
+        self.assertEqual(self.connect.call_count, 1)
+        self.http.read.assert_not_called()
+
+    def test_connection_errors_do_not_echo_response_data(self):
+        self.server.getresponse.side_effect = http.client.BadStatusLine("untrusted")
+        report = local.run_local(ORIGINAL, AMENDMENT, LOT)
+        self.assertEqual(report["reason"], "connection_error")
+        self.assertNotIn("untrusted", str(report))
+        self.server.close.assert_called_once()
+
+    def test_oversized_request_and_exhausted_budget_make_no_dispatch(self):
+        model = local.LocalModel(local.PORT)
+        with self.assertRaises(ValueError):
+            model.complete("x" * local.MAX_REQUEST_BYTES, {}, {})
+        model.requests = local.MAX_TURNS
+        with self.assertRaises(ValueError):
+            model.complete("task", {}, {})
+        self.connect.assert_not_called()
+
+    def test_late_answer_is_counted_but_not_accepted(self):
+        with patch.object(local.time, "monotonic", side_effect=[0, 170, 181, 181]):
+            report = self.run_replies([], {"action": "inspect_notices"})
+        self.connect.assert_called_once_with("127.0.0.1", local.PORT, timeout=10)
+        self.assertEqual(report["reason"], "time_limit")
+        self.assertEqual(len(report["usage"]), 1)
+        self.assertEqual(report["toolCalls"], 0)

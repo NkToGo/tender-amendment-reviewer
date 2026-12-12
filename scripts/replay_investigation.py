@@ -6,9 +6,9 @@ import sys
 from pathlib import Path
 
 if __package__:
-    from .investigate import MAX_CALLS, MAX_TURNS, investigate
+    from .investigate import MAX_CALLS, MAX_TURNS, investigate, print_report
 else:
-    from investigate import MAX_CALLS, MAX_TURNS, investigate
+    from investigate import MAX_CALLS, MAX_TURNS, investigate, print_report
 
 
 CASE = Path(__file__).resolve().parents[1] / "cases" / "34468-2025"
@@ -28,29 +28,6 @@ def replay(max_turns=MAX_TURNS, max_calls=MAX_CALLS):
     return {"mode": "scripted_replay", **report}
 
 
-def print_report(report):
-    print(
-        f"Scripted replay (no model) | {report['lotId']} | "
-        f"{report['turns']} turns | {report['toolCalls']} tool calls"
-    )
-    if report["status"] == "stopped":
-        print(f"Stopped: {report['reason']}")
-        return
-    for deadline, finding in report["findings"].items():
-        if finding is None:
-            print(f"\n{deadline.capitalize()} | Insufficient evidence")
-            continue
-        assessment = finding["assessment"].replace("_", " ").capitalize()
-        print(f"\n{deadline.capitalize()} | {assessment}")
-        for role in ("original", "amendment"):
-            field = report["citations"][finding[role]]
-            print(f"  {role.capitalize():10} TED {field['noticeId']}  {field['end']}")
-        passage = report["citations"][finding["passage"]]
-        print(f"  TED {passage['noticeId']}  {passage['location']}")
-        print(f'  "{finding["excerpt"]}"')
-    print("\nA reviewer must confirm the dates. No decision was saved.")
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--max-turns", type=int, default=MAX_TURNS, choices=range(1, MAX_TURNS + 1))
@@ -65,7 +42,7 @@ def main():
     if args.json:
         print(json.dumps(report, indent=2))
     else:
-        print_report(report)
+        print_report(report, "Scripted replay (no model)")
     return 1 if report["status"] == "stopped" else 0
 
 

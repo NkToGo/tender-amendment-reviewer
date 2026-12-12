@@ -10,6 +10,8 @@ python scripts/replay_investigation.py
 
 The [scripted replay](docs/investigation.md) shows why a team should confirm the submission date while keeping the question deadline separate. The tool choices and proposed findings are hand-authored. The program runs each lookup on the published XML and checks the citations. No model runs in this walkthrough.
 
+**[See the local model result](docs/local-model.md#observed-result)** for the same tender. The model retrieved the relevant evidence, but the application rejected its assessment. Use the manual review below to check the dates.
+
 ## Review a tender lot
 
 To review the evidence yourself and optionally save a decision, use Python with its standard SQLite module.
@@ -77,4 +79,4 @@ Verification runs offline against those downloads. It checks the source fingerpr
 
 ## Release scope
 
-The local workflow covers English-language TED amendments. The investigation loop runs offline with scripted responses. Integration and evaluation with a model are pending. The [release roadmap](docs/roadmap.md) describes the milestones and acceptance checks.
+The local workflow covers English-language TED amendments. The manual review and scripted example run with Python alone. The optional [local model command](docs/local-model.md) needs a separate inference server. The [release roadmap](docs/roadmap.md) describes the milestones and acceptance checks.

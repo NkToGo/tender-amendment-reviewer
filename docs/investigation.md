@@ -17,7 +17,7 @@ Use the [local review command](../README.md#review-a-tender-lot) to record a hum
 
 ## How the application checks a response
 
-The host calls [`investigate`](../scripts/investigate.py) with the two XML paths, the lot ID and a `choose(request)` function. On each turn that function receives the task, lot, [tool definitions](evidence.md), remaining limits and a copy of prior calls and results. Its response is either one tool request or a final report. The host dispatches only the three read-only tools. The scripted example supplies responses in order. A model adapter can choose the next action based on the results.
+The host calls [`investigate`](../scripts/investigate.py) with the two XML paths, the lot ID and a `choose(request)` function. On each turn that function receives the task, lot, [tool definitions](evidence.md), remaining limits and a copy of prior calls and results. Its response is either one tool request or a final report. The host dispatches only the three read-only tools. The scripted example supplies responses in order. The [local model](local-model.md) chooses the next action based on earlier results.
 
 Each deadline requires a separate finding or an explicit `null` to abstain. A finding needs a citation for each notice's matching deadline and an exact excerpt from a cited change page. The host resolves the IDs against evidence retrieved in that run, checks that all change pages were retrieved and compares the two timestamps as instants. A claim of `changed` or `unchanged` must match that comparison. A `possible_conflict` flags a discrepancy for human review.
 
@@ -25,7 +25,7 @@ An exact excerpt can still be misleading out of context. Read the full cited pas
 
 ## Limits and outcomes
 
-The host allows at most nine turns and eight evidence calls. Each turn allows one tool request or a final response. A final response can still arrive after the eighth call. These are execution limits. A live model would also need separate token, time and spending limits.
+The host allows at most nine turns and eight evidence calls. Each turn allows one tool request or a final response. A final response can still arrive after the eighth call. The [local model adapter](local-model.md#reference-evaluation-protocol) also limits request sizes, output tokens and time.
 
 - `for_review` means both findings passed the checks. `partial` means one deadline remains unresolved. `abstained` means neither has a finding.
 - `stopped` preserves the reason and tool trace without presenting any findings. Invalid actions, missing citations, unread pages, failed requests and exhausted limits stop the run. There are no automatic retries.

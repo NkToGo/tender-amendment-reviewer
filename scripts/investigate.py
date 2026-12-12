@@ -48,7 +48,7 @@ def _check_finding(case, deadline, finding):
     after = datetime.fromisoformat(evidence["amendment"]["end"])
     comparison = "unchanged" if before == after else "changed"
     if finding["assessment"] not in (comparison, "possible_conflict"):
-        raise ValueError("Assessment disagrees with the structured deadlines")
+        raise ValueError(f"{deadline.capitalize()} assessment disagrees with the structured deadlines")
     citations = {finding[role]: item for role, item in evidence.items()}
     return {**finding, "structuredComparison": comparison}, citations
 
@@ -129,3 +129,26 @@ def investigate(original, amendment, lot_id, choose, *, max_turns=MAX_TURNS, max
             "citationId": result.get("citationId"),
         })
     return {**report, "reason": "Turn limit reached"}
+
+
+def print_report(report, title):
+    print(
+        f"{title} | {report['lotId']} | "
+        f"{report['turns']} turns | {report['toolCalls']} tool calls"
+    )
+    if report["status"] == "stopped":
+        print(f"Stopped: {report['reason']}")
+        return
+    for deadline, finding in report["findings"].items():
+        if finding is None:
+            print(f"\n{deadline.capitalize()} | Insufficient evidence")
+            continue
+        assessment = finding["assessment"].replace("_", " ").capitalize()
+        print(f"\n{deadline.capitalize()} | {assessment}")
+        for role in ("original", "amendment"):
+            field = report["citations"][finding[role]]
+            print(f"  {role.capitalize():10} TED {field['noticeId']}  {field['end']}")
+        passage = report["citations"][finding["passage"]]
+        print(f"  TED {passage['noticeId']}  {passage['location']}")
+        print(f'  "{finding["excerpt"]}"')
+    print("\nA reviewer must confirm the dates. No decision was saved.")

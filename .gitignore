@@ -6,3 +6,4 @@ __pycache__/
 /sources/
 reviews.sqlite3
 reviews.sqlite3-*
+*.gguf

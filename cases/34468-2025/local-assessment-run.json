@@ -1,0 +1,93 @@
+{
+  "mode": "local_model",
+  "model": "tender-local",
+  "requests": 7,
+  "usage": [
+    {
+      "prompt_tokens": 201,
+      "completion_tokens": 9
+    },
+    {
+      "prompt_tokens": 393,
+      "completion_tokens": 11
+    },
+    {
+      "prompt_tokens": 420,
+      "completion_tokens": 11
+    },
+    {
+      "prompt_tokens": 447,
+      "completion_tokens": 11
+    },
+    {
+      "prompt_tokens": 474,
+      "completion_tokens": 11
+    },
+    {
+      "prompt_tokens": 501,
+      "completion_tokens": 10
+    },
+    {
+      "prompt_tokens": 707,
+      "completion_tokens": 50
+    }
+  ],
+  "elapsedSeconds": 1.844,
+  "lotId": "LOT-0001",
+  "status": "stopped",
+  "turns": 7,
+  "toolCalls": 6,
+  "trace": [
+    {
+      "tool": "inspect_notices",
+      "arguments": {},
+      "status": "available",
+      "citationId": null
+    },
+    {
+      "tool": "read_deadline",
+      "arguments": {
+        "source": "original",
+        "deadline": "submission"
+      },
+      "status": "available",
+      "citationId": "59ca7c20a8b017e7b35d"
+    },
+    {
+      "tool": "read_deadline",
+      "arguments": {
+        "source": "original",
+        "deadline": "questions"
+      },
+      "status": "available",
+      "citationId": "b46fc0dedc91c840d75b"
+    },
+    {
+      "tool": "read_deadline",
+      "arguments": {
+        "source": "amendment",
+        "deadline": "submission"
+      },
+      "status": "available",
+      "citationId": "2fa6d46425c7f9816a5b"
+    },
+    {
+      "tool": "read_deadline",
+      "arguments": {
+        "source": "amendment",
+        "deadline": "questions"
+      },
+      "status": "available",
+      "citationId": "f3c6dab3d609162bd73c"
+    },
+    {
+      "tool": "read_change",
+      "arguments": {
+        "page": 1
+      },
+      "status": "available",
+      "citationId": "413edb61d86ee85581a9"
+    }
+  ],
+  "reason": "Assessment disagrees with the structured deadlines"
+}
