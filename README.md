@@ -2,17 +2,35 @@
 
 When a buyer changes a tender, a bid manager needs to know which part of the bid to revisit. This project starts with a published amendment where the submission deadline in the change description disagrees with the deadline in the notice's structured data.
 
-**[Inspect the first case](cases/34468-2025/README.md)** or compare the two published notices offline with Python 3.8 or later. The review application and its investigation agent are in development.
+**[Inspect the first case](cases/34468-2025/README.md)** or review it offline from the repository root with Python 3.8 or later and its standard SQLite module.
+
+## Review a tender lot
+
+```sh
+python scripts/review.py cases/34468-2025/sources/751779-2024.xml cases/34468-2025/sources/34468-2025.xml --lot LOT-0001
+```
+
+Look at the submission dates. Both fields say **30 January 2025**, but the buyer's change description gives **27 February 2025**. The question deadline stays at **9 January 2025**. The command displays English descriptions of changes linked explicitly to this lot. A person still needs to interpret the text and check any wider changes or attachments.
+
+### Save and reopen a decision
+
+1. Add `--record` to the command. Enter your name or initials and select **Submission** or **Questions**.
+2. Choose **Needs confirmation**, **Change confirmed** or **No change**. For this case, select **Submission** and **Needs confirmation**, then enter a follow-up such as “Ask the buyer which submission date applies.”
+3. Confirm with `y` to save. Run the original command again without `--record` to see the evidence and decision history. Each save adds a dated entry so earlier decisions remain visible.
+
+Keep both XML files. The review matches the lot, publication numbers and SHA-256 hashes of both documents. You can rename the files. If the same publication numbers appear with different file contents, the command warns about the other version and keeps its decisions separate.
+
+The default database is `.tender-amendment-reviewer/reviews.sqlite3` under your home directory. Use `--state-dir DIRECTORY` on both commands to choose a different location. The database holds reviewer names, reasons, decisions, UTC timestamps and source identifiers. Protect it as local business data. Reviewer names are self-reported. The command makes no calendar changes.
 
 ## Compare the structured deadlines
 
-From the repository root, run the comparison for the lot you want to review.
+To see what the structured fields alone reveal, run the comparison for the same lot.
 
 ```sh
 python scripts/compare_deadlines.py cases/34468-2025/sources/751779-2024.xml cases/34468-2025/sources/34468-2025.xml --lot LOT-0001
 ```
 
-In this example, both structured fields stay the same. The submission field still says **30 January 2025**, even though the amendment text gives **27 February 2025**. The question deadline stays at **9 January 2025**. The comparison reads only the XML deadline fields. Check the change description before acting on the result.
+Both deadlines appear unchanged in this comparison. The four-week extension appears only in the change description.
 
 Pass the original TED XML file first and the amendment second. The amendment must reference the original by publication number. Both notices must belong to the same procedure and identify the selected lot exactly once. Add `--json` for a report with both publication numbers, SHA-256 hashes of the source files, and the deadlines before and after the amendment.
 
@@ -20,7 +38,7 @@ The comparison uses the end date and time for each period. Times that represent 
 
 ## Verify the first case
 
-Run the source verifier and comparison tests from the repository root. The verifier checks the included downloads against the recorded case, including the text of the amendment.
+Run the source verifier and tests from the repository root. The verifier checks the included downloads against the recorded case, including the text of the amendment. The review tests use temporary databases.
 
 ```sh
 python scripts/verify_case.py cases/34468-2025/sources
@@ -41,4 +59,4 @@ Verification runs offline against those downloads. It checks the source fingerpr
 
 ## Release scope
 
-The planned local release covers English-language TED amendments. A bid manager should be able to open a notice pair, inspect the evidence behind a finding, and save a review decision. The [release roadmap](docs/roadmap.md) describes the milestones and acceptance checks.
+The local workflow covers English-language TED amendments. The planned investigation agent and its evaluation are still pending. The [release roadmap](docs/roadmap.md) describes the milestones and acceptance checks.

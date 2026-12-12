@@ -4,3 +4,5 @@
 __pycache__/
 .venv/
 /sources/
+reviews.sqlite3
+reviews.sqlite3-*

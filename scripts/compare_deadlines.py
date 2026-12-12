@@ -98,8 +98,13 @@ def compare_period(original, amendment, period):
 
 
 def compare_deadlines(original_path, amendment_path, lot_id):
-    original, original_id = read_notice(original_path)
-    amendment, amendment_id = read_notice(amendment_path)
+    return compare_notices(read_notice(original_path), read_notice(amendment_path), lot_id)
+
+
+def compare_notices(original_notice, amendment_notice, lot_id):
+    """Compare already loaded notices so a review can display the same source bytes."""
+    original, original_id = original_notice
+    amendment, amendment_id = amendment_notice
     if original_id["noticeId"] == amendment_id["noticeId"]:
         raise ValueError("The two notices have the same publication number")
     previous = required_text(amendment, ".//efac:Changes/efbc:ChangedNoticeIdentifier")
