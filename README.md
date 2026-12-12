@@ -2,9 +2,17 @@
 
 When a buyer changes a tender, a bid manager needs to know which part of the bid to revisit. This project starts with a published amendment where the submission deadline in the change description disagrees with the deadline in the notice's structured data.
 
-**[Inspect the first case](cases/34468-2025/README.md)** or review it offline from the repository root with Python 3.8 or later and its standard SQLite module.
+**[Inspect the first case](cases/34468-2025/README.md)** or try the offline walkthrough from the repository root with Python 3.8 or later.
+
+```sh
+python scripts/replay_investigation.py
+```
+
+The [scripted replay](docs/investigation.md) shows why a team should confirm the submission date while keeping the question deadline separate. The tool choices and proposed findings are hand-authored. The program runs each lookup on the published XML and checks the citations. No model runs in this walkthrough.
 
 ## Review a tender lot
+
+To review the evidence yourself and optionally save a decision, use Python with its standard SQLite module.
 
 ```sh
 python scripts/review.py cases/34468-2025/sources/751779-2024.xml cases/34468-2025/sources/34468-2025.xml --lot LOT-0001
@@ -69,4 +77,4 @@ Verification runs offline against those downloads. It checks the source fingerpr
 
 ## Release scope
 
-The local workflow covers English-language TED amendments. The planned investigation agent and its evaluation are still pending. The [release roadmap](docs/roadmap.md) describes the milestones and acceptance checks.
+The local workflow covers English-language TED amendments. The investigation loop runs offline with scripted responses. Integration and evaluation with a model are pending. The [release roadmap](docs/roadmap.md) describes the milestones and acceptance checks.

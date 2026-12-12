@@ -1,0 +1,26 @@
+[
+  {"tool": "inspect_notices", "arguments": {}},
+  {"tool": "read_deadline", "arguments": {"source": "original", "deadline": "submission"}},
+  {"tool": "read_deadline", "arguments": {"source": "amendment", "deadline": "submission"}},
+  {"tool": "read_change", "arguments": {"page": 1}},
+  {"tool": "read_deadline", "arguments": {"source": "original", "deadline": "questions"}},
+  {"tool": "read_deadline", "arguments": {"source": "amendment", "deadline": "questions"}},
+  {
+    "findings": {
+      "submission": {
+        "assessment": "possible_conflict",
+        "original": "59ca7c20a8b017e7b35d",
+        "amendment": "2fa6d46425c7f9816a5b",
+        "passage": "413edb61d86ee85581a9",
+        "excerpt": "The Deadline for receipt of tenders has been extended by 4 weeks (from 30/01/2025 to 27/02/2025, 12:00:00 CET)"
+      },
+      "questions": {
+        "assessment": "unchanged",
+        "original": "b46fc0dedc91c840d75b",
+        "amendment": "f3c6dab3d609162bd73c",
+        "passage": "413edb61d86ee85581a9",
+        "excerpt": "NO change to Deadline for requesting additional information"
+      }
+    }
+  }
+]
