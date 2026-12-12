@@ -36,6 +36,16 @@ Pass the original TED XML file first and the amendment second. The amendment mus
 
 The comparison uses the end date and time for each period. Times that represent the same instant count as `unchanged`, even when their UTC offsets differ. Different instants count as `changed`. Each time needs whole seconds and an explicit UTC offset or `Z`. An offset on the date must agree with the time. Missing, ambiguous or unsupported values make that deadline `unavailable`. The other deadline can still be compared.
 
+## Trace a date to its source
+
+The [read-only evidence tools](docs/evidence.md) return individual deadlines and passages with source references. To see the buyer's wording about the extension, run this offline lookup.
+
+```sh
+python scripts/evidence.py cases/34468-2025/sources/751779-2024.xml cases/34468-2025/sources/34468-2025.xml --lot LOT-0001 read_change 1
+```
+
+Replace `read_change 1` with `read_deadline amendment submission` to see the conflicting field. These commands exercise the tools directly. A reviewer still decides which date to use.
+
 ## Verify the first case
 
 Run the source verifier and tests from the repository root. The verifier checks the included downloads against the recorded case, including the text of the amendment. The review tests use temporary databases.

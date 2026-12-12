@@ -15,5 +15,5 @@ jobs:
           persist-credentials: false
       - name: Verify the recorded deadlines against the source documents
         run: python3 scripts/verify_case.py cases/34468-2025/sources
-      - name: Test the deadline comparison and local review workflow
+      - name: Test deadline comparison, evidence tools and local review
         run: python3 -m unittest discover -s tests -v

@@ -8,21 +8,17 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 if __package__:
-    from .compare_deadlines import NS, compare_notices, print_report, read_notice
+    from .compare_deadlines import compare_notices, print_report, read_notice
+    from .evidence import change_passages
 else:
-    from compare_deadlines import NS, compare_notices, print_report, read_notice
+    from compare_deadlines import compare_notices, print_report, read_notice
+    from evidence import change_passages
 
 
 def change_descriptions(amendment, lot):
     """Return English text only when the change explicitly references the selected lot."""
-    for change in amendment.findall(".//efac:Changes/efac:Change", NS):
-        sections = change.findall("efac:ChangedSection/efbc:ChangedSectionIdentifier", NS)
-        if not any((section.text or "").strip() == lot for section in sections):
-            continue
-        for field in change.findall("efbc:ChangeDescription[@languageID='ENG']", NS):
-            text = " ".join((field.text or "").split())
-            if text:
-                yield text
+    for _, text in change_passages(amendment, lot):
+        yield " ".join(text.split())
 
 
 def show_evidence(report, amendment):
