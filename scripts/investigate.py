@@ -1,5 +1,6 @@
 """Run a bounded, read-only investigation with a caller-supplied decision function."""
 
+import re
 from copy import deepcopy
 from datetime import datetime
 
@@ -141,6 +142,46 @@ def investigate(original, amendment, lot_id, choose, *, max_turns=MAX_TURNS, max
     return {**report, "reason": "Turn limit reached"}
 
 
+# Require an explicit reference to the relevant deadline in the selected excerpt.
+# A topic match cannot establish whether the buyer changed the date.
+_LIMIT = r"(?:deadlines?|time limits?|closing (?:dates?|times?)|cut[- ]?offs?)"
+_BIDS = r"(?:tenders?|bids?|offers?|proposals?)"
+_QUESTIONS = r"(?:questions?|clarifications?|clarification requests?|additional information)"
+_REQUESTS = rf"(?:requests? for )?{_QUESTIONS}"
+_REFERENCES = {
+    "submission": re.compile(
+        rf"\b(?:(?:submission|{_BIDS}) {_LIMIT}|"
+        rf"{_LIMIT} for (?:the )?(?:(?:receipt|submission) of |submitting ){_BIDS}|"
+        rf"{_BIDS} (?:must|shall) be (?:received|submitted) by)\b", re.I,
+    ),
+    "questions": re.compile(
+        rf"\b(?:{_REQUESTS} (?:submission )?{_LIMIT}|"
+        rf"submission {_LIMIT} for {_REQUESTS}|"
+        rf"{_LIMIT} for (?:the )?(?:(?:receipt|submission) of |submitting |requesting |"
+        rf"asking )?{_REQUESTS}|"
+        rf"{_REQUESTS} (?:must|shall) be (?:received|submitted|sent) by)\b", re.I,
+    ),
+}
+
+
+def screen_for_review(report):
+    """Keep proposals with no recognizable deadline reference for audit only."""
+    withheld = {}
+    for name, finding in report.get("findings", {}).items():
+        if finding is None:
+            continue
+        excerpt = " ".join(finding["excerpt"].split())
+        if name == "submission":
+            # A "question submission deadline" refers only to questions.
+            excerpt = _REFERENCES["questions"].sub(" ", excerpt)
+        if not _REFERENCES[name].search(excerpt):
+            withheld[name] = finding
+    if not withheld:
+        return report
+    findings = {name: None if name in withheld else report["findings"][name] for name in DEADLINES}
+    return {**report, "status": "manual_review", "findings": findings, "withheld": withheld}
+
+
 def print_report(report, title):
     turns, calls = report["turns"], report["toolCalls"]
     print(
@@ -152,16 +193,21 @@ def print_report(report, title):
         print(f"Stopped: {report['reason'].replace('_', ' ')}")
         return
     for deadline, finding in report["findings"].items():
-        if finding is None:
+        if deadline in report.get("withheld", {}):
+            finding = report["withheld"][deadline]
+            print(f"\n{deadline.capitalize()} | Manual review required")
+            print("  The cited excerpt has no recognized reference to this deadline.")
+        elif finding is None:
             print(f"\n{deadline.capitalize()} | Insufficient evidence")
             continue
-        assessment = finding["assessment"].replace("_", " ").capitalize()
-        print(f"\n{deadline.capitalize()} | {assessment}")
-        if "wording" in finding:
-            print(
-                f"  Fields: {finding['structuredComparison']} | "
-                f"Model reads text as: {finding['wording']}"
-            )
+        else:
+            assessment = finding["assessment"].replace("_", " ").capitalize()
+            print(f"\n{deadline.capitalize()} | {assessment}")
+            if "wording" in finding:
+                print(
+                    f"  Fields: {finding['structuredComparison']} | "
+                    f"Model reads text as: {finding['wording']}"
+                )
         for role in ("original", "amendment"):
             field = report["citations"][finding[role]]
             print(f"  {role.capitalize():10} TED {field['noticeId']}  {field['end']}")

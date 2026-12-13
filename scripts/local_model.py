@@ -9,9 +9,9 @@ import time
 from pathlib import Path
 
 if __package__:
-    from .investigate import DEADLINES, MAX_TURNS, investigate, print_report
+    from .investigate import DEADLINES, MAX_TURNS, investigate, print_report, screen_for_review
 else:
-    from investigate import DEADLINES, MAX_TURNS, investigate, print_report
+    from investigate import DEADLINES, MAX_TURNS, investigate, print_report, screen_for_review
 
 
 MODEL = "tender-local"
@@ -251,7 +251,7 @@ def run_local(original, amendment, lot_id, port=PORT):
         "mode": "local_model", "task": "interpret_wording", "model": MODEL,
         "responseSchema": RESPONSE_SCHEMA, "requests": model.requests,
         "usage": model.usage, "elapsedSeconds": round(time.monotonic() - model.start, 3),
-        **report,
+        **screen_for_review(report),
     }
 
 

@@ -51,7 +51,7 @@ def replay_lookups(row, run):
             raise ValueError(f"Lookup {index + 1} does not match the selected source pair and lot")
         if "quote" in result:
             pages.add(step["arguments"]["page"])
-    if run["status"] in ("partial", "for_review"):
+    if run["status"] in ("partial", "for_review", "manual_review"):
         if len(pages) != case.call("inspect_notices", {})["changePages"]:
             raise ValueError("Incomplete change text in reported investigation")
     return case
@@ -106,6 +106,8 @@ def score_review(row, run):
     case = replay_lookups(row, run)
     stopped = run["status"] == "stopped"
     findings = run.get("findings")
+    if "withheld" in run and run["status"] != "manual_review":
+        raise ValueError("Withheld proposals require manual review")
     if stopped:
         if ("findings" in run or "citations" in run
                 or not isinstance(run.get("reason"), str) or not run["reason"].strip()):
@@ -114,9 +116,19 @@ def score_review(row, run):
         if (not isinstance(findings, dict) or set(findings) != set(DEADLINES)
                 or not isinstance(run["citations"], dict)):
             raise ValueError("Expected both deadline entries and a citation table")
-        count = sum(value is not None for value in findings.values())
-        if run["status"] != ("abstained", "partial", "for_review")[count]:
-            raise ValueError("Status does not match findings")
+        if run["status"] == "manual_review":
+            # Score the model's original proposals, including claims hidden by the host.
+            withheld = run.get("withheld")
+            if (not isinstance(withheld, dict) or not withheld
+                    or any(name not in findings or findings[name] is not None
+                           or not isinstance(proposal, dict)
+                           for name, proposal in withheld.items())):
+                raise ValueError("Invalid withheld proposals")
+            findings = {**findings, **withheld}
+        else:
+            count = sum(value is not None for value in findings.values())
+            if run["status"] != ("abstained", "partial", "for_review")[count]:
+                raise ValueError("Status does not match findings")
         if run["turns"] != run["toolCalls"] + 1:
             raise ValueError("Missing final turn")
 
@@ -139,6 +151,8 @@ def score_review(row, run):
             "expected": expected, "fields": row["structured"][name], "actual": actual,
             "outcome": outcome, "reason": reason,
         }
+        if name in run.get("withheld", {}):
+            decisions[name]["withheldByHost"] = True
     return {
         "original": row["original"], "amendment": row["amendment"], "lotId": row["lotId"],
         "status": run["status"], "stopReason": run["reason"] if stopped else None,
@@ -269,6 +283,8 @@ def print_report(report):
                 actual = "-" if item["stopReason"] else result["actual"]
                 print(f"    {name.capitalize():12} {result['fields']:13} "
                       f"{result['expected']:19} {actual:19} {result['outcome']}")
+                if result.get("withheldByHost"):
+                    print("      Application withheld this proposal for manual review.")
                 if result["reason"]:
                     print(f"      {result['reason']}")
             if item["stopReason"]:

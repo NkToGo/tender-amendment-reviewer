@@ -12,7 +12,7 @@ The [scripted replay](docs/investigation.md) shows why a team should confirm the
 
 **[Compare the two recorded local model runs](docs/local-model.md#observed-results)** on the same tender. The first assessment failed validation. When the model read the buyer's wording and Python compared the timestamps, the reviewer flagged the submission conflict and kept the question deadline unchanged. This result covers one known case.
 
-The reviewer passed [three of four additional lot reviews](docs/evaluation.md#four-additional-lot-reviews) in each of two trials. Both the reviewer and the fields alone caught both extensions. On a technical annex, the first trial stopped. The [second trial](docs/evaluation.md#second-trial-on-the-same-four-lots) produced two unsupported claims that deadlines were unchanged. A change to specifications alone says nothing about either deadline.
+The reviewer passed [three of four additional lot reviews](docs/evaluation.md#four-additional-lot-reviews) in each of two trials. Both the reviewer and the fields alone caught both extensions. On a technical annex, the first trial stopped. The [second trial](docs/evaluation.md#second-trial-on-the-same-four-lots) produced two unsupported claims that deadlines were unchanged. [Replaying that result](docs/evaluation.md#check-the-annex-offline) through the current application sends both claims to manual review.
 
 To [score all recordings](docs/evaluation.md#score-the-recordings) against the published evidence, run the command below. It works offline and needs no model server.
 

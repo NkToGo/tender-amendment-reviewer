@@ -84,6 +84,22 @@ The second trial used revision `10ef071`, the same model, runtime, source files,
 
 The second batch used 28 of 36 permitted requests, 24 read-only lookups, 11,988 prompt tokens and 417 completion tokens. In table order the reviews took 1.656, 1.656, 1.688 and 1.094 seconds, excluding loading. Both batches concern the same known examples. Neither tests generalization to unseen procedures.
 
+### Check the annex offline
+
+After the second trial, the local client added a [check for explicit deadline references](local-model.md#checking-the-selected-excerpt). Run this Python snippet from the repository root to see what the reviewer would receive for the recorded annex claims. It reads a saved response and makes no model requests.
+
+```python
+import json
+from pathlib import Path
+from scripts.investigate import print_report, screen_for_review
+
+batch = json.loads(Path("cases/development/local-wording-v2-batch.json").read_bytes())
+annex = next(item for item in batch if item["lotId"] == "LOT-0003")
+print_report(screen_for_review(annex["report"]), "Recorded response, current checks")
+```
+
+Both deadlines show **Manual review required**. The notice gives matching timestamps and refers to a revised technical annex. Obtain the annex to assess the change. The offline check left the other three results and the first case's submission conflict intact. These observations concern saved responses. The score for the second trial remains three of four.
+
 ### Score a supplied batch
 
 Use `python scripts/score_evaluation.py --batch FILE --json` with a JSON list. Each entry supplies the amendment, the selected lot and the complete saved report. For example, the following Python snippet creates a batch from the existing wording recording without running the model.
@@ -110,6 +126,8 @@ with tempfile.TemporaryDirectory() as folder:
 Keep one attempt per amendment and lot in each batch. Use separate files for different methods, models, response schema versions and execution modes (`local_model`, `scripted_replay` or `simulated`). Keep earlier unversioned reports separate from versioned ones. A supplied report declares its origin. Replaying a trace cannot authenticate the model or prove that inference occurred. Use the same XML files as the development set because citation IDs depend on their exact bytes.
 
 The command exits with status 1 for invalid inputs such as a duplicate review, a mismatched lookup trace or an inconsistent status. It never silently drops a failed attempt. A valid report that scored poorly or stopped still produces scores and exits with status 0. Inspect `metrics` for performance and `matchedBaseline` for field-only results on those same reviews. A zero denominator appears as `n/a` in text and a `null` rate in JSON.
+
+For `manual_review` reports the scorer includes the model's original proposals from `withheld`. The application cannot earn the model abstention credit by hiding a claim. Use the report's `findings` for the proposals that reached the reviewer.
 
 ## How to score a result
 

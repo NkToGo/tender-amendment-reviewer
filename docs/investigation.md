@@ -32,7 +32,8 @@ An exact excerpt can still be misleading out of context. Read the full cited pas
 
 The host allows at most nine turns and eight evidence calls. Each turn allows one tool request or a final response. A final response can still arrive after the eighth call. The [local model adapter](local-model.md#reference-evaluation-protocol) also limits request sizes, output tokens and time.
 
-- `for_review` means both findings passed the checks. `partial` means one deadline remains unresolved. `abstained` means neither has a finding.
+- `for_review` means both findings passed the checks. `partial` means the model withheld judgment on one deadline. `abstained` means it withheld judgment on both.
+- `manual_review` means the [local client's excerpt check](local-model.md#checking-the-selected-excerpt) withheld at least one proposal. Inspect the cited evidence before acting. Any independent finding remains visible.
 - `stopped` preserves the reason and tool trace without presenting any findings. Invalid actions, missing citations, unread pages, failed requests and exhausted limits stop the run. There are no automatic retries.
 
 To exercise the stop condition, run `python scripts/replay_investigation.py --max-calls 3`. The fourth request is blocked before dispatch and the command exits with status 1.

@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from scripts.investigate import investigate
+from scripts.investigate import investigate, screen_for_review
 from scripts.replay_investigation import replay
 from scripts.score_evaluation import evaluate, score_batch
 from scripts.verify_evaluation import EXTRACTS, MANIFEST, load, verify
@@ -151,6 +151,36 @@ class ScoringTests(unittest.TestCase):
                         patch.object(score_evaluation, "load", side_effect=altered), \
                         self.assertRaisesRegex(ValueError, "complete"):
                     evaluate()
+
+    def test_screening_recorded_outputs_does_not_award_abstention_credit(self):
+        batch = load(EXTRACTS.parent / "local-wording-v2-batch.json")
+        original = copy.deepcopy(batch)
+        screened = [dict(item, report=screen_for_review(item["report"])) for item in batch]
+        self.assertEqual(batch, original)
+        self.assertEqual(screened[:2], batch[:2])
+        self.assertEqual(screened[3], batch[3])
+        self.assertEqual(screened[2]["report"]["status"], "manual_review")
+        self.assertEqual(screened[2]["report"]["withheld"], batch[2]["report"]["findings"])
+        scored = score_batch(self.rows, screened)
+        self.assertEqual(scored["metrics"], score_batch(self.rows, batch)["metrics"])
+        for decision in scored["reviews"][2]["decisions"].values():
+            self.assertTrue(decision["withheldByHost"])
+            self.assertEqual(decision["outcome"], "unsupported")
+        reference = screen_for_review(self.record)
+        self.assertEqual(reference["status"], "for_review")
+        self.assertEqual(reference["findings"]["submission"]["assessment"], "possible_conflict")
+
+    def test_withheld_proposals_cannot_be_hidden_in_an_abstention_or_double_counted(self):
+        item = load(EXTRACTS.parent / "local-wording-v2-batch.json")[2]
+        report = screen_for_review(item["report"])
+        for bad in [
+            dict(report, status="abstained"), dict(report, withheld={}),
+            dict(report, withheld={"submission": None}),
+            dict(report, withheld={"wrong": {}}),
+            dict(report, findings=item["report"]["findings"]),
+        ]:
+            with self.assertRaisesRegex(ValueError, "withheld|Withheld"):
+                score_batch(self.rows, [dict(item, report=bad)])
 
     def test_partial_and_abstained_reviews_can_pass(self):
         runs = [

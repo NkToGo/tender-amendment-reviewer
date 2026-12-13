@@ -31,6 +31,14 @@ The current client identifies its response format with `responseSchema: 2` in JS
 
 The recordings below and the [first four-lot trial](evaluation.md#four-additional-lot-reviews) predate this change. In the [second trial](evaluation.md#second-trial-on-the-same-four-lots), all four reports passed format checks. One report cited unrelated material for both deadlines.
 
+## Checking the selected excerpt
+
+After the model responds, the client looks for a recognizable English reference to the relevant deadline in each selected excerpt. For example, “time limit for receipt of bids” refers to submission and “deadline for requesting clarifications” refers to questions. An opening date alone supports neither. The check uses the selected excerpt, even when another sentence on the page mentions a deadline.
+
+When the check fails, the command shows **Manual review required**, the timestamps and the quoted evidence. JSON reports use `manual_review` and set that deadline's entry in `findings` to `null`. The original proposal remains under `withheld` for audit and scoring. An independent finding for the other deadline stays visible.
+
+This check can miss unfamiliar wording and cannot tell whether the passage actually confirms the model's reading. Review the full source before deciding. The [offline example](evaluation.md#check-the-annex-offline) uses the recorded annex response. All recorded trials predate this check.
+
 ## Reference evaluation protocol
 
 Use the [verified notice pair](../cases/34468-2025/README.md) for lot LOT-0001. This is one known development case. Compare the [structured fields](../README.md#compare-the-structured-deadlines) with two distinct approaches, each limited to **one** investigation. No retries or substitutions. Keep failures, partial answers and abstentions in the results. Preflight checks of sources, server health and model identity generate no answers.

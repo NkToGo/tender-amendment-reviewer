@@ -1,7 +1,9 @@
 import http.client
+import io
 import json
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from itertools import product
 from pathlib import Path
 from unittest.mock import patch
@@ -14,6 +16,7 @@ from scripts.evidence import Investigation, NS, PAGE_SIZE
 SOURCES = Path(__file__).resolve().parents[1] / "cases" / "34468-2025" / "sources"
 ORIGINAL = SOURCES / "751779-2024.xml"
 AMENDMENT = SOURCES / "34468-2025.xml"
+DEVELOPMENT = SOURCES.parents[1] / "development"
 LOT = "LOT-0001"
 LOOKUPS = [
     "read_change 1", "read_deadline amendment questions", "read_deadline original questions",
@@ -108,7 +111,7 @@ class LocalModelTests(unittest.TestCase):
         return json.loads(data["messages"][1]["content"])
 
     def test_annex_reply_offers_only_consistent_claims_or_abstentions(self):
-        extracts = SOURCES.parents[1] / "development" / "extracts"
+        extracts = DEVELOPMENT / "extracts"
         actions = ["inspect_notices", *LOOKUPS[1:], "read_change 1"]
         responses = [response({"action": name}) for name in actions]
         self.http.read.side_effect = responses + [
@@ -136,6 +139,59 @@ class LocalModelTests(unittest.TestCase):
                     properties["wording"]["enum"], properties["passage"]["enum"],
                 ))
             self.assertEqual(choices, allowed)
+
+    def test_annex_claims_are_withheld_with_their_evidence_and_no_extra_request(self):
+        extracts = DEVELOPMENT / "extracts"
+        claim = {"wording": "unchanged", "passage": "P1"}
+        actions = ["inspect_notices", *LOOKUPS[1:], "read_change 1"]
+        self.http.read.side_effect = [
+            *[response({"action": action}) for action in actions],
+            response({"submission": claim, "questions": claim}),
+        ]
+        report = local.run_local(
+            extracts / "17175-2025.xml", extracts / "138130-2025.xml", "LOT-0003",
+        )
+        self.assertEqual(report["status"], "manual_review")
+        self.assertEqual(report["findings"], {"submission": None, "questions": None})
+        self.assertEqual(self.server.request.call_count, 7)
+        recorded = json.loads((DEVELOPMENT / "local-wording-v2-batch.json").read_bytes())
+        self.assertEqual(report["withheld"], recorded[2]["report"]["findings"])
+        self.assertEqual(report["citations"], recorded[2]["report"]["citations"])
+        output = io.StringIO()
+        with redirect_stdout(output):
+            local.print_report(report, "Simulated")
+        self.assertEqual(output.getvalue().count("Manual review required"), 2)
+        self.assertIn("TECHNICAL SPECIFICATIONS", output.getvalue())
+        self.assertNotIn("unchanged", output.getvalue().lower())
+
+    def test_irrelevant_quote_does_not_hide_an_independent_supported_conflict(self):
+        for key in ("P1", "P2"):
+            with self.subTest(passage=key):
+                reply = dict(FINDINGS, questions={"wording": "unchanged", "passage": key})
+                report = self.run_replies(LOOKUPS, reply)
+                self.assertEqual(report["status"], "manual_review")
+                self.assertEqual(report["findings"]["submission"]["assessment"], "possible_conflict")
+                self.assertIsNone(report["findings"]["questions"])
+                self.assertEqual(set(report["withheld"]), {"questions"})
+
+    def test_reference_check_recognizes_each_topic_separately(self):
+        for excerpt, expected in [
+            ("Time limit for receipt of bids is extended.", {"submission"}),
+            ("TENDERS must be\nsubmitted by Friday.", {"submission"}),
+            ("Deadline for submission of questions is unchanged.", {"questions"}),
+            ("Question submission deadline is tomorrow.", {"questions"}),
+            ("Submission deadline for clarification requests", {"questions"}),
+            ("Questions shall be received by noon.", {"questions"}),
+            ("Deadline for requesting additional information", {"questions"}),
+            ("Bid deadline and clarification cut-off moved.", {"submission", "questions"}),
+            ("Deadline for delivery of samples is unchanged.", set()),
+            ("Tender opening date is now Friday.", set()),
+            ("The deadline has changed.", set()),
+        ]:
+            with self.subTest(excerpt=excerpt):
+                findings = {k: {"excerpt": excerpt} for k in ("submission", "questions")}
+                screened = local.screen_for_review({"findings": findings})
+                self.assertEqual({k for k, v in screened["findings"].items() if v}, expected)
 
     def test_invalid_combinations_stop_with_specific_codes_without_echoing_content(self):
         for wording, passage, reason in [
