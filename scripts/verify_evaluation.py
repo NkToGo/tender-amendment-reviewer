@@ -111,9 +111,10 @@ def verify_review(row, notices):
         if not phrase or not any(phrase in text for text in passages):
             raise ValueError(f"{label} missing {name} evidence")
     return {
-        "amendment": row["amendment"], "lotId": lot,
+        "original": row["original"], "amendment": row["amendment"], "lotId": lot,
         "structured": {name: fields[name]["status"] for name in PERIODS},
         "expected": {name: row[name]["expected"] for name in PERIODS},
+        "evidence": {name: row[name]["evidence"] for name in PERIODS},
         "review": row["review"],
     }
 

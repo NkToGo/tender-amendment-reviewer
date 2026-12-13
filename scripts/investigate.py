@@ -26,7 +26,8 @@ Use null for a finding when evidence or remaining calls are insufficient.
 Do not choose an authoritative deadline or record a decision."""
 
 
-def _check_finding(case, deadline, finding):
+def check_finding(case, deadline, finding):
+    """Validate a proposed finding against citations issued by this investigation."""
     keys = {"original", "amendment", "passage", "excerpt"}
     formats = (keys | {"assessment"}, keys | {"wording"})
     if not isinstance(finding, dict) or finding.keys() not in formats:
@@ -69,7 +70,7 @@ def _finish(case, findings, history):
     citations = {}
     for deadline in DEADLINES:
         if findings[deadline] is not None:
-            checked[deadline], sources = _check_finding(case, deadline, findings[deadline])
+            checked[deadline], sources = check_finding(case, deadline, findings[deadline])
             citations.update(sources)
 
     status = "abstained"

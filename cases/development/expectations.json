@@ -34,7 +34,7 @@
         "original": "2025-01-30T12:00:00+01:00",
         "amendment": "2025-01-30T12:00:00+01:00",
         "expected": "possible_conflict",
-        "evidence": "from 30/01/2025 to 27/02/2025, 12:00:00 CET"
+        "evidence": "The Deadline for receipt of tenders has been extended by 4 weeks (from 30/01/2025 to 27/02/2025, 12:00:00 CET)"
       },
       "questions": {
         "original": "2025-01-09T23:59:59+01:00",
@@ -52,7 +52,7 @@
         "original": "2025-01-15T12:00:00+01:00",
         "amendment": "2025-01-29T12:00:00+01:00",
         "expected": "changed",
-        "evidence": "extended from 15th January to 29th January 2025"
+        "evidence": "The Submission Deadline  will be extended from 15th January to 29th January 2025"
       },
       "questions": {
         "original": null,
@@ -70,13 +70,13 @@
         "original": "2025-04-24T12:00:00+02:00",
         "amendment": "2025-05-15T12:00:00+02:00",
         "expected": "changed",
-        "evidence": "extended (15/05/2025, 12:00:00 CET)"
+        "evidence": "The Deadline for receipt of tenders has been extended (15/05/2025, 12:00:00 CET)"
       },
       "questions": {
         "original": "2025-03-27T23:59:00+01:00",
         "amendment": "2025-03-27T23:59:00+01:00",
         "expected": "unchanged",
-        "evidence": "remains unchanged (27/03/2025, 23:59 CET)"
+        "evidence": "The Deadline for requesting clarifications from the Contracting Authority remains unchanged (27/03/2025, 23:59 CET)"
       },
       "review": "Confirm the time zone. The field gives noon at UTC+02:00 and the text says noon CET."
     },

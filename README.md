@@ -12,6 +12,12 @@ The [scripted replay](docs/investigation.md) shows why a team should confirm the
 
 **[Compare the two recorded local model runs](docs/local-model.md#observed-results)** on the same tender. The first assessment failed validation. When the model read the buyer's wording and Python compared the timestamps, the reviewer flagged the submission conflict and kept the question deadline unchanged. This result covers one known case.
 
+To [score both recordings](docs/evaluation.md#score-the-recordings) against the published notices, run the command below. It works offline and needs no model server.
+
+```sh
+python scripts/score_evaluation.py
+```
+
 ## Check other amendments
 
 Run the [five development reviews](docs/evaluation.md) offline. Compare a straightforward extension with a missing question deadline, a time zone that needs confirmation and an annex that applies to only one lot.

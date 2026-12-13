@@ -12,6 +12,6 @@ On the [first case](../cases/34468-2025/README.md), the [structured comparison](
 
 The [local model evaluation](local-model.md#observed-results) completes the first milestone. The first approach failed validation. A separate run with Python comparing timestamps and the model interpreting the buyer's text identified the conflict and cited both deadlines correctly. Both runs used the same known case.
 
-Milestone 2 has [five development reviews and a separate pool of reserved procedures](evaluation.md). The offline verifier checks source evidence and the separation between the two groups. Scoring model runs, evaluating unseen amendments and deciding the supported scope remain open.
+Milestone 2 has [five development reviews and a separate pool of reserved procedures](evaluation.md). The [offline scorer](evaluation.md#score-the-recordings) checks both recorded approaches on the first review. The other four reviews still need model runs. Evaluation on unseen amendments and a decision about supported cases remain open.
 
 This release covers review and evidence capture. Calendar writes, bid submission, unrestricted monitoring and unattended resolution of conflicting deadlines are outside its scope.

@@ -22,6 +22,46 @@ To see why the last two rows differ, run the following command and then replace 
 python scripts/review.py cases/development/extracts/17175-2025.xml cases/development/extracts/138130-2025.xml --lot LOT-0003
 ```
 
+## Score the recordings
+
+Run `python scripts/score_evaluation.py` from the repository root. Add `--json` for the scores, execution traces, recorded usage, latency and unscored lots. The command replays evidence lookups on the pinned XML. It makes no model requests and opens no saved decisions.
+
+| Recording on 34468-2025, lot 1 | Supported findings | Missed alerts | Review outcome |
+| --- | ---: | ---: | --- |
+| [Direct assessment](../cases/34468-2025/local-assessment-run.json) | 0 of 2 | 1 of 1 | Stopped during validation. No findings reached the reviewer. |
+| [Model interprets wording](../cases/34468-2025/local-wording-run.json) | 2 of 2 | 0 of 1 | Flagged the submission conflict and kept questions unchanged. |
+
+The fields alone missed the one required alert. Each method covered one of the five development reviews. Both recordings concern the same lot, so pooling them would obscure the change in approach. The four unscored reviews have no effect on these counts. The reference notes describe follow-up work for a person and are separate from the model's output.
+
+The scorer checks the selected lot and rebuilds citation IDs from the recorded calls. It checks each proposed finding against the cited source fields and page, recomputes the comparison and verifies the stored evidence. For these fixed cases, the quote must contain the reviewed clause identifying the deadline and its treatment. A date alone or a quote about opening cannot earn credit. This is a conservative test against known wording. A person still needs to check meaning in context and review any alternative phrasing.
+
+### Score a supplied batch
+
+Use `python scripts/score_evaluation.py --batch FILE --json` with a JSON list. Each entry supplies the amendment, the selected lot and the complete saved report. For example, the following Python snippet creates a batch from the existing wording recording without running the model.
+
+```python
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+record = Path("cases/34468-2025/local-wording-run.json")
+batch = [{
+    "amendment": "34468-2025",
+    "lotId": "LOT-0001",
+    "report": json.loads(record.read_text(encoding="utf-8")),
+}]
+with tempfile.TemporaryDirectory() as folder:
+    path = Path(folder) / "batch.json"
+    path.write_text(json.dumps(batch), encoding="utf-8")
+    subprocess.run([sys.executable, "scripts/score_evaluation.py", "--batch", path], check=True)
+```
+
+Keep one attempt per amendment and lot in each batch. Use separate files for different methods, models and execution modes (`local_model`, `scripted_replay` or `simulated`). A supplied report declares its origin. Replaying a trace cannot authenticate the model or prove that inference occurred. Use the same XML files as the development set because citation IDs depend on their exact bytes.
+
+The command exits with status 1 for invalid inputs such as a duplicate review, a mismatched lookup trace or an inconsistent status. It never silently drops a failed attempt. A valid report that scored poorly or stopped still produces scores and exits with status 0. Inspect `metrics` for performance and `matchedBaseline` for field-only results on those same reviews. A zero denominator appears as `n/a` in text and a `null` rate in JSON.
+
 ## How to score a result
 
 Compare the [structured baseline](../README.md#compare-the-structured-deadlines) and the [local investigation](local-model.md) on the same files and lot. Keep the answer records outside the model's input. Record the baseline's field status independently. A matching pair of timestamps supports a statement about the fields alone. It cannot establish that the buyer explicitly confirmed a deadline in the amendment.
@@ -40,6 +80,8 @@ Report counts with their denominators. Each deadline receives one outcome. Diagn
 | Unsupported claim | A finding with absent, irrelevant or contradictory evidence, out of all findings issued |
 | Abstention | Count justified and unnecessary abstentions separately against their respective targets |
 | Stopped investigation | Count once per failed review. Keep both deadlines in the totals and give neither credit for abstention. |
+
+For example, an alert with the right label but an irrelevant quote counts as a missed supported alert and an unsupported claim. Its label matches the target, so it does not count as an incorrect alert. A stopped investigation produces no claims and no alerts.
 
 Record a zero denominator as unavailable. Keep lookup order, request counts, tokens, latency and failures for every attempt. Report scripted replay, simulated responses and actual model runs separately. The baseline has no text citations, so report its missed changes and incorrect alerts separately from model citation quality.
 
