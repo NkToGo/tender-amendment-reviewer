@@ -12,7 +12,9 @@ The [scripted replay](docs/investigation.md) shows why a team should confirm the
 
 **[Compare the two recorded local model runs](docs/local-model.md#observed-results)** on the same tender. The first assessment failed validation. When the model read the buyer's wording and Python compared the timestamps, the reviewer flagged the submission conflict and kept the question deadline unchanged. This result covers one known case.
 
-To [score both recordings](docs/evaluation.md#score-the-recordings) against the published notices, run the command below. It works offline and needs no model server.
+The reviewer passed [three of four additional lot reviews](docs/evaluation.md#four-additional-lot-reviews). Both the model-assisted reviewer and the fields alone detected the two extensions. The reviewer stopped on a technical annex and left that lot for manual review.
+
+To [score all recordings](docs/evaluation.md#score-the-recordings) against the published evidence, run the command below. It works offline and needs no model server.
 
 ```sh
 python scripts/score_evaluation.py
@@ -26,7 +28,7 @@ Run the [five development reviews](docs/evaluation.md) offline. Compare a straig
 python scripts/verify_evaluation.py
 ```
 
-`Fields` shows what the structured date comparison found. `Expected` shows the target for a review of the wording and fields together. This command checks the evidence without running AI. The four additional reviews have no model results yet.
+`Fields` shows what the structured date comparison found. `Expected` shows the target for a review of the wording and fields together. This command checks the evidence without running AI.
 
 ## Review a tender lot
 

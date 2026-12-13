@@ -63,7 +63,8 @@ class ScoringTests(unittest.TestCase):
                 patch("sqlite3.connect", side_effect=AssertionError):
             report = evaluate()
         self.assertEqual(report["source"], "recorded")
-        failed, passed = report["groups"]
+        failed, passed, batch = report["groups"]
+        self.assertEqual(len(batch["reviews"]), 4)
         self.assertEqual(failed["metrics"]["stoppedReviews"]["count"], 1)
         self.assertEqual(failed["metrics"]["correctFindings"]["total"], 2)
         self.assertEqual(failed["metrics"]["missedAlerts"]["count"], 1)
@@ -78,6 +79,44 @@ class ScoringTests(unittest.TestCase):
         execution = passed["reviews"][0]["execution"]
         for key in ("trace", "requests", "usage", "elapsedSeconds"):
             self.assertEqual(execution[key], self.record[key])
+
+    def test_recorded_development_batch_keeps_the_stopped_lot_and_matching_baseline(self):
+        group = evaluate()["groups"][-1]
+        self.assertEqual(group["record"], "local-wording-batch.json")
+        self.assertEqual(group["unscored"], [{"amendment": "34468-2025", "lotId": "LOT-0001"}])
+        reviews = group["reviews"]
+        self.assertEqual(
+            [(r["amendment"], r["lotId"], r["status"], r["passed"]) for r in reviews],
+            [
+                ("16365-2025", "LOT-0001", "partial", True),
+                ("197624-2025", "LOT-0001", "for_review", True),
+                ("138130-2025", "LOT-0003", "stopped", False),
+                ("138130-2025", "LOT-0001", "abstained", True),
+            ],
+        )
+        self.assertEqual(reviews[2]["stopReason"], "Decision request failed")
+        self.assertEqual(reviews[2]["execution"]["trace"][-1]["status"], "available")
+        self.assertEqual(reviews[3]["execution"]["trace"][-1]["status"], "unavailable")
+        metrics = group["metrics"]
+        self.assertEqual(metrics["justifiedAbstentions"], {"count": 3, "total": 5, "rate": 0.6})
+        self.assertEqual(metrics["correctFindings"], {"count": 3, "total": 3, "rate": 1})
+        self.assertEqual(metrics["unsupportedClaims"]["count"], 0)
+        for key in ("missedAlerts", "incorrectAlerts"):
+            self.assertEqual(metrics[key], {"count": 0, "total": 2, "rate": 0})
+            self.assertEqual(metrics[key], group["matchedBaseline"][key])
+
+    def test_recorded_batch_cannot_drop_a_failed_review(self):
+        from scripts import score_evaluation
+
+        def drop_failed(path):
+            data = load(path)
+            if path.name == "local-wording-batch.json":
+                return [item for item in data if item["report"]["status"] != "stopped"]
+            return data
+
+        with patch.object(score_evaluation, "load", side_effect=drop_failed):
+            with self.assertRaisesRegex(ValueError, "complete"):
+                evaluate()
 
     def test_partial_and_abstained_reviews_can_pass(self):
         runs = [

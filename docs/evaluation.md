@@ -4,7 +4,7 @@ The test unit is one lot in one amendment and the notice it replaces. Each revie
 
 ## Try the development cases
 
-From the repository root, run `python scripts/verify_evaluation.py`. Add `--json` for the same comparisons and review notes in a machine-readable report. The verifier checks the [expected answers](../cases/development/expectations.json) against the published evidence. Only the [first case](local-model.md#observed-results) has recorded model runs.
+From the repository root, run `python scripts/verify_evaluation.py`. Add `--json` for the same comparisons and review notes in a machine-readable report. The verifier checks the [expected answers](../cases/development/expectations.json) against the published evidence. The [first case](local-model.md#observed-results) and the [four subsequent reviews](#four-additional-lot-reviews) have separate recordings.
 
 | Amendment and lot | Expected submission finding | Expected question finding | What a reviewer should check |
 | --- | --- | --- | --- |
@@ -31,9 +31,32 @@ Run `python scripts/score_evaluation.py` from the repository root. Add `--json` 
 | [Direct assessment](../cases/34468-2025/local-assessment-run.json) | 0 of 2 | 1 of 1 | Stopped during validation. No findings reached the reviewer. |
 | [Model interprets wording](../cases/34468-2025/local-wording-run.json) | 2 of 2 | 0 of 1 | Flagged the submission conflict and kept questions unchanged. |
 
-The fields alone missed the one required alert. Each method covered one of the five development reviews. Both recordings concern the same lot, so pooling them would obscure the change in approach. The four unscored reviews have no effect on these counts. The reference notes describe follow-up work for a person and are separate from the model's output.
+The fields alone missed the one required alert on this lot. These two recordings concern the same lot, so pooling them would obscure the change in approach. The scorer reports the other four reviews separately. The reference notes describe follow-up work for a person and are separate from the model's output.
 
 The scorer checks the selected lot and rebuilds citation IDs from the recorded calls. It checks each proposed finding against the cited source fields and page, recomputes the comparison and verifies the stored evidence. For these fixed cases, the quote must contain the reviewed clause identifying the deadline and its treatment. A date alone or a quote about opening cannot earn credit. This is a conservative test against known wording. A person still needs to check meaning in context and review any alternative phrasing.
+
+### Four additional lot reviews
+
+**Three of four passed.** The [recorded batch](../cases/development/local-wording-batch.json) covers three procedures. The model chose evidence and interpreted the wording. Python compared the timestamps. To reproduce just these scores without inference, run the following command.
+
+```sh
+python scripts/score_evaluation.py --batch cases/development/local-wording-batch.json
+```
+
+| Amendment and lot | Observed submission result | Observed question result | Outcome | Seconds |
+| --- | --- | --- | --- | ---: |
+| 16365-2025 · 1 | Extension to 29 January | Withheld, both fields missing | Passed | 1.953 |
+| 197624-2025 · 1 | Extension to 15 May | Unchanged | Passed, confirm the hour | 1.735 |
+| 138130-2025 · 3 | Stopped | Stopped | Failed, inspect the annex | 1.750 |
+| 138130-2025 · 1 | Withheld | Withheld | Passed, no matching lot text | 1.156 |
+
+Both approaches caught both required alerts and issued zero incorrect alerts. The model-assisted workflow supported all three required findings and issued no unsupported claims. It withheld three of the five answers that lacked evidence. The failed review accounts for the two remaining answers. No supported finding was unnecessarily withheld.
+
+The additional cases show no improvement in alert detection over the fields alone. The model selected source quotes for the three findings. The evidence tools kept the Lot 3 annex out of Lot 1. With no matching text in Lot 1, abstention was the only final choice. The warning about the hour in 197624-2025 is a reference note for the reviewer. The model did not resolve the time zone. Lot 3 still needs the actual annex, whose contents were unavailable.
+
+The run used revision `9074d7e`, its [scoring rules](#how-to-score-a-result), the six pinned extracts and the [local model and limits](local-model.md#reference-evaluation-protocol). Each row received one attempt in table order, with no retries. The four independent clients used the same loaded server. The batch made 28 of 36 permitted requests, performed 24 read-only lookups and used 11,988 prompt tokens and 415 completion tokens. Times exclude model loading. The reserved procedures were excluded.
+
+**Where Lot 3 stopped.** All six lookups returned evidence, including the complete lot-specific description. The seventh response reached the application, which stopped with `Decision request failed` before issuing any finding. The recording contains no rejected response, so the exact selection is unknown. A stopped review earns no credit for abstention.
 
 ### Score a supplied batch
 

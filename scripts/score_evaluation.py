@@ -10,11 +10,11 @@ from xml.etree import ElementTree as ET
 if __package__:
     from .evidence import Investigation
     from .investigate import DEADLINES, MAX_CALLS, MAX_TURNS, check_finding
-    from .verify_evaluation import EXTRACTS, MANIFEST, load, verify
+    from .verify_evaluation import DEVELOPMENT, EXTRACTS, MANIFEST, load, verify
 else:
     from evidence import Investigation
     from investigate import DEADLINES, MAX_CALLS, MAX_TURNS, check_finding
-    from verify_evaluation import EXTRACTS, MANIFEST, load, verify
+    from verify_evaluation import DEVELOPMENT, EXTRACTS, MANIFEST, load, verify
 
 
 ALERTS = ("changed", "possible_conflict")
@@ -231,6 +231,14 @@ def evaluate(batch=None):
             "amendment": reference["caseId"], "lotId": reference["lotId"], "report": report,
         }])
         groups.append({"record": path.name, **group})
+    path = DEVELOPMENT / "local-wording-batch.json"
+    group = score_batch(rows, load(path))
+    expected = {(row["amendment"], row["lotId"]) for row in rows}
+    expected.remove((reference["caseId"], reference["lotId"]))
+    actual = {(item["amendment"], item["lotId"]) for item in group["reviews"]}
+    if actual != expected or group["mode"] != "local_model" or group["task"] != "interpret_wording":
+        raise ValueError("Expected the complete, separate development wording batch")
+    groups.append({"record": path.name, **group})
     return {"source": "recorded", "groups": groups}
 
 
@@ -242,7 +250,8 @@ def print_report(report):
     print("Offline scoring | No new model calls | n/a = no eligible observations")
     for group in report["groups"]:
         title = f"Recorded {group['record']}" if "record" in group else "Supplied batch"
-        print(f"\n{title} | {group['mode']} | {len(group['unscored'])} unscored")
+        print(f"\n{title} | {group['mode']} | {len(group['reviews'])} in group | "
+              f"{len(group['unscored'])} outside group")
         for item in group["reviews"]:
             print(f"  {item['amendment']} {item['lotId']} | {item['status']}")
             print(f"    {'Deadline':12} {'Fields':13} {'Expected':19} {'Observed':19} Outcome")

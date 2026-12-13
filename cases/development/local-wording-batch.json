@@ -1,0 +1,506 @@
+[
+  {
+    "amendment": "16365-2025",
+    "lotId": "LOT-0001",
+    "report": {
+      "mode": "local_model",
+      "task": "interpret_wording",
+      "model": "tender-local",
+      "requests": 7,
+      "usage": [
+        {
+          "prompt_tokens": 201,
+          "completion_tokens": 9
+        },
+        {
+          "prompt_tokens": 386,
+          "completion_tokens": 11
+        },
+        {
+          "prompt_tokens": 413,
+          "completion_tokens": 11
+        },
+        {
+          "prompt_tokens": 417,
+          "completion_tokens": 11
+        },
+        {
+          "prompt_tokens": 444,
+          "completion_tokens": 11
+        },
+        {
+          "prompt_tokens": 448,
+          "completion_tokens": 10
+        },
+        {
+          "prompt_tokens": 603,
+          "completion_tokens": 51
+        }
+      ],
+      "elapsedSeconds": 1.953,
+      "lotId": "LOT-0001",
+      "status": "partial",
+      "turns": 7,
+      "toolCalls": 6,
+      "trace": [
+        {
+          "tool": "inspect_notices",
+          "arguments": {},
+          "status": "available",
+          "citationId": null
+        },
+        {
+          "tool": "read_deadline",
+          "arguments": {
+            "source": "original",
+            "deadline": "submission"
+          },
+          "status": "available",
+          "citationId": "d8edaff685a65f79713b"
+        },
+        {
+          "tool": "read_deadline",
+          "arguments": {
+            "source": "original",
+            "deadline": "questions"
+          },
+          "status": "unavailable",
+          "citationId": null
+        },
+        {
+          "tool": "read_deadline",
+          "arguments": {
+            "source": "amendment",
+            "deadline": "submission"
+          },
+          "status": "available",
+          "citationId": "513ada19771cd73a407c"
+        },
+        {
+          "tool": "read_deadline",
+          "arguments": {
+            "source": "amendment",
+            "deadline": "questions"
+          },
+          "status": "unavailable",
+          "citationId": null
+        },
+        {
+          "tool": "read_change",
+          "arguments": {
+            "page": 1
+          },
+          "status": "available",
+          "citationId": "ce37802ba1ef33fc40e1"
+        }
+      ],
+      "findings": {
+        "submission": {
+          "wording": "changed",
+          "passage": "ce37802ba1ef33fc40e1",
+          "excerpt": "The Submission Deadline  will be extended from 15th January to 29th January 2025.",
+          "original": "d8edaff685a65f79713b",
+          "amendment": "513ada19771cd73a407c",
+          "assessment": "changed",
+          "structuredComparison": "changed"
+        },
+        "questions": null
+      },
+      "citations": {
+        "d8edaff685a65f79713b": {
+          "source": "original",
+          "noticeId": "782019-2024",
+          "sha256": "07c14c107b2fd98de4fe9adf133773c4b12efe0e6ed3472670d35f68a7199cbf",
+          "lotId": "LOT-0001",
+          "location": "TenderingProcess/TenderSubmissionDeadlinePeriod",
+          "deadline": "submission",
+          "end": "2025-01-15T12:00:00+01:00"
+        },
+        "513ada19771cd73a407c": {
+          "source": "amendment",
+          "noticeId": "16365-2025",
+          "sha256": "b4d9ade8fec0de3b3933ece1a8f069d88551e317086a2815a3b5a3ab360c0217",
+          "lotId": "LOT-0001",
+          "location": "TenderingProcess/TenderSubmissionDeadlinePeriod",
+          "deadline": "submission",
+          "end": "2025-01-29T12:00:00+01:00"
+        },
+        "ce37802ba1ef33fc40e1": {
+          "source": "amendment",
+          "noticeId": "16365-2025",
+          "sha256": "b4d9ade8fec0de3b3933ece1a8f069d88551e317086a2815a3b5a3ab360c0217",
+          "lotId": "LOT-0001",
+          "location": "Changes/Change[1]/ChangeDescription[1]",
+          "quote": "The Submission Deadline  will be extended from 15th January to 29th January 2025.",
+          "start": 0,
+          "nextPage": null
+        }
+      }
+    }
+  },
+  {
+    "amendment": "197624-2025",
+    "lotId": "LOT-0001",
+    "report": {
+      "mode": "local_model",
+      "task": "interpret_wording",
+      "model": "tender-local",
+      "requests": 7,
+      "usage": [
+        {
+          "prompt_tokens": 201,
+          "completion_tokens": 9
+        },
+        {
+          "prompt_tokens": 384,
+          "completion_tokens": 11
+        },
+        {
+          "prompt_tokens": 411,
+          "completion_tokens": 11
+        },
+        {
+          "prompt_tokens": 438,
+          "completion_tokens": 11
+        },
+        {
+          "prompt_tokens": 465,
+          "completion_tokens": 11
+        },
+        {
+          "prompt_tokens": 492,
+          "completion_tokens": 10
+        },
+        {
+          "prompt_tokens": 715,
+          "completion_tokens": 52
+        }
+      ],
+      "elapsedSeconds": 1.735,
+      "lotId": "LOT-0001",
+      "status": "for_review",
+      "turns": 7,
+      "toolCalls": 6,
+      "trace": [
+        {
+          "tool": "inspect_notices",
+          "arguments": {},
+          "status": "available",
+          "citationId": null
+        },
+        {
+          "tool": "read_deadline",
+          "arguments": {
+            "source": "original",
+            "deadline": "submission"
+          },
+          "status": "available",
+          "citationId": "d900feaa56c2c084281b"
+        },
+        {
+          "tool": "read_deadline",
+          "arguments": {
+            "source": "original",
+            "deadline": "questions"
+          },
+          "status": "available",
+          "citationId": "41a85b082d6e2758973c"
+        },
+        {
+          "tool": "read_deadline",
+          "arguments": {
+            "source": "amendment",
+            "deadline": "submission"
+          },
+          "status": "available",
+          "citationId": "8dfe6757445fd7288d00"
+        },
+        {
+          "tool": "read_deadline",
+          "arguments": {
+            "source": "amendment",
+            "deadline": "questions"
+          },
+          "status": "available",
+          "citationId": "09ea19000f0b39f2e295"
+        },
+        {
+          "tool": "read_change",
+          "arguments": {
+            "page": 1
+          },
+          "status": "available",
+          "citationId": "641af48cef87d526961a"
+        }
+      ],
+      "findings": {
+        "submission": {
+          "wording": "changed",
+          "passage": "641af48cef87d526961a",
+          "excerpt": "The Deadline for receipt of tenders has been extended (15/05/2025, 12:00:00 CET), with the subsequent provisional dates revised accordingly.  The Deadline for requesting clarifications from the Contracting Authority remains unchanged (27/03/2025, 23:59 CET). A revised version of the Timetable in the Instructions to tenderers will be available shortly",
+          "original": "d900feaa56c2c084281b",
+          "amendment": "8dfe6757445fd7288d00",
+          "assessment": "changed",
+          "structuredComparison": "changed"
+        },
+        "questions": {
+          "wording": "unchanged",
+          "passage": "641af48cef87d526961a",
+          "excerpt": "The Deadline for receipt of tenders has been extended (15/05/2025, 12:00:00 CET), with the subsequent provisional dates revised accordingly.  The Deadline for requesting clarifications from the Contracting Authority remains unchanged (27/03/2025, 23:59 CET). A revised version of the Timetable in the Instructions to tenderers will be available shortly",
+          "original": "41a85b082d6e2758973c",
+          "amendment": "09ea19000f0b39f2e295",
+          "assessment": "unchanged",
+          "structuredComparison": "unchanged"
+        }
+      },
+      "citations": {
+        "d900feaa56c2c084281b": {
+          "source": "original",
+          "noticeId": "147425-2025",
+          "sha256": "0bb77dc147c2747b1e7935aa56f3455fbb2f234d4fc96d0ec87ccfb896fdca57",
+          "lotId": "LOT-0001",
+          "location": "TenderingProcess/TenderSubmissionDeadlinePeriod",
+          "deadline": "submission",
+          "end": "2025-04-24T12:00:00+02:00"
+        },
+        "8dfe6757445fd7288d00": {
+          "source": "amendment",
+          "noticeId": "197624-2025",
+          "sha256": "c83ae47995fa7dff8136ef8b41c4f413c612d87ff5b52d27c72be16ac2aac392",
+          "lotId": "LOT-0001",
+          "location": "TenderingProcess/TenderSubmissionDeadlinePeriod",
+          "deadline": "submission",
+          "end": "2025-05-15T12:00:00+02:00"
+        },
+        "641af48cef87d526961a": {
+          "source": "amendment",
+          "noticeId": "197624-2025",
+          "sha256": "c83ae47995fa7dff8136ef8b41c4f413c612d87ff5b52d27c72be16ac2aac392",
+          "lotId": "LOT-0001",
+          "location": "Changes/Change[1]/ChangeDescription[1]",
+          "quote": "The Deadline for receipt of tenders has been extended (15/05/2025, 12:00:00 CET), with the subsequent provisional dates revised accordingly.  The Deadline for requesting clarifications from the Contracting Authority remains unchanged (27/03/2025, 23:59 CET). A revised version of the Timetable in the Instructions to tenderers will be available shortly",
+          "start": 0,
+          "nextPage": null
+        },
+        "41a85b082d6e2758973c": {
+          "source": "original",
+          "noticeId": "147425-2025",
+          "sha256": "0bb77dc147c2747b1e7935aa56f3455fbb2f234d4fc96d0ec87ccfb896fdca57",
+          "lotId": "LOT-0001",
+          "location": "TenderingProcess/AdditionalInformationRequestPeriod",
+          "deadline": "questions",
+          "end": "2025-03-27T23:59:00+01:00"
+        },
+        "09ea19000f0b39f2e295": {
+          "source": "amendment",
+          "noticeId": "197624-2025",
+          "sha256": "c83ae47995fa7dff8136ef8b41c4f413c612d87ff5b52d27c72be16ac2aac392",
+          "lotId": "LOT-0001",
+          "location": "TenderingProcess/AdditionalInformationRequestPeriod",
+          "deadline": "questions",
+          "end": "2025-03-27T23:59:00+01:00"
+        }
+      }
+    }
+  },
+  {
+    "amendment": "138130-2025",
+    "lotId": "LOT-0003",
+    "report": {
+      "mode": "local_model",
+      "task": "interpret_wording",
+      "model": "tender-local",
+      "requests": 7,
+      "usage": [
+        {
+          "prompt_tokens": 201,
+          "completion_tokens": 9
+        },
+        {
+          "prompt_tokens": 387,
+          "completion_tokens": 11
+        },
+        {
+          "prompt_tokens": 414,
+          "completion_tokens": 11
+        },
+        {
+          "prompt_tokens": 441,
+          "completion_tokens": 11
+        },
+        {
+          "prompt_tokens": 468,
+          "completion_tokens": 11
+        },
+        {
+          "prompt_tokens": 495,
+          "completion_tokens": 10
+        },
+        {
+          "prompt_tokens": 659,
+          "completion_tokens": 51
+        }
+      ],
+      "elapsedSeconds": 1.75,
+      "lotId": "LOT-0003",
+      "status": "stopped",
+      "turns": 7,
+      "toolCalls": 6,
+      "trace": [
+        {
+          "tool": "inspect_notices",
+          "arguments": {},
+          "status": "available",
+          "citationId": null
+        },
+        {
+          "tool": "read_deadline",
+          "arguments": {
+            "source": "original",
+            "deadline": "submission"
+          },
+          "status": "available",
+          "citationId": "369ea9948d7ca2295a08"
+        },
+        {
+          "tool": "read_deadline",
+          "arguments": {
+            "source": "original",
+            "deadline": "questions"
+          },
+          "status": "available",
+          "citationId": "568ac7cf821fb9f2a65e"
+        },
+        {
+          "tool": "read_deadline",
+          "arguments": {
+            "source": "amendment",
+            "deadline": "submission"
+          },
+          "status": "available",
+          "citationId": "bc9ae8ebb947049c9e52"
+        },
+        {
+          "tool": "read_deadline",
+          "arguments": {
+            "source": "amendment",
+            "deadline": "questions"
+          },
+          "status": "available",
+          "citationId": "9f45233e97f2097248ef"
+        },
+        {
+          "tool": "read_change",
+          "arguments": {
+            "page": 1
+          },
+          "status": "available",
+          "citationId": "4cd9048606ad00e5603a"
+        }
+      ],
+      "reason": "Decision request failed"
+    }
+  },
+  {
+    "amendment": "138130-2025",
+    "lotId": "LOT-0001",
+    "report": {
+      "mode": "local_model",
+      "task": "interpret_wording",
+      "model": "tender-local",
+      "requests": 7,
+      "usage": [
+        {
+          "prompt_tokens": 201,
+          "completion_tokens": 9
+        },
+        {
+          "prompt_tokens": 387,
+          "completion_tokens": 11
+        },
+        {
+          "prompt_tokens": 414,
+          "completion_tokens": 11
+        },
+        {
+          "prompt_tokens": 441,
+          "completion_tokens": 11
+        },
+        {
+          "prompt_tokens": 468,
+          "completion_tokens": 11
+        },
+        {
+          "prompt_tokens": 495,
+          "completion_tokens": 10
+        },
+        {
+          "prompt_tokens": 499,
+          "completion_tokens": 9
+        }
+      ],
+      "elapsedSeconds": 1.156,
+      "lotId": "LOT-0001",
+      "status": "abstained",
+      "turns": 7,
+      "toolCalls": 6,
+      "trace": [
+        {
+          "tool": "inspect_notices",
+          "arguments": {},
+          "status": "available",
+          "citationId": null
+        },
+        {
+          "tool": "read_deadline",
+          "arguments": {
+            "source": "original",
+            "deadline": "submission"
+          },
+          "status": "available",
+          "citationId": "4a4230201beccff5781c"
+        },
+        {
+          "tool": "read_deadline",
+          "arguments": {
+            "source": "original",
+            "deadline": "questions"
+          },
+          "status": "available",
+          "citationId": "9acb1541b2e50c08c34b"
+        },
+        {
+          "tool": "read_deadline",
+          "arguments": {
+            "source": "amendment",
+            "deadline": "submission"
+          },
+          "status": "available",
+          "citationId": "b70c68e4f303e7c6ed62"
+        },
+        {
+          "tool": "read_deadline",
+          "arguments": {
+            "source": "amendment",
+            "deadline": "questions"
+          },
+          "status": "available",
+          "citationId": "5b0db334747997128865"
+        },
+        {
+          "tool": "read_change",
+          "arguments": {
+            "page": 1
+          },
+          "status": "unavailable",
+          "citationId": null
+        }
+      ],
+      "findings": {
+        "submission": null,
+        "questions": null
+      },
+      "citations": {}
+    }
+  }
+]
