@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<NoticeExtract xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:efac="http://data.europa.eu/p27/eforms-ubl-extension-aggregate-components/1" xmlns:efbc="http://data.europa.eu/p27/eforms-ubl-extension-basic-components/1">
+  <cbc:ContractFolderID>cb27337f-8893-46cf-a9d4-5ea6c5566dfe</cbc:ContractFolderID>
+  <efac:Publication>
+    <efbc:NoticePublicationID schemeName="ojs-notice-id">00782019-2024</efbc:NoticePublicationID>
+    <efbc:PublicationDate>2024-12-19+01:00</efbc:PublicationDate>
+  </efac:Publication>
+  <cac:ProcurementProjectLot>
+    <cbc:ID schemeName="Lot">LOT-0001</cbc:ID>
+    <cac:TenderingProcess>
+      <cac:TenderSubmissionDeadlinePeriod>
+        <cbc:EndDate>2025-01-15+01:00</cbc:EndDate>
+        <cbc:EndTime>12:00:00+01:00</cbc:EndTime>
+      </cac:TenderSubmissionDeadlinePeriod>
+    </cac:TenderingProcess>
+  </cac:ProcurementProjectLot>
+</NoticeExtract>

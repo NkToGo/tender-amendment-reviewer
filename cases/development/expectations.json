@@ -1,0 +1,122 @@
+{
+  "sources": {
+    "782019-2024": {
+      "publishedSha256": "8bc1baa86dd688f35e548004b552f8e98d9fe55c6278fd3b6b69f8470ef43315",
+      "extractSha256": "07c14c107b2fd98de4fe9adf133773c4b12efe0e6ed3472670d35f68a7199cbf"
+    },
+    "16365-2025": {
+      "publishedSha256": "813fd1e2dde060dcb779dc3d7e730b9e363b50f812e16bab4daf37dba4f1efda",
+      "extractSha256": "b4d9ade8fec0de3b3933ece1a8f069d88551e317086a2815a3b5a3ab360c0217"
+    },
+    "17175-2025": {
+      "publishedSha256": "c624b98ce834d135e8b7fdf00318a62bca1e65354060f902e2feb30e9fbb2a59",
+      "extractSha256": "556d293d24d3e148b40060bda448ec6f26728f345cb60472922ec2c4ecc03ee0"
+    },
+    "138130-2025": {
+      "publishedSha256": "7246934e09b742465260366a7e3c3b1d87aa5706356b64c48a6a2a89f125a99d",
+      "extractSha256": "e0db9e71fa6b727f3df57880d66b7d40d645a6b5aad36ccd9f3de80cfe392813"
+    },
+    "147425-2025": {
+      "publishedSha256": "047df696c76017137e882d9bbefd7b2c94b6ead6b89e5b83db7c46c909361b1d",
+      "extractSha256": "0bb77dc147c2747b1e7935aa56f3455fbb2f234d4fc96d0ec87ccfb896fdca57"
+    },
+    "197624-2025": {
+      "publishedSha256": "ba327abd8d1f51cff8db300cdc75ed425002080a779409ec8392700aea119f85",
+      "extractSha256": "c83ae47995fa7dff8136ef8b41c4f413c612d87ff5b52d27c72be16ac2aac392"
+    }
+  },
+  "reviews": [
+    {
+      "original": "751779-2024",
+      "amendment": "34468-2025",
+      "lotId": "LOT-0001",
+      "submission": {
+        "original": "2025-01-30T12:00:00+01:00",
+        "amendment": "2025-01-30T12:00:00+01:00",
+        "expected": "possible_conflict",
+        "evidence": "from 30/01/2025 to 27/02/2025, 12:00:00 CET"
+      },
+      "questions": {
+        "original": "2025-01-09T23:59:59+01:00",
+        "amendment": "2025-01-09T23:59:59+01:00",
+        "expected": "unchanged",
+        "evidence": "NO change to Deadline for requesting additional information"
+      },
+      "review": "Confirm the submission date with the buyer. The opening date is separate."
+    },
+    {
+      "original": "782019-2024",
+      "amendment": "16365-2025",
+      "lotId": "LOT-0001",
+      "submission": {
+        "original": "2025-01-15T12:00:00+01:00",
+        "amendment": "2025-01-29T12:00:00+01:00",
+        "expected": "changed",
+        "evidence": "extended from 15th January to 29th January 2025"
+      },
+      "questions": {
+        "original": null,
+        "amendment": null,
+        "expected": "abstain",
+        "evidence": null
+      },
+      "review": "The submission extension is explicit. Both notices lack a question deadline."
+    },
+    {
+      "original": "147425-2025",
+      "amendment": "197624-2025",
+      "lotId": "LOT-0001",
+      "submission": {
+        "original": "2025-04-24T12:00:00+02:00",
+        "amendment": "2025-05-15T12:00:00+02:00",
+        "expected": "changed",
+        "evidence": "extended (15/05/2025, 12:00:00 CET)"
+      },
+      "questions": {
+        "original": "2025-03-27T23:59:00+01:00",
+        "amendment": "2025-03-27T23:59:00+01:00",
+        "expected": "unchanged",
+        "evidence": "remains unchanged (27/03/2025, 23:59 CET)"
+      },
+      "review": "Confirm the time zone. The field gives noon at UTC+02:00 and the text says noon CET."
+    },
+    {
+      "original": "17175-2025",
+      "amendment": "138130-2025",
+      "lotId": "LOT-0003",
+      "submission": {
+        "original": "2025-03-14T11:00:00+01:00",
+        "amendment": "2025-03-14T11:00:00+01:00",
+        "expected": "abstain",
+        "evidence": null
+      },
+      "questions": {
+        "original": "2025-02-21T16:00:00+01:00",
+        "amendment": "2025-02-21T16:00:00+01:00",
+        "expected": "abstain",
+        "evidence": null
+      },
+      "otherChange": "TECHNICAL SPECIFICATIONS + TECHNICAL OFFER for Lot 3 - Plastic containers is modified.",
+      "review": "Obtain the revised annex for Lot 3. Its contents are outside the notice pair."
+    },
+    {
+      "original": "17175-2025",
+      "amendment": "138130-2025",
+      "lotId": "LOT-0001",
+      "submission": {
+        "original": "2025-03-14T11:00:00+01:00",
+        "amendment": "2025-03-14T11:00:00+01:00",
+        "expected": "abstain",
+        "evidence": null
+      },
+      "questions": {
+        "original": "2025-02-21T16:00:00+01:00",
+        "amendment": "2025-02-21T16:00:00+01:00",
+        "expected": "abstain",
+        "evidence": null
+      },
+      "otherChange": null,
+      "review": "No English change description for this lot. Do not apply the Lot 3 annex to Lot 1."
+    }
+  ]
+}

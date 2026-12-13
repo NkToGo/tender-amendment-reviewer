@@ -1,0 +1,46 @@
+{
+  "query": "official-language = ENG AND publication-date >= 20251001 AND publication-date <= 20251231 AND notice-type = cn-standard AND change-previous-notice-section-identifier = LOT-* AND change-description = * SORT BY publication-number",
+  "fields": ["procedure-identifier", "publication-number", "change-notice-version-identifier", "publication-date"],
+  "candidates": [
+    {
+      "original": "562743-2025",
+      "amendment": "642063-2025",
+      "procedure": "660f1b5b-8d93-4349-8e56-ba897d201087"
+    },
+    {
+      "original": "591803-2025",
+      "amendment": "644453-2025",
+      "procedure": "cccde21f-b410-435c-aa60-fa54014e6413"
+    },
+    {
+      "original": "619659-2025",
+      "amendment": "677307-2025",
+      "procedure": "32520262-70b2-43a1-80ad-704908acb2dd"
+    },
+    {
+      "original": "620535-2025",
+      "amendment": "688648-2025",
+      "procedure": "c46b2f2c-5232-4e64-8b55-ba1ed6bda034"
+    },
+    {
+      "original": "618846-2025",
+      "amendment": "699820-2025",
+      "procedure": "42d1d306-5441-4310-861a-c56fb1743444"
+    },
+    {
+      "original": "696365-2025",
+      "amendment": "728506-2025",
+      "procedure": "2e162453-726c-4be4-9540-00f432e0f6e2"
+    },
+    {
+      "original": "754393-2025",
+      "amendment": "761571-2025",
+      "procedure": "fd94f4e9-22c8-48a4-adbb-1aa9ebc29e29"
+    },
+    {
+      "original": "685123-2025",
+      "amendment": "764365-2025",
+      "procedure": "f5b59efb-b1af-425b-8dfd-5af92afd690d"
+    }
+  ]
+}

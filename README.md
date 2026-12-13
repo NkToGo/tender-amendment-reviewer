@@ -12,6 +12,16 @@ The [scripted replay](docs/investigation.md) shows why a team should confirm the
 
 **[Compare the two recorded local model runs](docs/local-model.md#observed-results)** on the same tender. The first assessment failed validation. When the model read the buyer's wording and Python compared the timestamps, the reviewer flagged the submission conflict and kept the question deadline unchanged. This result covers one known case.
 
+## Check other amendments
+
+Run the [five development reviews](docs/evaluation.md) offline. Compare a straightforward extension with a missing question deadline, a time zone that needs confirmation and an annex that applies to only one lot.
+
+```sh
+python scripts/verify_evaluation.py
+```
+
+`Fields` shows what the structured date comparison found. `Expected` shows the target for a review of the wording and fields together. This command checks the evidence without running AI. The four additional reviews have no model results yet.
+
 ## Review a tender lot
 
 To review the evidence yourself and optionally save a decision, use Python with its standard SQLite module.

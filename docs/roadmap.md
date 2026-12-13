@@ -10,6 +10,8 @@ The release is intended for a bid manager reviewing changes to a selected Englis
 
 On the [first case](../cases/34468-2025/README.md), the [structured comparison](../README.md#compare-the-structured-deadlines) finds matching fields and misses the extension in the amendment text. A reviewer can [read the lot's change descriptions, save a decision and reopen it](../README.md#review-a-tender-lot). The [scripted investigation](investigation.md) exercises the [read-only evidence tools](evidence.md), citation checks and stopping rules.
 
-The [local model evaluation](local-model.md#observed-results) completes the first milestone. The first approach failed validation. A separate run with Python comparing timestamps and the model interpreting the buyer's text identified the conflict and cited both deadlines correctly. Both runs used the same known case. Milestone 2 will test other amendments and reserve unseen cases for evaluation.
+The [local model evaluation](local-model.md#observed-results) completes the first milestone. The first approach failed validation. A separate run with Python comparing timestamps and the model interpreting the buyer's text identified the conflict and cited both deadlines correctly. Both runs used the same known case.
+
+Milestone 2 has [five development reviews and a separate pool of reserved procedures](evaluation.md). The offline verifier checks source evidence and the separation between the two groups. Scoring model runs, evaluating unseen amendments and deciding the supported scope remain open.
 
 This release covers review and evidence capture. Calendar writes, bid submission, unrestricted monitoring and unattended resolution of conflicting deadlines are outside its scope.

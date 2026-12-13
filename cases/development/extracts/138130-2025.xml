@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='utf-8'?>
+<NoticeExtract xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:efac="http://data.europa.eu/p27/eforms-ubl-extension-aggregate-components/1" xmlns:efbc="http://data.europa.eu/p27/eforms-ubl-extension-basic-components/1">
+  <cbc:ContractFolderID>7ba55dd4-eb7d-4cc9-a78a-2e9deef1388c</cbc:ContractFolderID>
+  <efac:Publication>
+    <efbc:NoticePublicationID schemeName="ojs-notice-id">00138130-2025</efbc:NoticePublicationID>
+    <efbc:PublicationDate>2025-03-03+01:00</efbc:PublicationDate>
+  </efac:Publication>
+  <efac:Changes>
+    <efbc:ChangedNoticeIdentifier>17175-2025</efbc:ChangedNoticeIdentifier>
+    <efac:Change>
+      <efbc:ChangeDescription languageID="ENG">The ANNEX II + III: TECHNICAL SPECIFICATIONS + TECHNICAL OFFER for Lot 3 - Plastic containers is modified.</efbc:ChangeDescription>
+      <efbc:ChangeDescription languageID="HRV">ANEKS II + III: TEHNIČKE SPECIFIKACIJE + TEHNIČKA PONUDA za Lot 3 – Plastični kontejneri je izmijenjen.</efbc:ChangeDescription>
+      <efac:ChangedSection>
+        <efbc:ChangedSectionIdentifier>LOT-0003</efbc:ChangedSectionIdentifier>
+      </efac:ChangedSection>
+    </efac:Change>
+  </efac:Changes>
+  <cac:ProcurementProjectLot>
+    <cbc:ID schemeName="Lot">LOT-0001</cbc:ID>
+    <cac:TenderingProcess>
+      <cac:TenderSubmissionDeadlinePeriod>
+        <cbc:EndDate>2025-03-14+01:00</cbc:EndDate>
+        <cbc:EndTime>11:00:00+01:00</cbc:EndTime>
+      </cac:TenderSubmissionDeadlinePeriod>
+      <cac:AdditionalInformationRequestPeriod>
+        <cbc:EndDate>2025-02-21+01:00</cbc:EndDate>
+        <cbc:EndTime>16:00:00+01:00</cbc:EndTime>
+      </cac:AdditionalInformationRequestPeriod>
+    </cac:TenderingProcess>
+  </cac:ProcurementProjectLot>
+  <cac:ProcurementProjectLot>
+    <cbc:ID schemeName="Lot">LOT-0002</cbc:ID>
+    <cac:TenderingProcess>
+      <cac:TenderSubmissionDeadlinePeriod>
+        <cbc:EndDate>2025-03-14+01:00</cbc:EndDate>
+        <cbc:EndTime>11:00:00+01:00</cbc:EndTime>
+      </cac:TenderSubmissionDeadlinePeriod>
+      <cac:AdditionalInformationRequestPeriod>
+        <cbc:EndDate>2025-02-21+01:00</cbc:EndDate>
+        <cbc:EndTime>16:00:00+01:00</cbc:EndTime>
+      </cac:AdditionalInformationRequestPeriod>
+    </cac:TenderingProcess>
+  </cac:ProcurementProjectLot>
+  <cac:ProcurementProjectLot>
+    <cbc:ID schemeName="Lot">LOT-0003</cbc:ID>
+    <cac:TenderingProcess>
+      <cac:TenderSubmissionDeadlinePeriod>
+        <cbc:EndDate>2025-03-14+01:00</cbc:EndDate>
+        <cbc:EndTime>11:00:00+01:00</cbc:EndTime>
+      </cac:TenderSubmissionDeadlinePeriod>
+      <cac:AdditionalInformationRequestPeriod>
+        <cbc:EndDate>2025-02-21+01:00</cbc:EndDate>
+        <cbc:EndTime>16:00:00+01:00</cbc:EndTime>
+      </cac:AdditionalInformationRequestPeriod>
+    </cac:TenderingProcess>
+  </cac:ProcurementProjectLot>
+  <cac:ProcurementProjectLot>
+    <cbc:ID schemeName="Lot">LOT-0004</cbc:ID>
+    <cac:TenderingProcess>
+      <cac:TenderSubmissionDeadlinePeriod>
+        <cbc:EndDate>2025-03-14+01:00</cbc:EndDate>
+        <cbc:EndTime>11:00:00+01:00</cbc:EndTime>
+      </cac:TenderSubmissionDeadlinePeriod>
+      <cac:AdditionalInformationRequestPeriod>
+        <cbc:EndDate>2025-02-21+01:00</cbc:EndDate>
+        <cbc:EndTime>16:00:00+01:00</cbc:EndTime>
+      </cac:AdditionalInformationRequestPeriod>
+    </cac:TenderingProcess>
+  </cac:ProcurementProjectLot>
+  <cac:ProcurementProjectLot>
+    <cbc:ID schemeName="Lot">LOT-0005</cbc:ID>
+    <cac:TenderingProcess>
+      <cac:TenderSubmissionDeadlinePeriod>
+        <cbc:EndDate>2025-03-14+01:00</cbc:EndDate>
+        <cbc:EndTime>11:00:00+01:00</cbc:EndTime>
+      </cac:TenderSubmissionDeadlinePeriod>
+      <cac:AdditionalInformationRequestPeriod>
+        <cbc:EndDate>2025-02-21+01:00</cbc:EndDate>
+        <cbc:EndTime>16:00:00+01:00</cbc:EndTime>
+      </cac:AdditionalInformationRequestPeriod>
+    </cac:TenderingProcess>
+  </cac:ProcurementProjectLot>
+  <cac:ProcurementProjectLot>
+    <cbc:ID schemeName="Lot">LOT-0006</cbc:ID>
+    <cac:TenderingProcess>
+      <cac:TenderSubmissionDeadlinePeriod>
+        <cbc:EndDate>2025-03-14+01:00</cbc:EndDate>
+        <cbc:EndTime>11:00:00+01:00</cbc:EndTime>
+      </cac:TenderSubmissionDeadlinePeriod>
+      <cac:AdditionalInformationRequestPeriod>
+        <cbc:EndDate>2025-02-21+01:00</cbc:EndDate>
+        <cbc:EndTime>16:00:00+01:00</cbc:EndTime>
+      </cac:AdditionalInformationRequestPeriod>
+    </cac:TenderingProcess>
+  </cac:ProcurementProjectLot>
+</NoticeExtract>

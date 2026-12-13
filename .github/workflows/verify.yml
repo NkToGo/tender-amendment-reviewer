@@ -1,4 +1,4 @@
-name: Verify reference case
+name: Verify tender cases
 
 on: [push, pull_request, workflow_dispatch]
 
@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Verify the recorded deadlines against the source documents
-        run: python3 scripts/verify_case.py cases/34468-2025/sources
+      - name: Verify reference notices, development evidence and reserved identifiers
+        run: python3 scripts/verify_evaluation.py
       - name: Test deadline comparison, investigation and local review
         run: python3 -m unittest discover -s tests -v
