@@ -205,6 +205,8 @@ def score_batch(rows, attempts):
             raise ValueError("Unknown execution mode")
         current = {"mode": mode, "model": run.get("model"), "task": run.get("task")}
         if "responseSchema" in run:
+            if type(run["responseSchema"]) is not int or run["responseSchema"] < 1:
+                raise ValueError("Invalid response schema version")
             current["responseSchema"] = run["responseSchema"]
         if condition is not None and current != condition:
             raise ValueError("Score different methods, models and response schemas separately")
@@ -233,14 +235,18 @@ def evaluate(batch=None):
             "amendment": reference["caseId"], "lotId": reference["lotId"], "report": report,
         }])
         groups.append({"record": path.name, **group})
-    path = DEVELOPMENT / "local-wording-batch.json"
-    group = score_batch(rows, load(path))
-    expected = {(row["amendment"], row["lotId"]) for row in rows}
+    expected = [(row["amendment"], row["lotId"]) for row in rows]
     expected.remove((reference["caseId"], reference["lotId"]))
-    actual = {(item["amendment"], item["lotId"]) for item in group["reviews"]}
-    if actual != expected or group["mode"] != "local_model" or group["task"] != "interpret_wording":
-        raise ValueError("Expected the complete, separate development wording batch")
-    groups.append({"record": path.name, **group})
+    for filename, version in (
+        ("local-wording-batch.json", None), ("local-wording-v2-batch.json", 2),
+    ):
+        group = score_batch(rows, load(DEVELOPMENT / filename))
+        actual = [(item["amendment"], item["lotId"]) for item in group["reviews"]]
+        if (actual != expected or group["mode"] != "local_model"
+                or group["task"] != "interpret_wording" or group["model"] != "tender-local"
+                or group.get("responseSchema") != version):
+            raise ValueError(f"Expected the complete development batch in order for {filename}")
+        groups.append({"record": filename, **group})
     return {"source": "recorded", "groups": groups}
 
 
@@ -252,6 +258,8 @@ def print_report(report):
     print("Offline scoring | No new model calls | n/a = no eligible observations")
     for group in report["groups"]:
         title = f"Recorded {group['record']}" if "record" in group else "Supplied batch"
+        if "responseSchema" in group:
+            title += f" | response schema {group['responseSchema']}"
         print(f"\n{title} | {group['mode']} | {len(group['reviews'])} in group | "
               f"{len(group['unscored'])} outside group")
         for item in group["reviews"]:

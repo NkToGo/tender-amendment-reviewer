@@ -63,8 +63,9 @@ class ScoringTests(unittest.TestCase):
                 patch("sqlite3.connect", side_effect=AssertionError):
             report = evaluate()
         self.assertEqual(report["source"], "recorded")
-        failed, passed, batch = report["groups"]
+        failed, passed, batch, revised = report["groups"]
         self.assertEqual(len(batch["reviews"]), 4)
+        self.assertEqual(len(revised["reviews"]), 4)
         self.assertEqual(failed["metrics"]["stoppedReviews"]["count"], 1)
         self.assertEqual(failed["metrics"]["correctFindings"]["total"], 2)
         self.assertEqual(failed["metrics"]["missedAlerts"]["count"], 1)
@@ -81,7 +82,7 @@ class ScoringTests(unittest.TestCase):
             self.assertEqual(execution[key], self.record[key])
 
     def test_recorded_development_batch_keeps_the_stopped_lot_and_matching_baseline(self):
-        group = evaluate()["groups"][-1]
+        group = evaluate()["groups"][2]
         self.assertEqual(group["record"], "local-wording-batch.json")
         self.assertEqual(group["unscored"], [{"amendment": "34468-2025", "lotId": "LOT-0001"}])
         reviews = group["reviews"]
@@ -105,18 +106,51 @@ class ScoringTests(unittest.TestCase):
             self.assertEqual(metrics[key], {"count": 0, "total": 2, "rate": 0})
             self.assertEqual(metrics[key], group["matchedBaseline"][key])
 
-    def test_recorded_batch_cannot_drop_a_failed_review(self):
+    def test_completed_annex_review_counts_two_unsupported_claims(self):
+        original, revised = evaluate()["groups"][2:]
+        self.assertNotIn("responseSchema", original)
+        self.assertEqual(revised["responseSchema"], 2)
+        self.assertEqual(revised["record"], "local-wording-v2-batch.json")
+        self.assertEqual(revised["matchedBaseline"], original["matchedBaseline"])
+        for before, after in zip(original["reviews"], revised["reviews"]):
+            self.assertEqual(before["execution"]["trace"], after["execution"]["trace"])
+            if before["status"] != "stopped":
+                self.assertEqual(before["decisions"], after["decisions"])
+        annex = revised["reviews"][2]
+        self.assertEqual(annex["status"], "for_review")
+        self.assertFalse(annex["passed"])
+        for decision in annex["decisions"].values():
+            self.assertEqual(decision["expected"], "abstain")
+            self.assertEqual(decision["actual"], "unchanged")
+            self.assertEqual(decision["outcome"], "unsupported")
+        metrics = revised["metrics"]
+        self.assertEqual(metrics["unsupportedClaims"], {"count": 2, "total": 5, "rate": 0.4})
+        self.assertEqual(metrics["stoppedReviews"]["count"], 0)
+        for key in ("passedReviews", "justifiedAbstentions", "correctFindings",
+                    "missedAlerts", "incorrectAlerts"):
+            self.assertEqual(metrics[key], original["metrics"][key])
+
+    def test_recorded_batches_cannot_drop_or_relabel_failed_reviews(self):
         from scripts import score_evaluation
 
-        def drop_failed(path):
+        def altered(path):
             data = load(path)
-            if path.name == "local-wording-batch.json":
-                return [item for item in data if item["report"]["status"] != "stopped"]
+            if path.name == filename:
+                if change == "drop":
+                    data.pop(2)
+                elif change == "reorder":
+                    data.reverse()
+                else:
+                    for item in data:
+                        item["report"]["responseSchema"] = 3
             return data
 
-        with patch.object(score_evaluation, "load", side_effect=drop_failed):
-            with self.assertRaisesRegex(ValueError, "complete"):
-                evaluate()
+        for filename in ("local-wording-batch.json", "local-wording-v2-batch.json"):
+            for change in ("drop", "reorder", "relabel"):
+                with self.subTest(filename=filename, change=change), \
+                        patch.object(score_evaluation, "load", side_effect=altered), \
+                        self.assertRaisesRegex(ValueError, "complete"):
+                    evaluate()
 
     def test_partial_and_abstained_reviews_can_pass(self):
         runs = [
@@ -223,6 +257,10 @@ class ScoringTests(unittest.TestCase):
             score_batch(self.rows, [original, later])
         original["report"]["responseSchema"] = 2
         self.assertEqual(score_batch(self.rows, [original, later])["responseSchema"], 2)
+        for invalid in (None, True, 0, "2", 2.0):
+            original["report"]["responseSchema"] = invalid
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "version"):
+                score_batch(self.rows, [original])
 
     def test_failed_request_without_token_counts_retains_the_attempt(self):
         report = {

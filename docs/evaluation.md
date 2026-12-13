@@ -31,13 +31,13 @@ Run `python scripts/score_evaluation.py` from the repository root. Add `--json` 
 | [Direct assessment](../cases/34468-2025/local-assessment-run.json) | 0 of 2 | 1 of 1 | Stopped during validation. No findings reached the reviewer. |
 | [Model interprets wording](../cases/34468-2025/local-wording-run.json) | 2 of 2 | 0 of 1 | Flagged the submission conflict and kept questions unchanged. |
 
-The fields alone missed the one required alert on this lot. These two recordings concern the same lot, so pooling them would obscure the change in approach. The scorer reports the other four reviews separately. The reference notes describe follow-up work for a person and are separate from the model's output.
+The fields alone missed the one required alert on this lot. These two recordings concern the same lot, so pooling them would obscure the change in approach. The scorer reports [two separate trials](#second-trial-on-the-same-four-lots) on the other four reviews. The reference notes describe follow-up work for a person and are separate from the model's output.
 
 The scorer checks the selected lot and rebuilds citation IDs from the recorded calls. It checks each proposed finding against the cited source fields and page, recomputes the comparison and verifies the stored evidence. For these fixed cases, the quote must contain the reviewed clause identifying the deadline and its treatment. A date alone or a quote about opening cannot earn credit. This is a conservative test against known wording. A person still needs to check meaning in context and review any alternative phrasing.
 
 ### Four additional lot reviews
 
-**Three of four passed.** The [recorded batch](../cases/development/local-wording-batch.json) covers three procedures. The model chose evidence and interpreted the wording. Python compared the timestamps. To reproduce just these scores without inference, run the following command.
+**Three of four passed in the first trial.** The [recorded batch](../cases/development/local-wording-batch.json) covers three procedures. The model chose evidence and interpreted the wording. Python compared the timestamps. To reproduce just these scores without inference, run the following command.
 
 ```sh
 python scripts/score_evaluation.py --batch cases/development/local-wording-batch.json
@@ -60,7 +60,29 @@ The run used revision `9074d7e`, its [scoring rules](#how-to-score-a-result), th
 
 **Offline diagnosis.** The model could pair any of three answers with either of two passages or with no passage. Across the two deadlines, the response format allowed 81 combinations. The application accepted only 25. For example, it rejected an abstention that cited a passage. This mismatch could explain the stop. Only withholding both findings would have met the evidence requirements for this lot.
 
-The [revised response format](local-model.md#division-of-work) allows only those 25 combinations on the same evidence. An offline check tested all 81 combinations against the revised format and the application. The two checks agreed in every case. The recorded result still stands. A separate model run is needed to assess the change.
+The [revised response format](local-model.md#division-of-work) allows only those 25 combinations on the same evidence. An offline check tested all 81 combinations against the revised format and the application. The two checks agreed in every case.
+
+### Second trial on the same four lots
+
+**The annex review finished but failed on evidence.** In the [second recording](../cases/development/local-wording-v2-batch.json), the model reported both deadlines as unchanged. It cited the same passage about technical specifications for each. The two pairs of timestamps did match, but the buyer said nothing about deadlines in that passage. The reviewer needed to withhold both answers. A `for_review` status describes completion and does not establish accuracy.
+
+```sh
+python scripts/score_evaluation.py --batch cases/development/local-wording-v2-batch.json
+```
+
+| Measure | Original format | Response schema 2 |
+| --- | ---: | ---: |
+| Reviews passed | 3/4 | 3/4 |
+| Reviews stopped | 1/4 | 0/4 |
+| Required findings supported | 3/3 | 3/3 |
+| Unsupported claims among findings issued | 0/3 | 2/5 |
+| Required abstentions made | 3/5 | 3/5 |
+| Missed alerts | 0/2 | 0/2 |
+| Incorrect alerts | 0/2 | 0/2 |
+
+The second trial used revision `10ef071`, the same model, runtime, source files, scoring criteria, lot order and limits. It allowed one attempt per review without retries. All four lookup histories matched the first trial. The other three reviews returned the same findings and abstentions. The model still added no alerts beyond the fields alone on these four reviews. The two unsupported statements of “unchanged” do not count as alerts.
+
+The second batch used 28 of 36 permitted requests, 24 read-only lookups, 11,988 prompt tokens and 417 completion tokens. In table order the reviews took 1.656, 1.656, 1.688 and 1.094 seconds, excluding loading. Both batches concern the same known examples. Neither tests generalization to unseen procedures.
 
 ### Score a supplied batch
 

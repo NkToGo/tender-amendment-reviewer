@@ -29,7 +29,7 @@ Stop the server after use. The client sends evidence to `127.0.0.1` on port 1876
 
 The current client identifies its response format with `responseSchema: 2` in JSON reports. A claim requires both fields and a passage label. An abstention requires `uncertain` with `none`. If either field is missing, the model can only abstain for that deadline. The client checks the response independently and records a reason code for an invalid selection without storing the rejected text. A valid pairing still needs a reviewer to confirm the passage supports the claim.
 
-The recordings below and the [four additional reviews](evaluation.md#four-additional-lot-reviews) predate this change. The revised format has only been checked offline.
+The recordings below and the [first four-lot trial](evaluation.md#four-additional-lot-reviews) predate this change. In the [second trial](evaluation.md#second-trial-on-the-same-four-lots), all four reports passed format checks. One report cited unrelated material for both deadlines.
 
 ## Reference evaluation protocol
 
