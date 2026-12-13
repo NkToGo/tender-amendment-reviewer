@@ -215,6 +215,15 @@ class ScoringTests(unittest.TestCase):
                     run["findings"] = {}
                 score_batch(self.rows, [attempt("34468-2025", run)])
 
+    def test_response_schema_revisions_cannot_be_pooled(self):
+        original = simulate("782019-2024", "16365-2025", "LOT-0001", "changed")
+        later = simulate("17175-2025", "138130-2025", "LOT-0003")
+        later["report"]["responseSchema"] = 2
+        with self.assertRaisesRegex(ValueError, "response schemas"):
+            score_batch(self.rows, [original, later])
+        original["report"]["responseSchema"] = 2
+        self.assertEqual(score_batch(self.rows, [original, later])["responseSchema"], 2)
+
     def test_failed_request_without_token_counts_retains_the_attempt(self):
         report = {
             "mode": "local_model", "model": "tender-local", "lotId": "LOT-0001",

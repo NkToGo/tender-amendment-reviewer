@@ -204,8 +204,10 @@ def score_batch(rows, attempts):
         if mode not in ("local_model", "scripted_replay", "simulated"):
             raise ValueError("Unknown execution mode")
         current = {"mode": mode, "model": run.get("model"), "task": run.get("task")}
+        if "responseSchema" in run:
+            current["responseSchema"] = run["responseSchema"]
         if condition is not None and current != condition:
-            raise ValueError("Score different methods and models separately")
+            raise ValueError("Score different methods, models and response schemas separately")
         condition = current
         results.append(score_review(remaining.pop(key), run))
     decisions = [d for result in results for d in result["decisions"].values()]

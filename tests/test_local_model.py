@@ -2,6 +2,7 @@ import http.client
 import json
 import tempfile
 import unittest
+from itertools import product
 from pathlib import Path
 from unittest.mock import patch
 from xml.etree import ElementTree as ET
@@ -106,6 +107,51 @@ class LocalModelTests(unittest.TestCase):
         self.assertNotIn("scripted", str(data))
         return json.loads(data["messages"][1]["content"])
 
+    def test_annex_reply_offers_only_consistent_claims_or_abstentions(self):
+        extracts = SOURCES.parents[1] / "development" / "extracts"
+        actions = ["inspect_notices", *LOOKUPS[1:], "read_change 1"]
+        responses = [response({"action": name}) for name in actions]
+        self.http.read.side_effect = responses + [
+            response({"submission": UNCERTAIN, "questions": UNCERTAIN}),
+        ]
+        report = local.run_local(
+            extracts / "17175-2025.xml", extracts / "138130-2025.xml", "LOT-0003",
+        )
+        self.assertEqual(report["status"], "abstained")
+        self.assertEqual(report["responseSchema"], 2)
+        self.assertEqual(report["requests"], 7)
+        payload = json.loads(self.server.request.call_args_list[-1].args[2])
+        schema = payload["response_format"]["json_schema"]["schema"]
+        allowed = {
+            ("uncertain", "none"), ("changed", "P1"), ("changed", "P2"),
+            ("unchanged", "P1"), ("unchanged", "P2"),
+        }
+        for deadline in ("submission", "questions"):
+            choices = set()
+            for branch in schema["properties"][deadline]["anyOf"]:
+                self.assertEqual(set(branch["required"]), {"wording", "passage"})
+                self.assertFalse(branch["additionalProperties"])
+                properties = branch["properties"]
+                choices.update(product(
+                    properties["wording"]["enum"], properties["passage"]["enum"],
+                ))
+            self.assertEqual(choices, allowed)
+
+    def test_invalid_combinations_stop_with_specific_codes_without_echoing_content(self):
+        for wording, passage, reason in [
+            ("uncertain", "P1", "questions_abstention_has_passage"),
+            ("changed", "none", "questions_invalid_wording_or_passage"),
+            ("unchanged", "untrusted", "questions_invalid_wording_or_passage"),
+        ]:
+            with self.subTest(wording=wording):
+                bad = {"wording": wording, "passage": passage}
+                report = self.run_replies(LOOKUPS, dict(FINDINGS, questions=bad))
+                self.assertEqual(report["status"], "stopped")
+                self.assertEqual(report["reason"], reason)
+                self.assertEqual(report["requests"], len(LOOKUPS) + 1)
+                self.assertNotIn("untrusted", str(report))
+                self.assertNotIn("findings", report)
+
     def test_only_requested_evidence_is_visible_and_selected_quotes_are_resolved(self):
         with patch("sqlite3.connect", side_effect=AssertionError), \
                 patch.object(Path, "read_text", side_effect=AssertionError):
@@ -189,8 +235,15 @@ class LocalModelTests(unittest.TestCase):
             invalid = self.run_replies(LOOKUPS, FINDINGS, path)
             partial = self.run_replies(LOOKUPS, dict(FINDINGS, submission=UNCERTAIN), path)
         self.assertEqual(invalid["status"], "stopped")
+        self.assertEqual(invalid["reason"], "submission_missing_field_evidence")
         self.assertEqual(partial["status"], "partial")
         self.assertIsNone(partial["findings"]["submission"])
+        payload = json.loads(self.server.request.call_args_list[-1].args[2])
+        schema = payload["response_format"]["json_schema"]["schema"]
+        submission = schema["properties"]["submission"]
+        self.assertEqual(submission["properties"]["wording"]["enum"], ["uncertain"])
+        self.assertEqual(submission["properties"]["passage"]["enum"], ["none"])
+        self.assertIn("anyOf", schema["properties"]["questions"])
 
     def test_unavailable_calls_or_fabricated_findings_stop_without_retry(self):
         forbidden = {"wording": "possible_conflict", "passage": "P1"}

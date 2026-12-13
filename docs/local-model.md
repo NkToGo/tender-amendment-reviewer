@@ -27,6 +27,10 @@ Stop the server after use. The client sends evidence to `127.0.0.1` on port 1876
 - The adapter labels excerpts in reading order, splitting only on line breaks and spaced dashes. The model selects a label and describes the wording as `changed`, `unchanged` or `uncertain`. The host expands the label into the exact excerpt and page citation, attaches the retrieved field IDs for that deadline and applies the [investigation checks](investigation.md#how-the-application-checks-a-response).
 - Python compares the two timestamps as instants. If the model's reading and the fields disagree about whether the deadline moved, the result is `possible_conflict`. A `changed` result means both indicate a change. The program does not check whether a date written in prose matches the new timestamp exactly. Read the full cited passage before acting.
 
+The current client identifies its response format with `responseSchema: 2` in JSON reports. A claim requires both fields and a passage label. An abstention requires `uncertain` with `none`. If either field is missing, the model can only abstain for that deadline. The client checks the response independently and records a reason code for an invalid selection without storing the rejected text. A valid pairing still needs a reviewer to confirm the passage supports the claim.
+
+The recordings below and the [four additional reviews](evaluation.md#four-additional-lot-reviews) predate this change. The revised format has only been checked offline.
+
 ## Reference evaluation protocol
 
 Use the [verified notice pair](../cases/34468-2025/README.md) for lot LOT-0001. This is one known development case. Compare the [structured fields](../README.md#compare-the-structured-deadlines) with two distinct approaches, each limited to **one** investigation. No retries or substitutions. Keep failures, partial answers and abstentions in the results. Preflight checks of sources, server health and model identity generate no answers.

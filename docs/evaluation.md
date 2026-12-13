@@ -58,6 +58,10 @@ The run used revision `9074d7e`, its [scoring rules](#how-to-score-a-result), th
 
 **Where Lot 3 stopped.** All six lookups returned evidence, including the complete lot-specific description. The seventh response reached the application, which stopped with `Decision request failed` before issuing any finding. The recording contains no rejected response, so the exact selection is unknown. A stopped review earns no credit for abstention.
 
+**Offline diagnosis.** The model could pair any of three answers with either of two passages or with no passage. Across the two deadlines, the response format allowed 81 combinations. The application accepted only 25. For example, it rejected an abstention that cited a passage. This mismatch could explain the stop. Only withholding both findings would have met the evidence requirements for this lot.
+
+The [revised response format](local-model.md#division-of-work) allows only those 25 combinations on the same evidence. An offline check tested all 81 combinations against the revised format and the application. The two checks agreed in every case. The recorded result still stands. A separate model run is needed to assess the change.
+
 ### Score a supplied batch
 
 Use `python scripts/score_evaluation.py --batch FILE --json` with a JSON list. Each entry supplies the amendment, the selected lot and the complete saved report. For example, the following Python snippet creates a batch from the existing wording recording without running the model.
@@ -81,7 +85,7 @@ with tempfile.TemporaryDirectory() as folder:
     subprocess.run([sys.executable, "scripts/score_evaluation.py", "--batch", path], check=True)
 ```
 
-Keep one attempt per amendment and lot in each batch. Use separate files for different methods, models and execution modes (`local_model`, `scripted_replay` or `simulated`). A supplied report declares its origin. Replaying a trace cannot authenticate the model or prove that inference occurred. Use the same XML files as the development set because citation IDs depend on their exact bytes.
+Keep one attempt per amendment and lot in each batch. Use separate files for different methods, models, response schema versions and execution modes (`local_model`, `scripted_replay` or `simulated`). Keep earlier unversioned reports separate from versioned ones. A supplied report declares its origin. Replaying a trace cannot authenticate the model or prove that inference occurred. Use the same XML files as the development set because citation IDs depend on their exact bytes.
 
 The command exits with status 1 for invalid inputs such as a duplicate review, a mismatched lookup trace or an inconsistent status. It never silently drops a failed attempt. A valid report that scored poorly or stopped still produces scores and exits with status 0. Inspect `metrics` for performance and `matchedBaseline` for field-only results on those same reviews. A zero denominator appears as `n/a` in text and a `null` rate in JSON.
 
