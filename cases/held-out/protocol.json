@@ -1,0 +1,38 @@
+{
+  "implementation": "909e81e9665e1fc242239898d99f934734513dfa",
+  "inputSha256": {
+    "cases/reserved.json": "88b7791b2e6520615e1f48de6f841855b91d70519db00653e6912f21feea945b",
+    "scripts/compare_deadlines.py": "aae88828796e8a6df2b275a8666619a2254773ef8128589ec41ba6b626efbff7",
+    "scripts/evidence.py": "720bd9be134e841b058a2820672471f09fd3ed7ed9f1e019b10ee938bca095e6",
+    "scripts/investigate.py": "b65228df838d8ec42ec72f610e171d74c455b06cbf0ecd8783d0bf1fe3748d1e",
+    "scripts/local_model.py": "bd9da2364b9b1b9cde538657fc844a944d28e06e27b8c5f145057225ee2373c3",
+    "scripts/score_evaluation.py": "84f724c5a972ea657956a5ee725fa70e803afaa74fc62afe69a6391db0f1b6ea",
+    "scripts/verify_evaluation.py": "1abc19768c98efe0934e43f5c5c295db4d24113ff417eabb535ecdd628f2c6fd",
+    "scripts/verify_case.py": "db63ada14f328ce2e70b6c984e1e633ab80a03b671a5bbae6a3f94347904a6c9"
+  },
+  "selection": "First four eligible procedures in cases/reserved.json order. Verify both publication IDs, procedure IDs and the amendment link. Choose the lowest common lot ID targeted by a nonempty English change. Keep missing deadlines. Record exclusions and stop at four or exhaustion.",
+  "baseline": "Compare both structured deadlines on the same pair and lot. Equal timestamps alone cannot establish what the buyer wrote.",
+  "criterion": "Apply docs/evaluation.md at the pinned revision to submission and questions independently. Require both fields, the correct movement label and an exact supporting excerpt with valid citations. Otherwise require abstention when setting targets. Check cited meaning manually. Both deadlines must pass for a review to pass.",
+  "modelOutcomes": "Score all original proposals, including withheld claims. Stopped reviews retain both targets without abstention credit. Count missed and incorrect alerts, unsupported claims and both types of abstention with denominators. Report zero denominators as unavailable.",
+  "reviewerOutcomes": "Count visible findings, missed alerts, incorrect alerts, unsupported claims reaching the reviewer and proposals sent to manual review separately. Withholding a claim never earns model abstention credit. Preserve timestamps requiring manual confirmation.",
+  "run": "One independent client per selected lot in order, same offline server. No prior answers or review history. Retain every outcome, including failures and latency. No retries, substitutions or changes after viewing the cases. Keep this evaluation separate from development.",
+  "model": "Qwen3-4B-Instruct-2507-Q6_K.gguf",
+  "modelSha256": "cd7b21b38b3e71400587c184b6a9b04d3beb4d13fdae6464d4075dee4f1bc5ad",
+  "runtime": "llama.cpp 59b7165 CUDA12 on RTX 5070 Laptop GPU",
+  "runtimeSha256": "a004d0e8adab4f610cdabb39c3efd19f9c46579a6d47d12bbcc4c34e79de5a15",
+  "flags": "--alias tender-local --host 127.0.0.1 --port 18765 --offline --no-ui --cors-origins localhost --no-agent --no-slots --no-mmproj --no-context-shift -c 8192 -ngl 99 -np 1 -n 256 --no-warmup",
+  "responseSchema": 2,
+  "limits": {
+    "attemptsPerLot": 1,
+    "maxRequestsTotal": 36,
+    "maxRequestsPerLot": 9,
+    "maxReadOnlyCallsPerLot": 8,
+    "tokensPerResponse": 256,
+    "temperature": 0,
+    "seed": 42,
+    "acceptanceSecondsPerLot": 180,
+    "socketSeconds": 45,
+    "requestBytes": 6400,
+    "responseBytes": 32768
+  }
+}
