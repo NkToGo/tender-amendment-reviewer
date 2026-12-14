@@ -124,17 +124,22 @@ def record(database, key):
         print("No decision saved.")
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def add_history_options(parser, default_dir):
+    parser.add_argument("--record", action="store_true", help="prompt for a new decision")
+    parser.add_argument(
+        "--state-dir", type=Path, default=default_dir,
+        help="directory for local review history (default: %(default)s)",
+    )
+
+
+def add_review_options(parser):
     parser.add_argument("original", type=Path, help="original notice XML")
     parser.add_argument("amendment", type=Path, help="amendment XML")
     parser.add_argument("--lot", required=True, help="lot identifier shared by both notices")
-    parser.add_argument("--record", action="store_true", help="prompt for a new decision")
-    parser.add_argument(
-        "--state-dir", type=Path, default=Path.home() / ".tender-amendment-reviewer",
-        help="directory for local review history (default: %(default)s)",
-    )
-    args = parser.parse_args()
+    add_history_options(parser, Path.home() / ".tender-amendment-reviewer")
+
+
+def run_review(args):
     try:
         original = read_notice(args.original)
         amendment = read_notice(args.amendment)
@@ -159,6 +164,12 @@ def main():
         print(f"Review failed: {error}", file=sys.stderr)
         return 1
     return 0
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    add_review_options(parser)
+    return run_review(parser.parse_args())
 
 
 if __name__ == "__main__":

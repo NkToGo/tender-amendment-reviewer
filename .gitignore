@@ -4,6 +4,7 @@
 __pycache__/
 .venv/
 /sources/
+/dist/
 reviews.sqlite3
 reviews.sqlite3-*
 *.gguf

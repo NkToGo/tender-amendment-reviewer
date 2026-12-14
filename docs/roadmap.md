@@ -14,7 +14,9 @@ The [local model evaluation](local-model.md#observed-results) completes the firs
 
 Milestone 2 has [five development reviews](evaluation.md). The [offline scorer](evaluation.md#score-the-recordings) checks both approaches on the first review and [two separate trials on the other four lots](evaluation.md#second-trial-on-the-same-four-lots). Three of four passed in each trial. The annex review finished in the second trial, but the model cited unrelated material for two deadline claims. The [current excerpt check](evaluation.md#check-the-annex-offline) withheld both claims in offline replay.
 
-The [held-out evaluation](held-out.md#recorded-results) completes the second milestone. The model identified all three supported extensions. The application showed one change alert and referred two valid alerts and two unsupported claims to a reviewer. The next milestone covers packaging, clean installation and a walkthrough of recorded evidence.
+The [held-out evaluation](held-out.md#recorded-results) completes the second milestone. The model identified all three supported extensions. The application showed one change alert and referred two valid alerts and two unsupported claims to a reviewer.
+
+The [portable installation](../INSTALL.md) opens all nine sample reviews, saves decisions and replays the four held-out recordings offline. Milestone 3 also calls for a shareable walkthrough that identifies the sources and execution mode of each example.
 
 ## Supported review workflow
 

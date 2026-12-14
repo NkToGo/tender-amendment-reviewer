@@ -21,5 +21,5 @@ jobs:
         run: python3 scripts/score_evaluation.py
       - name: Compare held-out proposals with the findings shown to reviewers
         run: python3 scripts/score_held_out.py
-      - name: Test deadline comparison, investigation and local review
+      - name: Test evidence, local review and a clean offline ZIP installation
         run: python3 -m unittest discover -s tests -v

@@ -135,12 +135,12 @@ def print_scores(result):
           f"{totals['elapsedSeconds']:.3f} s excluding model loading")
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     output = parser.add_mutually_exclusive_group()
     output.add_argument("--json", action="store_true", help="include traces, usage and metrics")
     output.add_argument("--reviews", action="store_true", help="show the recorded reviewer view")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     try:
         verified = held.verify()
         held.verify_text(RECORD, RECORD_SHA256)

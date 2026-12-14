@@ -1,14 +1,14 @@
 # Tender Amendment Reviewer
 
-When a buyer changes a tender, a bid manager needs to know which part of the bid to revisit. This project starts with a published amendment where the submission deadline in the change description disagrees with the deadline in the notice's structured data.
+When a buyer extends a deadline in the text of an amendment, the date fields can still show the old deadline. Tender Amendment Reviewer lets a bid manager compare both sources for one lot, check the question deadline separately and save a decision with a reason.
 
-**[Inspect the first case](cases/34468-2025/README.md)** or try the offline walkthrough from the repository root with Python 3.8 or later.
+**[Run the offline reviewer](INSTALL.md)** with Python 3.8 or later and SQLite. From the extracted folder or the repository root, open the [first amendment](cases/34468-2025/README.md).
 
 ```sh
-python scripts/replay_investigation.py
+python tender.py sample
 ```
 
-The [scripted replay](docs/investigation.md) shows why a team should confirm the submission date while keeping the question deadline separate. The tool choices and proposed findings are hand-authored. The program runs each lookup on the published XML and checks the citations. No model runs in this walkthrough.
+Compare the **30 January** submission fields with the **27 February** extension in the buyer's text. Run `python tender.py sample --record` to save a practice decision, then reopen the sample to see it. Practice history is separate from regular reviews by default. Run `python tender.py list` for all nine samples.
 
 **For a real bid, [review the date fields and the buyer's text together](#review-a-tender-lot).** The optional model can point to useful passages. Its alerts alone can miss a change.
 
@@ -19,8 +19,8 @@ On [four tenders set aside for evaluation](docs/held-out.md#recorded-results), t
 Replay the recorded reviewer view, then compare it with the original proposals and the answer key. Both commands work offline without a model server.
 
 ```sh
-python scripts/score_held_out.py --reviews
-python scripts/score_held_out.py
+python tender.py recordings
+python tender.py scores
 ```
 
 ## Check other amendments
@@ -35,20 +35,22 @@ python scripts/verify_evaluation.py
 
 The [development recordings](docs/evaluation.md#score-the-recordings) include two attempts on the [first tender](docs/local-model.md#observed-results) and two separate trials on four other lots. Score those recordings with `python scripts/score_evaluation.py`. Verify the separate held-out selection and answer key with `python scripts/verify_held_out.py`.
 
+For the [scripted investigation](docs/investigation.md), run `python scripts/replay_investigation.py`. It performs hand-authored lookups on the first pair of notices and checks the citations. No model runs during replay.
+
 ## Review a tender lot
 
-To review the evidence yourself and optionally save a decision, use Python with its standard SQLite module.
+Use your original TED XML file, amendment and lot identifier. The command displays the evidence before asking for any decision.
 
 ```sh
-python scripts/review.py cases/34468-2025/sources/751779-2024.xml cases/34468-2025/sources/34468-2025.xml --lot LOT-0001
+python tender.py review original.xml amendment.xml --lot LOT-0001
 ```
 
-Look at the submission dates. Both fields say **30 January 2025**, but the buyer's change description gives **27 February 2025**. The question deadline stays at **9 January 2025**. The command displays English descriptions of changes linked explicitly to this lot. A person still needs to interpret the text and check any wider changes or attachments.
+The command displays English descriptions of changes linked explicitly to this lot. A person still needs to interpret the text and check any wider changes or attachments.
 
 ### Save and reopen a decision
 
 1. Add `--record` to the command. Enter your name or initials and select **Submission** or **Questions**.
-2. Choose **Needs confirmation**, **Change confirmed** or **No change**. For this case, select **Submission** and **Needs confirmation**, then enter a follow-up such as “Ask the buyer which submission date applies.”
+2. Choose **Needs confirmation**, **Change confirmed** or **No change**. Record a reason or follow-up such as “Ask the buyer which submission date applies.”
 3. Confirm with `y` to save. Run the original command again without `--record` to see the evidence and decision history. Each save adds a dated entry so earlier decisions remain visible.
 
 Keep both XML files. The review matches the lot, publication numbers and SHA-256 hashes of both documents. You can rename the files. If the same publication numbers appear with different file contents, the command warns about the other version and keeps its decisions separate.
@@ -81,12 +83,13 @@ Replace `read_change 1` with `read_deadline amendment submission` to see the con
 
 ## Verify the first case
 
-Run the source verifier and tests from the repository root. The verifier checks the included downloads against the recorded case, including the text of the amendment. The review tests use temporary databases.
+Run the source verifier from either installation. It checks the included downloads against the recorded case, including the text of the amendment.
 
 ```sh
 python scripts/verify_case.py cases/34468-2025/sources
-python -m unittest discover -s tests -v
 ```
+
+From a source checkout, run `python -m unittest discover -s tests -v` to test the reviewer and a fresh ZIP installation. Review tests use temporary databases.
 
 To check an independent download, save the original and amended XML records from TED into the same directory. You can do this in PowerShell.
 
