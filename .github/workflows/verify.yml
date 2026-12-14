@@ -17,7 +17,9 @@ jobs:
         run: python3 scripts/verify_evaluation.py
       - name: Verify held-out selection, citations and deadline targets
         run: python3 scripts/verify_held_out.py
-      - name: Score the recorded investigations offline
+      - name: Score the recorded development investigations offline
         run: python3 scripts/score_evaluation.py
+      - name: Compare held-out proposals with the findings shown to reviewers
+        run: python3 scripts/score_held_out.py
       - name: Test deadline comparison, investigation and local review
         run: python3 -m unittest discover -s tests -v

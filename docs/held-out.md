@@ -1,6 +1,41 @@
 # Held-out tender reviews
 
-These four reviews test whether the reviewer can distinguish a change to a date field from a claim supported by the buyer's wording. The expected answers are fixed. No model has been evaluated on these pairs yet.
+These four reviews test whether the reviewer can distinguish a change to a date field from a claim supported by the buyer's wording. The implementation and selection rules were fixed before retrieving the notices. The [answer key](../cases/held-out/expectations.json) was fixed before running the model.
+
+## Recorded results
+
+**Only one of three supported extensions appeared as a change alert.** The model identified all three. The application referred two to a person because its [excerpt check](local-model.md#checking-the-selected-excerpt) did not recognize their wording. Both timestamps and the excerpt remained visible for comparison. The same check blocked two unsupported claims on a different lot.
+
+Replay the [recording](../cases/held-out/local-wording-v2-batch.json) from the repository root. The first command shows what a bid manager would see. The second compares that view with the original proposals and expected answers. Add `--json` to the second command for individual decisions, tool traces, timings and usage. Neither command starts a model or opens saved decisions.
+
+```sh
+python scripts/score_held_out.py --reviews
+python scripts/score_held_out.py
+```
+
+| Amendment and lot | Before the excerpt check | Shown to the reviewer | Seconds |
+| --- | --- | --- | ---: |
+| 642063-2025 · 1 | Correct submission change, no questions claim | Manual review of “date of submission”. The model selected the submission line and excluded opening. | 1.719 |
+| 644453-2025 · 1 | Correct submission change, no questions claim | Manual review of “Deadline for submission and opening”. The malformed date still needs confirmation. | 1.703 |
+| 677307-2025 · 1 | Both claims correct | Submission changed, questions unchanged. The time zone still needs confirmation. | 1.750 |
+| 688648-2025 · 21 | Two unsupported change claims based on “new value” | Manual review of both deadlines. The fields moved, but the wording identifies neither deadline. | 1.703 |
+
+| Measure | Fields alone | Before the excerpt check | Shown to the reviewer |
+| --- | ---: | ---: | ---: |
+| Required alerts missed | 0/3 | 0/3 | 2/3 |
+| Alerts outside the wording targets, among alerts issued | 2/5 | 2/5 | 0/1 |
+| Required findings supported by citations | — | 4/4 | 2/4 |
+| Unsupported claims among findings issued | — | 2/6 | 0/2 |
+
+The [scoring rules](evaluation.md#how-to-score-a-result) count the two extra alerts on lot 21 as incorrect against the wording targets. Both date fields really moved. A reviewer should investigate those movements even though the buyer gave no usable explanation. The model added no alerts beyond the fields on these four lots.
+
+Before screening, three of four reviews met both targets. All four finished. The model abstained on two of four deadlines requiring abstention and produced all four required findings. Both correct abstentions concerned missing questions fields, where the response format allowed only abstention. The application referred four proposals across three reviews to a person. Two were supported and two were unsupported. A referral earns no model abstention credit.
+
+The [pinned Qwen3 model](../cases/held-out/protocol.json) ran locally on the same server for all four independent clients. Checkout `009a896` contained the frozen reviewer from `909e81e`. Each client inspected the pair, read four deadline fields and retrieved the change description before answering. There were 28 requests of 36 allowed, 24 read-only lookups, 12,027 prompt tokens and 457 completion tokens. Total client time was 6.875 seconds excluding model loading. There were no retries.
+
+The offline scorer verifies the recording digest, replays the citations on the held-out extracts with the frozen scoring code and checks the recorded screening decisions. It cannot authenticate the original inference server or establish performance across TED. The four pairs are now known examples.
+
+## Verify the answer key
 
 From the repository root, run the following command with Python 3.8 or later. Add `--json` for the expected labels, evidence phrases and review notes. It needs no network, model server or decision database.
 
@@ -29,11 +64,9 @@ python scripts/review.py cases/held-out/extracts/620535-2025.xml cases/held-out/
 
 ## Selection and scoring
 
-The [protocol](../cases/held-out/protocol.json) pins revision `909e81e`, the [candidate order](../cases/reserved.json), the model and the [scoring rules](evaluation.md#how-to-score-a-result). The reviewer and selection rules were fixed before retrieving the notices. The first four pairs qualified without exclusions. The last pair has 114 lots in each notice. The amendment names 17 common lots and LOT-0021 comes first in ascending order. The other four procedures remain unopened.
+The first four pairs in the [candidate order](../cases/reserved.json) qualified without exclusions. The last pair has 114 lots in each notice. The amendment names 17 common lots and LOT-0021 comes first in ascending order. The other four procedures remain unopened.
 
-The [answer key](../cases/held-out/expectations.json) records the source hashes, timestamps, citation IDs, supporting clauses and follow-up checks. Keep the answer key and scores outside model inputs. Provide the reviewer only the paired [XML extracts](../cases/held-out/extracts/) and selected lot. Use one attempt per row in table order, with no retries or substitutions.
-
-Report the structured comparison, the model's original proposals and the findings visible to a reviewer separately. Count a claim that the [excerpt check](local-model.md#checking-the-selected-excerpt) blocks against the model's evidence quality. Record the intervention separately without awarding abstention credit. Keep all failed reviews and report denominators. For lot 21, explain why the two real field changes fall outside the three required text-supported alerts.
+The [answer key](../cases/held-out/expectations.json) records the source hashes, timestamps, citation IDs, supporting clauses and follow-up checks. Each client received only the paired [XML extracts](../cases/held-out/extracts/) and selected lot. The model received no answer key, scores or prior reviews. Each row had one attempt in table order with no substitutions.
 
 ## Recheck the downloads
 

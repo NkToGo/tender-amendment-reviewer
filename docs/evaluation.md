@@ -160,7 +160,7 @@ Keep the reserved documents out of development. Once the implementation is fixed
 
 Before any measured run, freeze the selected documents, hashes, expected findings and evidence, implementation revision, model build, request and time limits and attempt count. Use one attempt per review and the [local resource limits](local-model.md#reference-evaluation-protocol). Keep stopped runs and abstentions. Never replace a case after seeing its output. Publish separate results for development and reserved reviews.
 
-The [held-out evidence check](held-out.md) covers the first four procedures. All four qualified. The remaining four stay in reserve. The development commands continue to check only the reserved identifiers.
+The [held-out recording](held-out.md#recorded-results) covers the first four procedures. All four qualified. Run `python scripts/score_held_out.py` to compare proposals with the findings shown to a person. The remaining four stay in reserve. The development commands continue to check only the reserved identifiers.
 
 ## Check the published downloads
 

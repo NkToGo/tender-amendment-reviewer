@@ -37,7 +37,7 @@ After the model responds, the client looks for a recognizable English reference 
 
 When the check fails, the command shows **Manual review required**, the timestamps and the quoted evidence. JSON reports use `manual_review` and set that deadline's entry in `findings` to `null`. The original proposal remains under `withheld` for audit and scoring. An independent finding for the other deadline stays visible.
 
-This check can miss unfamiliar wording and cannot tell whether the passage actually confirms the model's reading. Review the full source before deciding. The [offline example](evaluation.md#check-the-annex-offline) uses the recorded annex response. All recorded trials predate this check.
+This check can miss unfamiliar wording and cannot tell whether the passage actually confirms the model's reading. Review the full source before deciding. The [offline example](evaluation.md#check-the-annex-offline) uses an earlier recorded annex response. In the [held-out trial](held-out.md#recorded-results), the running application withheld two valid extension alerts and two unsupported claims. Always compare the dates and read the complete change description.
 
 ## Reference evaluation protocol
 

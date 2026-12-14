@@ -10,14 +10,17 @@ python scripts/replay_investigation.py
 
 The [scripted replay](docs/investigation.md) shows why a team should confirm the submission date while keeping the question deadline separate. The tool choices and proposed findings are hand-authored. The program runs each lookup on the published XML and checks the citations. No model runs in this walkthrough.
 
-**[Compare the two recorded local model runs](docs/local-model.md#observed-results)** on the same tender. The first assessment failed validation. When the model read the buyer's wording and Python compared the timestamps, the reviewer flagged the submission conflict and kept the question deadline unchanged. This result covers one known case.
+**For a real bid, [review the date fields and the buyer's text together](#review-a-tender-lot).** The optional model can point to useful passages. Its alerts alone can miss a change.
 
-The reviewer passed [three of four additional lot reviews](docs/evaluation.md#four-additional-lot-reviews) in each of two trials. Both the reviewer and the fields alone caught both extensions. On a technical annex, the first trial stopped. The [second trial](docs/evaluation.md#second-trial-on-the-same-four-lots) produced two unsupported claims that deadlines were unchanged. [Replaying that result](docs/evaluation.md#check-the-annex-offline) through the current application sends both claims to manual review.
+## What would a bid manager see?
 
-To [score all recordings](docs/evaluation.md#score-the-recordings) against the published evidence, run the command below. It works offline and needs no model server.
+On [four tenders set aside for evaluation](docs/held-out.md#recorded-results), the model identified all three supported extensions. The application displayed one as a change alert and sent two to manual review. It also withheld two claims that the buyer's wording did not support.
+
+Replay the recorded reviewer view, then compare it with the original proposals and the answer key. Both commands work offline without a model server.
 
 ```sh
-python scripts/score_evaluation.py
+python scripts/score_held_out.py --reviews
+python scripts/score_held_out.py
 ```
 
 ## Check other amendments
@@ -30,7 +33,7 @@ python scripts/verify_evaluation.py
 
 `Fields` shows what the structured date comparison found. `Expected` shows the target for a review of the wording and fields together. This command checks the evidence without running AI.
 
-The [four held-out reviews](docs/held-out.md) have a separate answer key. Verify their selection, evidence and citations offline with `python scripts/verify_held_out.py`. These are expected answers. No model results are available for this set yet.
+The [development recordings](docs/evaluation.md#score-the-recordings) include two attempts on the [first tender](docs/local-model.md#observed-results) and two separate trials on four other lots. Score those recordings with `python scripts/score_evaluation.py`. Verify the separate held-out selection and answer key with `python scripts/verify_held_out.py`.
 
 ## Review a tender lot
 
@@ -99,4 +102,4 @@ Verification runs offline against those downloads. It checks the source fingerpr
 
 ## Release scope
 
-The local workflow covers English-language TED amendments. The manual review and scripted example run with Python alone. The optional [local model command](docs/local-model.md) needs a separate inference server. The [release roadmap](docs/roadmap.md) describes the milestones and acceptance checks.
+The local workflow covers [human review of a selected lot](docs/roadmap.md#supported-review-workflow) in English-language TED amendments. The manual review and recorded examples run with Python alone. The optional [local model command](docs/local-model.md) needs a separate inference server.

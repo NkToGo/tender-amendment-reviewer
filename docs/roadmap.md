@@ -14,6 +14,12 @@ The [local model evaluation](local-model.md#observed-results) completes the firs
 
 Milestone 2 has [five development reviews](evaluation.md). The [offline scorer](evaluation.md#score-the-recordings) checks both approaches on the first review and [two separate trials on the other four lots](evaluation.md#second-trial-on-the-same-four-lots). Three of four passed in each trial. The annex review finished in the second trial, but the model cited unrelated material for two deadline claims. The [current excerpt check](evaluation.md#check-the-annex-offline) withheld both claims in offline replay.
 
-The [held-out evaluation](held-out.md) has four verified pairs and a separate answer key. Running the frozen reviewer, comparing its original claims with the findings shown to a person and deciding the supported scope remain open.
+The [held-out evaluation](held-out.md#recorded-results) completes the second milestone. The model identified all three supported extensions. The application showed one change alert and referred two valid alerts and two unsupported claims to a reviewer. The next milestone covers packaging, clean installation and a walkthrough of recorded evidence.
 
-This release covers review and evidence capture. Calendar writes, bid submission, unrestricted monitoring and unattended resolution of conflicting deadlines are outside its scope.
+## Supported review workflow
+
+Use the [manual review command](../README.md#review-a-tender-lot) for one lot in a linked pair of English-language TED notices. Compare submission and question timestamps, inspect all matching descriptions and save or reopen a human decision. Check field changes even when the buyer's wording is vague. Read the text even when the fields agree.
+
+The optional model can suggest passages and flag possible conflicts for review. A person must check the cited meaning, confirm ambiguous dates or time zones and obtain any missing attachments. The held-out sample contains no conflict case. The first development case illustrates a conflict but cannot establish detection reliability.
+
+The release does not support relying on model alerts alone, setting authoritative dates, calendar writes, bid submission or unattended monitoring.
