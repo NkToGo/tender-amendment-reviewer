@@ -1,3 +1,4 @@
 # Preserve the pinned bytes of both published downloads and reduced extracts.
 cases/*/sources/*.xml -text
 cases/development/extracts/*.xml -text
+cases/held-out/extracts/*.xml -text

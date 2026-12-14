@@ -154,11 +154,13 @@ Record a zero denominator as unavailable. Keep lookup order, request counts, tok
 
 ## Reserve unseen procedures
 
-The [reserved list](../cases/reserved.json) contains identifiers for eight other procedures. The [TED Search API](https://docs.ted.europa.eu/api/latest/search.html) query in that file selects English-language competition notices with lot-level changes from October through December 2025. Only publication metadata and identifiers were requested. In ascending publication number order, take the first eight distinct procedures with a prior publication number from 2025, excluding development procedures. No reserved notice text or model result is included.
+The [reserved list](../cases/reserved.json) contains identifiers for eight other procedures. The [TED Search API](https://docs.ted.europa.eu/api/latest/search.html) query in that file selects English-language competition notices with lot-level changes from October through December 2025. The initial search requested only publication metadata and identifiers. In ascending publication number order, take the first eight distinct procedures with a prior publication number from 2025, excluding development procedures.
 
 Keep the reserved documents out of development. Once the implementation is fixed, take the first four eligible pairs in list order. Require linked notices from the listed procedure and at least one common lot explicitly targeted by an English change. Use the first such lot in ascending lot ID order. Keep missing deadlines eligible. Record any exclusion and its reason before inference. If fewer than four qualify, report the shortfall.
 
 Before any measured run, freeze the selected documents, hashes, expected findings and evidence, implementation revision, model build, request and time limits and attempt count. Use one attempt per review and the [local resource limits](local-model.md#reference-evaluation-protocol). Keep stopped runs and abstentions. Never replace a case after seeing its output. Publish separate results for development and reserved reviews.
+
+The [held-out evidence check](held-out.md) covers the first four procedures. All four qualified. The remaining four stay in reserve. The development commands continue to check only the reserved identifiers.
 
 ## Check the published downloads
 

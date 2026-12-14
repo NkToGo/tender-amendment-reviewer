@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<NoticeExtract xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:efac="http://data.europa.eu/p27/eforms-ubl-extension-aggregate-components/1" xmlns:efbc="http://data.europa.eu/p27/eforms-ubl-extension-basic-components/1">
+  <cbc:ContractFolderID>660f1b5b-8d93-4349-8e56-ba897d201087</cbc:ContractFolderID>
+  <efac:Publication>
+    <efbc:NoticePublicationID schemeName="ojs-notice-id">00642063-2025</efbc:NoticePublicationID>
+    <efbc:PublicationDate>2025-10-01+02:00</efbc:PublicationDate>
+  </efac:Publication>
+  <efac:Changes>
+    <efbc:ChangedNoticeIdentifier>562743-2025</efbc:ChangedNoticeIdentifier>
+    <efac:Change>
+      <efbc:ChangeDescription languageID="ENG">date of submission 20/10/2025 at 16h &amp;
+opening date 20/10/2025 at 16h30</efbc:ChangeDescription>
+      <efac:ChangedSection>
+        <efbc:ChangedSectionIdentifier>LOT-0001</efbc:ChangedSectionIdentifier>
+      </efac:ChangedSection>
+    </efac:Change>
+  </efac:Changes>
+  <cac:ProcurementProjectLot>
+    <cbc:ID schemeName="Lot">LOT-0001</cbc:ID>
+    <cac:TenderingProcess>
+      <cac:TenderSubmissionDeadlinePeriod>
+        <cbc:EndDate>2025-10-20+02:00</cbc:EndDate>
+        <cbc:EndTime>16:00:00+02:00</cbc:EndTime>
+      </cac:TenderSubmissionDeadlinePeriod>
+    </cac:TenderingProcess>
+  </cac:ProcurementProjectLot>
+</NoticeExtract>

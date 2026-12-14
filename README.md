@@ -30,6 +30,8 @@ python scripts/verify_evaluation.py
 
 `Fields` shows what the structured date comparison found. `Expected` shows the target for a review of the wording and fields together. This command checks the evidence without running AI.
 
+The [four held-out reviews](docs/held-out.md) have a separate answer key. Verify their selection, evidence and citations offline with `python scripts/verify_held_out.py`. These are expected answers. No model results are available for this set yet.
+
 ## Review a tender lot
 
 To review the evidence yourself and optionally save a decision, use Python with its standard SQLite module.

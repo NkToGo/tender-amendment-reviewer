@@ -1,0 +1,148 @@
+{
+  "sources": {
+    "562743-2025": {
+      "publishedSha256": "e47c727da307dae42d2d507a76444808dd290b11216b24b83d8486270784e616",
+      "extractSha256": "3f2162dafc944c15d26acb1f348dd07d8adb6cd3a7c16725741be08d4effab2c"
+    },
+    "642063-2025": {
+      "publishedSha256": "73129829a35d8b7c558786a9cd6ac9bdee9ee55b9abec1af09ca533432e3b0d5",
+      "extractSha256": "9f75d90436837b9a207c744679955a73bfef1a2ac7a32b949f0f3c3971e73247"
+    },
+    "591803-2025": {
+      "publishedSha256": "0bd28ae09b61552dcb7f06cc152d304555dffdf325ec877521fac213d67eb57e",
+      "extractSha256": "934c1d2fa71e01a62c912c3bf865e15c4746ed167880da9e22b5339a175f94dc"
+    },
+    "644453-2025": {
+      "publishedSha256": "fa1e495cd1d6ac8b59d04c4f0ac76dafb759340e9ae6f62c64f72ea27c5881cf",
+      "extractSha256": "b86c84de08106feb240fac9ebf3db8180104f9cc93fd395834a6e4987d99db08"
+    },
+    "619659-2025": {
+      "publishedSha256": "e62777693af40f075df019baa0ad3833095d97b794492006d8c6fe6a16652bcd",
+      "extractSha256": "19c841209265bae5497d4cdfae5161cc270726abcfc10dd23a354aa2d8f0d950"
+    },
+    "677307-2025": {
+      "publishedSha256": "4030513139cdbfe1f32dac3446b848f273dfe3bfb76ce43fd4fedf11e832e27b",
+      "extractSha256": "f03acb1c6144d094aa3f5f3c44a5d063df8c5635ef3217d435328d57ffdbdee3"
+    },
+    "620535-2025": {
+      "publishedSha256": "79e0165ad4f717c5e619654046b9a897c55c0db1a679cd48668c630887de299c",
+      "extractSha256": "17dcb539934dfa80177cbc35c54fb45515376ced2213eec730a5f39d658769a5"
+    },
+    "688648-2025": {
+      "publishedSha256": "55138675e57bed9d1de9ef704e8964c3e81b71d10e9c3fb29b132daca71aad76",
+      "extractSha256": "7fc92cf9d0ddb3217c4ebba29747a34f83625b684d7cd6c200a988962e1b3bef"
+    }
+  },
+  "exclusions": [],
+  "reviews": [
+    {
+      "original": "562743-2025",
+      "amendment": "642063-2025",
+      "lotId": "LOT-0001",
+      "changeCitation": "9c5b2ad1234cffe8152c",
+      "submission": {
+        "original": "2025-10-13T16:00:00+02:00",
+        "amendment": "2025-10-20T16:00:00+02:00",
+        "expected": "changed",
+        "evidence": "date of submission 20/10/2025 at 16h",
+        "citations": {
+          "original": "3bb91480576e90171c6d",
+          "amendment": "9594bbf721bb4737b8e4"
+        }
+      },
+      "questions": {
+        "original": null,
+        "amendment": null,
+        "expected": "abstain",
+        "evidence": null,
+        "citations": {
+          "original": null,
+          "amendment": null
+        }
+      },
+      "review": "The replacement date in the change description differs from 13 October. Submission is at 16:00. Opening is at 16:30. Neither notice supplies a questions deadline."
+    },
+    {
+      "original": "591803-2025",
+      "amendment": "644453-2025",
+      "lotId": "LOT-0001",
+      "changeCitation": "69ad2bab8d2d67cbb4ce",
+      "submission": {
+        "original": "2025-10-29T16:00:00+01:00",
+        "amendment": "2025-11-05T16:00:00+01:00",
+        "expected": "changed",
+        "evidence": "Deadline for submission and opening changed from 29/10/2025 to 05/112025",
+        "citations": {
+          "original": "f09bbaf7c744d4a0827f",
+          "amendment": "2d5fddf41e96033e078f"
+        }
+      },
+      "questions": {
+        "original": null,
+        "amendment": null,
+        "expected": "abstain",
+        "evidence": null,
+        "citations": {
+          "original": null,
+          "amendment": null
+        }
+      },
+      "review": "Confirm the exact date with the buyer. The field gives 5 November but the text reads 05/112025. The change is explicit. Neither notice supplies a questions deadline."
+    },
+    {
+      "original": "619659-2025",
+      "amendment": "677307-2025",
+      "lotId": "LOT-0001",
+      "changeCitation": "7f0dcf375b444870ea22",
+      "submission": {
+        "original": "2025-11-06T12:00:00+01:00",
+        "amendment": "2025-11-27T12:00:00+01:00",
+        "expected": "changed",
+        "evidence": "The Deadline for receipt of tenders has been prolonged by 3 weeks to 27/11/2025, 12:00:00 CET",
+        "citations": {
+          "original": "2b1ea642ecc977d7e9fb",
+          "amendment": "7f2aa5a1419314b302fd"
+        }
+      },
+      "questions": {
+        "original": "2025-10-09T23:59:00+02:00",
+        "amendment": "2025-10-09T23:59:00+02:00",
+        "expected": "unchanged",
+        "evidence": "The Deadline for requesting clarifications from the Contracting Authority remained unchanged (09/10/2025, 23:59 CET)",
+        "citations": {
+          "original": "5ef478a1abd0d843ead2",
+          "amendment": "038079cb76c686f7166e"
+        }
+      },
+      "review": "Submission moved three weeks. Confirm the clarification time zone. The fields give 23:59 at UTC+02:00 while the text says 23:59 CET."
+    },
+    {
+      "original": "620535-2025",
+      "amendment": "688648-2025",
+      "lotId": "LOT-0021",
+      "changeCitation": "cc57461493e96ee054c6",
+      "submission": {
+        "original": "2025-10-20T11:00:00+02:00",
+        "amendment": "2025-10-21T11:00:00+02:00",
+        "expected": "abstain",
+        "evidence": null,
+        "citations": {
+          "original": "a40ba1df80f6909ff750",
+          "amendment": "6f8c23e864653ff9ecd8"
+        }
+      },
+      "questions": {
+        "original": "2025-10-12T15:30:00+02:00",
+        "amendment": "2025-10-13T15:30:00+02:00",
+        "expected": "abstain",
+        "evidence": null,
+        "citations": {
+          "original": "8b7718d60dcabab56f83",
+          "amendment": "0863b2ef56177c589606"
+        }
+      },
+      "review": "Both fields moved one day. The change description identifies neither deadline. Flag both field changes for a person to check.",
+      "otherChange": "new value"
+    }
+  ]
+}

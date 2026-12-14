@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<NoticeExtract xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:efac="http://data.europa.eu/p27/eforms-ubl-extension-aggregate-components/1" xmlns:efbc="http://data.europa.eu/p27/eforms-ubl-extension-basic-components/1">
+  <cbc:ContractFolderID>32520262-70b2-43a1-80ad-704908acb2dd</cbc:ContractFolderID>
+  <efac:Publication>
+    <efbc:NoticePublicationID schemeName="ojs-notice-id">00677307-2025</efbc:NoticePublicationID>
+    <efbc:PublicationDate>2025-10-15+02:00</efbc:PublicationDate>
+  </efac:Publication>
+  <efac:Changes>
+    <efbc:ChangedNoticeIdentifier>619659-2025</efbc:ChangedNoticeIdentifier>
+    <efac:Change>
+      <efbc:ChangeDescription languageID="ENG">The Deadline for receipt of tenders has been prolonged by 3 weeks to 27/11/2025, 12:00:00 CET), with subsequent provisional dates of procurement calendar revised accordingly. The Deadline for requesting clarifications from the Contracting Authority remained unchanged (09/10/2025, 23:59 CET). A revised version of the Timetable in the Instructions to tenderers will be available shortly</efbc:ChangeDescription>
+      <efac:ChangedSection>
+        <efbc:ChangedSectionIdentifier>LOT-0001</efbc:ChangedSectionIdentifier>
+      </efac:ChangedSection>
+    </efac:Change>
+  </efac:Changes>
+  <cac:ProcurementProjectLot>
+    <cbc:ID schemeName="Lot">LOT-0001</cbc:ID>
+    <cac:TenderingProcess>
+      <cac:TenderSubmissionDeadlinePeriod>
+        <cbc:EndDate>2025-11-27+01:00</cbc:EndDate>
+        <cbc:EndTime>12:00:00+01:00</cbc:EndTime>
+      </cac:TenderSubmissionDeadlinePeriod>
+      <cac:AdditionalInformationRequestPeriod>
+        <cbc:EndDate>2025-10-09+02:00</cbc:EndDate>
+        <cbc:EndTime>23:59:00+02:00</cbc:EndTime>
+      </cac:AdditionalInformationRequestPeriod>
+    </cac:TenderingProcess>
+  </cac:ProcurementProjectLot>
+</NoticeExtract>

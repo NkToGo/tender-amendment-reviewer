@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<NoticeExtract xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:efac="http://data.europa.eu/p27/eforms-ubl-extension-aggregate-components/1" xmlns:efbc="http://data.europa.eu/p27/eforms-ubl-extension-basic-components/1">
+  <cbc:ContractFolderID>cccde21f-b410-435c-aa60-fa54014e6413</cbc:ContractFolderID>
+  <efac:Publication>
+    <efbc:NoticePublicationID schemeName="ojs-notice-id">00591803-2025</efbc:NoticePublicationID>
+    <efbc:PublicationDate>2025-09-10+02:00</efbc:PublicationDate>
+  </efac:Publication>
+  <efac:Changes>
+    <efbc:ChangedNoticeIdentifier>506895-2025</efbc:ChangedNoticeIdentifier>
+    <efac:Change>
+      <efbc:ChangeDescription languageID="ENG">Deadline to submit the offer for the procedure F4E-OFC-1868 has been extended by 2 weeks.
+Please note that the new deadline to submit an offer is Wednesday 29 October at 16h00 CET.
+The public opening will take place on Wednesday 29 October 2025 at 16h30 CET.</efbc:ChangeDescription>
+      <efac:ChangedSection>
+        <efbc:ChangedSectionIdentifier>LOT-0001</efbc:ChangedSectionIdentifier>
+      </efac:ChangedSection>
+    </efac:Change>
+  </efac:Changes>
+  <cac:ProcurementProjectLot>
+    <cbc:ID schemeName="Lot">LOT-0001</cbc:ID>
+    <cac:TenderingProcess>
+      <cac:TenderSubmissionDeadlinePeriod>
+        <cbc:EndDate>2025-10-29+01:00</cbc:EndDate>
+        <cbc:EndTime>16:00:00+01:00</cbc:EndTime>
+      </cac:TenderSubmissionDeadlinePeriod>
+    </cac:TenderingProcess>
+  </cac:ProcurementProjectLot>
+</NoticeExtract>
