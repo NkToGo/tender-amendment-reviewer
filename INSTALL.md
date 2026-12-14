@@ -1,5 +1,9 @@
 # Run Tender Amendment Reviewer offline
 
+**To explore the examples in a browser**, open [walkthrough.html](walkthrough.html). You can copy that file on its own. It includes the source excerpts, recorded results and a practice decision that clears on reload. External TED links need a connection. JavaScript enables chapter navigation and the exercise.
+
+## Run the application and keep a review history
+
 You need Python 3.8 or later with its standard SQLite module. The portable ZIP contains the reviewer, examples and recordings. With Python installed, you need no additional packages, model, account or network connection.
 
 1. Extract the entire ZIP into a new folder. Open a terminal in the extracted `tender-amendment-reviewer` folder, alongside `tender.py`. From a source checkout, use the repository root.

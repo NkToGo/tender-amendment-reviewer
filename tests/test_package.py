@@ -58,6 +58,8 @@ class PortableInstallTests(unittest.TestCase):
     def test_build_ignores_extra_files_and_preserves_cited_bytes(self):
         for path in ("INSTALL.md", "README.md", "docs/held-out.md"):
             self.assertTrue((self.app / path).is_file())
+        self.assertEqual((self.app / "walkthrough.html").read_text(encoding="utf-8"),
+                         (ROOT / "walkthrough.html").read_text(encoding="utf-8"))
         sources = list((self.app / "cases").rglob("*.xml"))
         self.assertEqual(len(sources), 16)
         for path in sources:

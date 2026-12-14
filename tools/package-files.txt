@@ -47,3 +47,4 @@ scripts/verify_case.py
 scripts/verify_evaluation.py
 scripts/verify_held_out.py
 tender.py
+walkthrough.html

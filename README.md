@@ -2,7 +2,9 @@
 
 When a buyer extends a deadline in the text of an amendment, the date fields can still show the old deadline. Tender Amendment Reviewer lets a bid manager compare both sources for one lot, check the question deadline separately and save a decision with a reason.
 
-**[Run the offline reviewer](INSTALL.md)** with Python 3.8 or later and SQLite. From the extracted folder or the repository root, open the [first amendment](cases/34468-2025/README.md).
+**[Open the guided walkthrough](walkthrough.html)** in a browser. On GitHub, download the raw HTML file first. Compare two dates, inspect the recorded AI review and try a practice decision. Then see which warnings reached reviewers on four more tenders. The single file works offline without Python or a model.
+
+**[Run the local reviewer](INSTALL.md)** with Python 3.8 or later and SQLite. From the extracted folder or the repository root, open the [first amendment](cases/34468-2025/README.md).
 
 ```sh
 python tender.py sample
