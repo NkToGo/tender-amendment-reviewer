@@ -13,7 +13,7 @@ The walkthrough uses [seven hand-authored actions](../cases/34468-2025/scripted-
 | Submission | Both give 30 January 2025 | The buyer reports a four-week extension to 27 February | Possible conflict. Ask the buyer to confirm the date. |
 | Questions | Both give 9 January 2025 | The buyer explicitly leaves the cutoff in place | Unchanged |
 
-Use the [local review command](../README.md#review-a-tender-lot) to record a human decision. An investigation cannot read earlier decisions or write new ones.
+Use the [local review command](../INSTALL.md#review-a-tender) to record a human decision. An investigation cannot read earlier decisions or write new ones.
 
 ## How the application checks a response
 

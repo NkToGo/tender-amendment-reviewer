@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c121e">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Review a deadline change · Tender Amendment Reviewer</title>
@@ -10,66 +12,69 @@
 * { box-sizing: border-box }
 [hidden] { display: none !important }
 :root {
-  --ink: #162f32; --muted: #4b6466; --line: #d3ddda; --deep: #103c3b;
-  --teal: #006a59; --pale: #e4f2ec; --rust: #864014; --serif: Georgia, "Times New Roman", serif;
+  color-scheme: dark;
+  --page: #0c121e; --surface: #151f30; --raised: #1b2c43; --line: #33445b;
+  --ink: #f0f5fc; --muted: #b6c5d9; --accent: #94ceff; --on-accent: #0b1c31;
+  --warning: #ffd18c; --warning-bg: #30261e; --warning-line: #604932;
+  --serif: Georgia, "Times New Roman", serif;
 }
-body { margin: 0; color: var(--ink); background: #f5f6f2; font: 16px/1.5 "Segoe UI", Arial, sans-serif }
+body { margin: 0; color: var(--ink); background: var(--page); font: 16px/1.5 "Segoe UI", Arial, sans-serif }
 .wrap { width: min(1056px, 91%); margin-inline: auto }
-a, button, summary { color: var(--teal); cursor: pointer; font-weight: 600; text-underline-offset: .23em }
-a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid #ca6921; outline-offset: 4px }
+a, button, summary { color: var(--accent); cursor: pointer; font-weight: 600; text-underline-offset: .23em }
+:focus-visible { outline: 3px solid var(--warning); outline-offset: 4px }
 a:hover, summary:hover, button:hover { text-decoration: underline }
 .bar, .brand, .steps, .actions, footer, .sources, .aside, .outcome { display: flex; align-items: center }
 .bar, .actions, footer { justify-content: space-between; gap: 16px }
-header { background: var(--deep); color: white }
+header { background: var(--surface); border-bottom: 1px solid var(--line) }
 .bar { min-height: 68px }
 .brand { color: inherit; gap: 15px; font-size: 19px; letter-spacing: -.5px; text-decoration: none }
-.brand i { width: 23px; height: 28px; border: 2px solid #e8fafa; border-radius: 2px; position: relative; margin-left: 5px }
+.brand i { flex: 0 0 23px; height: 28px; border: 2px solid var(--ink); border-radius: 2px; position: relative; margin-left: 5px }
 .brand i::before, .brand i::after { content: ""; position: absolute }
-.brand i::before { inset: 3px 3px -6px -7px; border: solid #8ccfbd; border-width: 0 0 2px 2px }
-.brand i::after { inset: 6px 4px auto; height: 2px; background: #8ccfbd; box-shadow: 0 5px #8ccfbd, 0 10px #ffc765 }
-.mode { color: #d1e9e3; font-size: 14px }
-.mode::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #92dec8; margin-right: 9px }
-nav { background: white; border-bottom: 1px solid var(--line) }
+.brand i::before { inset: 3px 3px -6px -7px; border: solid var(--accent); border-width: 0 0 2px 2px }
+.brand i::after { inset: 6px 4px auto; height: 2px; background: var(--accent); box-shadow: 0 5px var(--accent), 0 10px var(--warning) }
+.mode { color: var(--muted); font-size: 14px }
+.mode::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 9px }
+nav { border-bottom: 1px solid var(--line) }
 .steps { gap: clamp(20px,5vw,70px) }
 .steps a { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 15px; padding: 16px 0 13px; border-bottom: 3px solid transparent; text-decoration: none }
 .steps b, .code { font: 13px Consolas, monospace; color: var(--muted) }
-.steps a[aria-current], .steps a:hover { color: var(--teal); border-color: var(--teal) }
+.steps a[aria-current], .steps a:hover { color: var(--accent); border-color: var(--accent) }
 .steps a[aria-current] b { color: inherit }
 main { padding-block: clamp(30px,5vh,58px) 34px }
 section + section { margin-top: 40px }
 section[hidden] + section { margin-top: 0 }
-.label { color: var(--teal); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.35px; margin: 0 }
-.label span { color: #7c9f96; margin: 0 7px }
+.label { color: var(--accent); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.35px; margin: 0 }
+.label span { color: #8096b3; margin: 0 7px }
 h1, h2, .date { font-family: var(--serif); font-weight: 400; line-height: 1.12; text-wrap: balance }
 h1 { margin: 12px 0; font-size: clamp(36px,4vw,48px); letter-spacing: -.035em }
 h1:focus, #receipt:focus { outline: none }
 h2 { font-size: 25px; margin: 7px 0 }
 p { margin: 0 }
 .intro { font-size: 18px; color: var(--muted); margin: 0 0 27px }
-.sheet { border: 1px solid var(--line); background: white; border-radius: 12px; box-shadow: 0 4px 8px #18352c06 }
+.sheet { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; box-shadow: 0 6px 20px #0002 }
 .compare, .practice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) }
 .compare article, .practice > * { padding: clamp(22px,2.4vw,34px) }
-.wording { background: #fff7e6; border-left: 1px solid #f0dfc0; border-top-right-radius: 12px }
-.wording .label, .wording .date { color: var(--rust) }
+.wording { background: var(--warning-bg); border-left: 1px solid var(--warning-line); border-top-right-radius: 12px }
+.wording .label, .wording .date { color: var(--warning) }
 .date { display: block; font-size: clamp(38px,4.4vw,58px); margin: 10px 0 3px; letter-spacing: -.045em }
 .compare p, .ledger { color: var(--muted); font-size: 15px }
 .ledger { margin: 20px 0 0 }
 .ledger div { display: flex; justify-content: space-between; padding: 6px 0; border-top: 1px solid var(--line) }
 dd { font-weight: 600; margin: 0; color: var(--ink) }
-blockquote { border-left: 3px solid #84bcaa; margin: 16px 0 0; padding-left: 15px; font: 18px/1.45 var(--serif); white-space: pre-line }
-.wording blockquote { border-color: #e7aa4a; margin-top: 20px }
-mark { background: #ffdf97; color: #4e3203; white-space: nowrap }
+blockquote { border-left: 3px solid var(--accent); margin: 16px 0 0; padding-left: 15px; font: 18px/1.45 var(--serif); white-space: pre-line }
+.wording blockquote { border-color: var(--warning); margin-top: 20px }
+mark { background: #694818; color: #fff0c8; white-space: nowrap }
 .aside { gap: 22px; border-top: 1px solid var(--line); padding: 18px clamp(22px,2.4vw,34px); font-size: 15px }
-.aside strong { color: var(--teal); white-space: nowrap }
+.aside strong { color: var(--accent); white-space: nowrap }
 .actions { margin-top: 24px; align-items: baseline }
 .actions > a, button { text-decoration: none; flex: none }
 button { border: 0; font: inherit; font-weight: 600; background: none; padding: 12px 16px }
-.primary { display: inline-flex; align-items: center; gap: 20px; color: white; background: var(--teal); padding: 13px 22px; border-radius: 7px; font-weight: 600 }
+.primary { display: inline-flex; align-items: center; gap: 20px; color: var(--on-accent); background: var(--accent); padding: 13px 22px; border-radius: 7px; font-weight: 600 }
 .primary span { font-size: 21px; line-height: 1 }
-.primary:hover { text-decoration: none; background: var(--deep) }
+.primary:hover { text-decoration: none; background: #bddfff }
 summary { list-style: none }
 summary::-webkit-details-marker { display: none }
-summary::before { content: "+"; font: 21px/1 monospace; margin-right: 10px; color: var(--teal) }
+summary::before { content: "+"; font: 21px/1 monospace; margin-right: 10px; color: var(--accent) }
 details[open] > summary::before { content: "−" }
 .proof p, .small, .hint { margin: 15px 0; color: var(--muted); font-size: 15px }
 .sources { flex-wrap: wrap; gap: 10px 24px; font-size: 14px }
@@ -77,34 +82,35 @@ details[open] > summary::before { content: "−" }
 .methods .status { justify-self: end }
 .methods article, .cases details + details { border-top: 1px solid var(--line) }
 .methods article:first-child { border: 0 }
-.methods article:last-of-type { background: #f0f8f4; border-bottom: 1px solid var(--line) }
+.methods article:last-of-type { background: var(--raised); border-bottom: 1px solid var(--line) }
 .methods p { color: var(--muted) }
 .methods details { padding: 20px 25px }
-.status { width: fit-content; color: #075a4d; background: #d7eee3; padding: 5px 12px; font-size: 14px; border-radius: 5px; font-weight: 600 }
-.caution { color: var(--rust); background: #ffefce }
+.status { width: fit-content; color: #8be8bd; background: #153f39; padding: 5px 12px; font-size: 14px; border-radius: 5px; font-weight: 600 }
+.caution { color: var(--warning); background: #49341e }
 .trace { padding: 0 0 0 24px; max-width: 580px }
 .trace li { padding: 7px; border-bottom: 1px solid var(--line) }
 .trace time { float: right; font-weight: 600 }
 .practice { position: relative; align-items: center }
 fieldset { margin: 0; min-width: 0; border: none }
 legend { font-size: 18px; font-weight: 600; position: relative; top: 20px }
-label { cursor: pointer; display: block; padding: 11px; border: 1px solid var(--line); border-radius: 6px; margin-top: 9px }
-label:has(:checked) { background: var(--pale); border-color: var(--teal); color: var(--deep); font-weight: 600 }
-input { accent-color: var(--teal); margin-right: 8px }
+label { cursor: pointer; display: block; padding: 11px; border: 1px solid #617692; border-radius: 6px; margin-top: 9px }
+label:hover { border-color: var(--accent) }
+label:has(:checked) { background: var(--raised); border-color: var(--accent); color: var(--accent); font-weight: 600 }
+input { accent-color: var(--accent); margin-right: 8px }
 #history { grid-column: 1 / -1 }
 .practice p { margin: 12px 0 20px; max-width: 48ch }
-.outcome { background: var(--deep); color: white; border-radius: 10px; gap: 26px; padding: 18px 26px; margin: 22px 0 }
-.outcome strong { white-space: nowrap; color: #ffd48a; font: 46px var(--serif) }
+.outcome { background: var(--raised); border: 1px solid var(--line); border-radius: 10px; gap: 26px; padding: 18px 26px; margin: 22px 0 }
+.outcome strong { white-space: nowrap; color: var(--warning); font: 46px var(--serif) }
 .outcome em { font-size: 28px }
 .cases summary { padding: 16px 24px; grid-template-columns: 195px auto max-content 16px; gap: 16px; color: var(--ink) }
 .cases summary::before { grid-column: 4; grid-row: 1 }
-.cases summary:hover { background: #eff6f2; border-radius: 12px; text-decoration: none }
+.cases summary:hover, .cases details[open] summary { background: var(--raised); border-radius: 12px; text-decoration: none }
 .detail { padding: 0 24px 24px }
 .detail p { margin: 14px 0 }
 table { margin-top: 20px; text-align: left; width: 100%; border-collapse: collapse; font-size: 15px; table-layout: fixed }
 th, td { padding: 6px 10px; border-bottom: 1px solid var(--line) }
 th:first-child { width: 25% }
-thead, tr:nth-child(4) { background: var(--pale) }
+thead, tr:nth-child(4) { background: var(--raised) }
 footer { border-top: 1px solid var(--line); color: var(--muted); padding-block: 18px 30px; font-size: 13px }
 footer a { white-space: nowrap }
 code { overflow-wrap: anywhere }
@@ -135,7 +141,7 @@ code { overflow-wrap: anywhere }
   .label span { margin: 0 2px }
   .compare, .practice { grid-template-columns: 1fr }
   .compare article, .practice > *, .methods article, .methods details { padding: 18px }
-  .wording { border: 0; border-top: 1px solid #f0dfc0; border-radius: 0 }
+  .wording { border: 0; border-top: 1px solid var(--warning-line); border-radius: 0 }
   .ledger, .wording blockquote { margin-top: 14px }
   .date { margin-top: 5px }
   .aside, .actions, .outcome { flex-direction: column; align-items: stretch }
@@ -154,12 +160,13 @@ code { overflow-wrap: anywhere }
   blockquote { font-size: 17px }
 }
 @media print {
+  :root { color-scheme: light; --line: #aaa }
+  body, body * { background: transparent !important; color: black !important; box-shadow: none !important }
   header, nav, .actions > a, button { display: none !important }
   section[hidden], details > * { display: block !important }
   section { break-before: page }
   section:first-of-type { break-before: auto }
   .cases details { break-inside: avoid }
-  .outcome, .outcome strong { color: var(--ink) }
 }
 </style>
 </head>
@@ -167,7 +174,7 @@ code { overflow-wrap: anywhere }
 <header>
   <div class="wrap bar">
     <a class="brand" href="#evidence"><i aria-hidden="true"></i>Tender Amendment Reviewer</a>
-    <span class="mode">Offline walkthrough</span>
+    <span class="mode">Interactive demo</span>
   </div>
 </header>
 <nav aria-label="Walkthrough chapters">

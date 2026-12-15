@@ -56,7 +56,7 @@ class PortableInstallTests(unittest.TestCase):
         return self.execute(self.app / "tender.py", *args, **kwargs)
 
     def test_build_ignores_extra_files_and_preserves_cited_bytes(self):
-        for path in ("INSTALL.md", "README.md", "docs/held-out.md"):
+        for path in ("INSTALL.md", "README.md", "docs/held-out.md", "docs/interactive-demo.svg"):
             self.assertTrue((self.app / path).is_file())
         self.assertEqual((self.app / "walkthrough.html").read_text(encoding="utf-8"),
                          (ROOT / "walkthrough.html").read_text(encoding="utf-8"))

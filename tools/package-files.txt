@@ -31,6 +31,7 @@ cases/reserved.json
 docs/evaluation.md
 docs/evidence.md
 docs/held-out.md
+docs/interactive-demo.svg
 docs/investigation.md
 docs/local-model.md
 docs/roadmap.md

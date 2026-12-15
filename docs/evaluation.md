@@ -131,7 +131,7 @@ For `manual_review` reports the scorer includes the model's original proposals f
 
 ## How to score a result
 
-Compare the [structured baseline](../README.md#compare-the-structured-deadlines) and the [local investigation](local-model.md) on the same files and lot. Keep the answer records outside the model's input. Record the baseline's field status independently. A matching pair of timestamps supports a statement about the fields alone. It cannot establish that the buyer explicitly confirmed a deadline in the amendment.
+Compare the [structured baseline](evidence.md#compare-the-structured-deadlines) and the [local investigation](local-model.md) on the same files and lot. Keep the answer records outside the model's input. Record the baseline's field status independently. A matching pair of timestamps supports a statement about the fields alone. It cannot establish that the buyer explicitly confirmed a deadline in the amendment.
 
 - Use `changed` or `unchanged` when the two fields and the wording agree about whether the deadline moved. Use `possible_conflict` when they disagree. This checks movement only. Never infer that two stated hours match from a movement label.
 - Require the two matching field citations and an exact excerpt that supports the finding for that lot and deadline. Check the full page for context. The evidence phrases in the answer records identify what to look for. A literal substring match alone cannot establish meaning.

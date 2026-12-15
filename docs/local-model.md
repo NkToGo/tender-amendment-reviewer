@@ -1,6 +1,6 @@
 # Investigate with a local model
 
-The model chooses which evidence to request, interprets the buyer's wording for each deadline and selects supporting quotes. Python compares the timestamps and flags disagreements between the fields and the wording. Only a reviewer can [save a decision](../README.md#save-and-reopen-a-decision).
+The model chooses which evidence to request, interprets the buyer's wording for each deadline and selects supporting quotes. Python compares the timestamps and flags disagreements between the fields and the wording. Only a reviewer can [save a decision](../INSTALL.md#save-and-reopen-a-decision).
 
 ## Run the reference case
 
@@ -41,7 +41,7 @@ This check can miss unfamiliar wording and cannot tell whether the passage actua
 
 ## Reference evaluation protocol
 
-Use the [verified notice pair](../cases/34468-2025/README.md) for lot LOT-0001. This is one known development case. Compare the [structured fields](../README.md#compare-the-structured-deadlines) with two distinct approaches, each limited to **one** investigation. No retries or substitutions. Keep failures, partial answers and abstentions in the results. Preflight checks of sources, server health and model identity generate no answers.
+Use the [verified notice pair](../cases/34468-2025/README.md) for lot LOT-0001. This is one known development case. Compare the [structured fields](evidence.md#compare-the-structured-deadlines) with two distinct approaches, each limited to **one** investigation. No retries or substitutions. Keep failures, partial answers and abstentions in the results. Preflight checks of sources, server health and model identity generate no answers.
 
 1. In the first investigation, the model was responsible for both reading the text and judging its agreement with the fields. Revision `9506ae9` preserves this method with an improved error message.
 2. The second investigation was designed after observing the first failure. The model interprets the wording. Python determines agreement with the fields. Keep the same model, notices, tools, evidence menu, limits and scoring criteria. Require the model to identify a change to submission and no change to questions, each with the correct supporting quote. Report the two outcomes separately.
@@ -59,7 +59,7 @@ Each of at most nine turns allows one model request. The host permits eight tool
 
 ## Observed results
 
-The two investigations used the same public notices. A bid manager should [check the cited evidence](../README.md#review-a-tender-lot) and confirm the submission deadline with the buyer before changing the bid calendar.
+The two investigations used the same public notices. A bid manager should [check the cited evidence](../INSTALL.md#review-a-tender) and confirm the submission deadline with the buyer before changing the bid calendar.
 
 | Method | Submission | Questions | Outcome |
 | --- | --- | --- | --- |

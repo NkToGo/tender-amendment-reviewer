@@ -55,10 +55,13 @@ class WalkthroughTests(unittest.TestCase):
 
     def test_guided_links_open_the_site_and_keep_the_offline_copy(self):
         site = "https://nktogo.github.io/tender-amendment-reviewer/"
-        for path in ("README.md", "INSTALL.md"):
+        for path, label in (
+            ("README.md", "![Try it yourself Interactive Demo](docs/interactive-demo.svg)"),
+            ("INSTALL.md", "Open the guided walkthrough"),
+        ):
             with self.subTest(path=path):
                 document = (PAGE.parent / path).read_text(encoding="utf-8")
-                self.assertIn(f"[Open the guided walkthrough]({site})", document)
+                self.assertIn(f"[{label}]({site})", document)
                 self.assertIn("[walkthrough.html](walkthrough.html)", document)
 
     def test_self_contained_chapters_and_practice_boundary(self):

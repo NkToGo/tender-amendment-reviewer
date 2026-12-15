@@ -48,7 +48,19 @@ Replace the file names and lot with your linked English-language TED notices. Th
 python tender.py review original.xml amendment.xml --lot LOT-0001
 ```
 
-Add `--record` to save a decision. Keep both files and protect the database, which contains names and review notes. Only entries for the exact files and lot appear. To upgrade, extract the new package into a fresh folder and keep the same history directory. See [review history](README.md#save-and-reopen-a-decision) for details.
+Read the English change descriptions linked to this lot alongside the date fields. Check wider changes and attachments separately. The [evidence guide](docs/evidence.md) shows how to verify the dates and wording.
+
+### Save and reopen a decision
+
+1. Add `--record` to the command. Enter your name or initials and select **Submission** or **Questions**.
+2. Choose **Needs confirmation**, **Change confirmed** or **No change**. Record a reason or follow-up such as “Ask the buyer which submission date applies.”
+3. Confirm with `y` to save. Run the original command again without `--record` to see the evidence and decision history. Each save adds a dated entry so earlier decisions remain visible.
+
+Keep both XML files. The review matches the lot, publication numbers and SHA-256 hashes of both documents. You can rename the files. If the same publication numbers appear with different file contents, the command warns about the other version and keeps its decisions separate.
+
+The default database is `.tender-amendment-reviewer/reviews.sqlite3` under your home directory. Use `--state-dir DIRECTORY` on both commands to choose a different location. The database holds reviewer names, reasons, decisions, UTC timestamps and source identifiers. Protect it as local business data. Reviewer names are self-reported. The command makes no calendar changes.
+
+To upgrade, extract the new package into a fresh folder and keep the same history directory.
 
 ## Build from a source checkout
 
