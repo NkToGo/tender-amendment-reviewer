@@ -53,6 +53,14 @@ class WalkthroughTests(unittest.TestCase):
         cls.page = parser.tree.close()
         cls.chapters = {s.get("id"): s for s in cls.page.findall("body/main/section")}
 
+    def test_guided_links_open_the_site_and_keep_the_offline_copy(self):
+        site = "https://nktogo.github.io/tender-amendment-reviewer/"
+        for path in ("README.md", "INSTALL.md"):
+            with self.subTest(path=path):
+                document = (PAGE.parent / path).read_text(encoding="utf-8")
+                self.assertIn(f"[Open the guided walkthrough]({site})", document)
+                self.assertIn("[walkthrough.html](walkthrough.html)", document)
+
     def test_self_contained_chapters_and_practice_boundary(self):
         self.assertEqual(list(self.chapters), ["evidence", "investigation", "decision", "results"])
         self.assertEqual([a.get("href") for a in self.page.findall(".//nav//a")],

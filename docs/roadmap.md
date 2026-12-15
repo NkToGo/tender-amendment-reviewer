@@ -16,7 +16,7 @@ Milestone 2 has [five development reviews](evaluation.md). The [offline scorer](
 
 The [held-out evaluation](held-out.md#recorded-results) completes the second milestone. The model identified all three supported extensions. The application showed one change alert and referred two valid alerts and two unsupported claims to a reviewer.
 
-The [portable installation](../INSTALL.md) opens all nine sample reviews, saves decisions and replays the four held-out recordings offline. The [browser walkthrough](../walkthrough.html) pairs the published conflict with both recorded investigations and a simulated decision. It compares proposed and displayed findings on the four held-out lots. The offline checks compare its quotations, timestamps, publication links and result tables with the verified cases and recordings.
+The [portable installation](../INSTALL.md) opens all nine sample reviews, saves decisions and replays the four held-out recordings offline. The [browser walkthrough](https://nktogo.github.io/tender-amendment-reviewer/) pairs the published conflict with both recorded investigations and a simulated decision. It compares proposed and displayed findings on the four held-out lots. The [offline copy](../walkthrough.html) is the same file. The tests compare its quotations, timestamps, publication links and result tables with the verified cases and recordings.
 
 ## Supported review workflow
 

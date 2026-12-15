@@ -1,6 +1,6 @@
 # Run Tender Amendment Reviewer offline
 
-**To explore the examples in a browser**, open [walkthrough.html](walkthrough.html). You can copy that file on its own. It includes the source excerpts, recorded results and a practice decision that clears on reload. External TED links need a connection. JavaScript enables chapter navigation and the exercise.
+**[Open the guided walkthrough](https://nktogo.github.io/tender-amendment-reviewer/)** in a browser, or open [walkthrough.html](walkthrough.html) from the extracted folder for offline use. You can copy that file on its own. It includes the source excerpts, recorded results and a practice decision that clears on reload. External TED links need a connection. JavaScript enables chapter navigation and the exercise.
 
 ## Run the application and keep a review history
 
