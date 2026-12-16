@@ -1,6 +1,10 @@
 # Run Tender Amendment Reviewer offline
 
-**[Open the guided walkthrough](https://nktogo.github.io/tender-amendment-reviewer/)** in a browser, or open [walkthrough.html](walkthrough.html) from the extracted folder for offline use. You can copy that file on its own. It includes the source excerpts, recorded results and a practice decision that clears on reload. External TED links need a connection. JavaScript enables chapter navigation and the exercise.
+**[Open the guided walkthrough](https://nktogo.github.io/tender-amendment-reviewer/)** in a browser, or open [walkthrough.html](walkthrough.html) from the extracted folder. You can copy that file on its own. Only the external TED links need a connection.
+
+Choose a case, read the buyer’s update and try a decision. In the third case, switch between Lots 3 and 1 to see which part of the contract the update covers. Expand the recorded AI review to see what the model found. The demo runs without a model.
+
+JavaScript enables the exercises and the practice log. Reloading clears the log, including the example follow-ups for each lot. To keep decisions about bid or question deadlines, use the local application below.
 
 ## Run the application and keep a review history
 

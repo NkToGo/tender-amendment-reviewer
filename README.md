@@ -5,12 +5,12 @@ Spot conflicting deadlines in a public tender before your team updates its bid c
 > [!TIP]
 > [![Try it yourself Interactive Demo](docs/interactive-demo.svg)](https://nktogo.github.io/tender-amendment-reviewer/)
 >
-> **Real tender · No&nbsp;installation · No&nbsp;sign-in**<br>
-> The deadline field says **30 January**. The buyer’s note says **27 February**.
-> Which date would you use?
+> **3 interactive cases · No&nbsp;installation · No&nbsp;sign-in**<br>
+> Check a deadline extension, spot conflicting dates or see which part of
+> a contract changed.
 
-The demo uses a published EU tender and recorded AI results. Try a decision in
-your browser. Reloading clears it.
+Try a decision using real EU tender notices and recorded AI reviews.
+Reloading the page clears your practice log.
 
 [Example tender](cases/34468-2025/README.md) · [Build and test](#build-and-test) · [User guide](INSTALL.md)
 
@@ -27,6 +27,11 @@ The local app works with English-language notices from Tenders Electronic Daily
 (TED), the EU’s public tender portal. Optional AI runs locally and can point
 to relevant passages. [Alerts can miss changes](docs/held-out.md#recorded-results),
 so check the wording before updating your calendar.
+
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/workflow-phone.svg">
+  <img src="docs/workflow.svg" alt="A wind farm study tender lists 30 January for bids and 9 January for questions in both notices. The optional AI review spots an extension to 27 February in the text. The team records that it needs confirmation before relying on the extra time.">
+</picture>
 
 ## Build and test
 

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="460" height="1225" viewBox="0 0 460 1225" role="img" aria-labelledby="title description">
+ <title id="title">How a bid team checks a tender update</title>
+ <desc id="description">An offshore wind study tender has two notices. Both list 30 January for bids and 9 January for questions. In a recorded review the optional AI detected an extension to 27 February in the buyer’s wording. A reviewer saves a request for confirmation.</desc>
+ <defs>
+ <linearGradient id="shade"><stop stop-color="#13243d"/><stop offset=".35" stop-color="#13243d" stop-opacity=".91"/><stop offset=".61" stop-color="#13243d" stop-opacity="0"/></linearGradient>
+ <linearGradient id="sky" x2="0.1" y2="1"><stop stop-color="#132139"/><stop offset=".52" stop-color="#294666"/><stop offset="1" stop-color="#ca9983"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#275174"/><stop offset="1" stop-color="#122942"/></linearGradient>
+ <linearGradient id="fade"><stop stop-color="#152842"/><stop offset=".44" stop-color="#152842" stop-opacity=".96"/><stop offset=".75" stop-color="#152842" stop-opacity="0"/></linearGradient>
+ <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#f0f7ff"/><stop offset="1" stop-color="#b9d8f6"/></linearGradient>
+ <path id="blade" d="M-1 0L-3.1-20Q-2-41 0-58Q2.2-47 3.1-22L1.3 0Z" fill="#d2e8fc"/>
+ <g id="turbine">
+   <path d="M-3.9 88L-1.6-1H1.6L3.9 88Z" fill="#b3d3ee"/>
+   <path d="M-3.8 75H3.8V88H-3.8Z" fill="#ffb965"/>
+   <path d="M-7 88H7" stroke="#1b344c" stroke-width="4"/>
+   <g transform="rotate(18)"><use xlink:href="#blade" transform="translate(0 0) scale(1) rotate(0)"/><use xlink:href="#blade" transform="translate(0 0) scale(1) rotate(120)"/><use xlink:href="#blade" transform="translate(0 0) scale(1) rotate(240)"/></g>
+   <circle r="4.3" fill="#fff"/><circle r="2" fill="#87accf"/>
+ </g>
+ <g id="scene">
+   <rect width="1080" height="180" fill="url(#sky)"/>
+   <circle cx="874" cy="106" r="52" fill="#ffbb74" opacity=".14"/>
+   <circle cx="874" cy="106" r="37" fill="#ffce88"/>
+   <path d="M668 105Q702 105 719 101T779 100M860 46h24m-210 35h43m-9-6h36m262 11h30" fill="none" stroke="#fdd3be" stroke-width="2.4" opacity=".35"/>
+   <path d="M610 135L704 119 764 128 823 120 865 132 910 131 967 114 1010 123 1080 111V143H610Z" fill="#364962"/>
+   <path d="M708 138L804 129 899 136 1013 126 1080 130V147H708Z" fill="#20354b"/>
+   <path d="M0 139H1080V180H0Z" fill="url(#water)"/>
+   <g fill="none" stroke="#ffd99d" stroke-width="2.4" opacity=".8"><path d="M844 141h60m-54 5h16m7 0h19m-49 6h32m6 0h18m-43 5h30m-25 7h20m-7 6h10"/></g>
+   <g stroke="#76a5ca" opacity=".55" fill="none" stroke-width="1.8"><path d="M674 147h68m4-3h30m-65 9h43m37-3h26m-130 11h58m29 6h60m78-23h41m24 3h83m-50 7h38m-142 5h69m17 7h35m-85 5h36"/></g>
+   <g stroke="#15263f" stroke-width="2" fill="none"><path d="M820 58q7-1 10 5 2-6 10-7m8-16q5-1 8 3 2-4 7-5"/></g>
+   <use xlink:href="#turbine" transform="translate(698 102) scale(0.46) rotate(0)"/><use xlink:href="#turbine" transform="translate(775 62) scale(1) rotate(0)"/><use xlink:href="#turbine" transform="translate(937 94) scale(0.55) rotate(0)"/><use xlink:href="#turbine" transform="translate(1010 73) scale(0.87) rotate(0)"/>
+   <path d="M0 0H1080V180H0Z" fill="url(#fade)"/>
+ </g>
+ <g id="sheet">
+   <path d="M0 4a4 4 0 0 1 4-4h22l14 14v34a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4Z" fill="url(#paper)"/>
+   <path d="M26 0v11q0 3 3 3h11" fill="#7babdf"/><path d="M9 15h9M9 25h22M9 33h22M9 41h13" stroke="#43719c" fill="none" stroke-width="3"/>
+ </g>
+</defs>
+ <clipPath id="frame"><rect x="1" y="1" width="458" height="1223" rx="22"/></clipPath>
+ <g clip-path="url(#frame)" font-family="'Segoe UI',Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+ <rect width="460" height="1225" fill="#101a2b"/>
+ <g transform="translate(-551 0) scale(0.94)"><use xlink:href="#scene" transform="translate(0 0) scale(1) rotate(0)"/></g><rect width="460" height="169" fill="url(#shade)"/><text x="20" y="41" font-size="26" fill="#eff6ff" font-weight="710" text-anchor="start">Your team is</text>
+<text x="20" y="73" font-size="26" fill="#eff6ff" font-weight="710" text-anchor="start">preparing</text>
+<text x="20" y="105" font-size="26" fill="#eff6ff" font-weight="710" text-anchor="start">a bid</text><text x="22" y="201" font-size="20" fill="#c0d0e5" font-weight="400" text-anchor="start">You want to win a contract to study a</text>
+<text x="22" y="227" font-size="20" fill="#c0d0e5" font-weight="400" text-anchor="start">wind farm. The buyer posts an update.</text>
+ <g>
+ <path d="M31 293v192" stroke="#34506e" stroke-width="2.5" stroke-dasharray="4 7"/>
+ <circle cx="31" cy="276" r="17" fill="#97d1ff"/>
+ <text x="31" y="283" font-size="20" fill="#112135" font-weight="750" text-anchor="middle">1</text>
+ <text x="64" y="284" font-size="24" fill="#eff6ff" font-weight="700" text-anchor="start">You provide two files</text>
+ <text x="64" y="315" font-size="20" fill="#c0d0e5" font-weight="400" text-anchor="start">The app checks that the buyer’s</text>
+<text x="64" y="340" font-size="20" fill="#c0d0e5" font-weight="400" text-anchor="start">update belongs to your tender.</text>
+ <g transform="translate(64 357) scale(0.825)"><g>
+ <rect x="0" y="0" width="207" height="100" rx="12" fill="#1c2a41" stroke="#3b5471" stroke-width="1.5"/><rect x="241" y="0" width="207" height="100" rx="12" fill="#1c2a41" stroke="#3b5471" stroke-width="1.5"/>
+ <use xlink:href="#sheet" transform="translate(16 24) scale(1) rotate(0)"/><use xlink:href="#sheet" transform="translate(257 24) scale(1) rotate(0)"/>
+ <circle cx="295" cy="72" r="13" fill="#84e1bf" stroke="#18283c" stroke-width="3"/>
+ <path d="M290 72h10m-5-5v10" stroke="#143a36" stroke-width="3"/>
+ <text x="70" y="44" font-size="23" fill="#eff6ff" font-weight="650" text-anchor="start">Original</text><text x="70" y="72" font-size="23" fill="#eff6ff" font-weight="650" text-anchor="start">notice</text>
+ <text x="314" y="44" font-size="23" fill="#eff6ff" font-weight="650" text-anchor="start">Buyer’s</text><text x="314" y="72" font-size="23" fill="#eff6ff" font-weight="650" text-anchor="start">update</text>
+ <path d="M217 50h14m-7-7v14" stroke="#93b3da" stroke-width="3"/>
+</g></g>
+
+ </g>
+<g>
+ <path d="M31 517v213" stroke="#34506e" stroke-width="2.5" stroke-dasharray="4 7"/>
+ <circle cx="31" cy="500" r="17" fill="#97d1ff"/>
+ <text x="31" y="507" font-size="20" fill="#112135" font-weight="750" text-anchor="middle">2</text>
+ <text x="64" y="508" font-size="24" fill="#eff6ff" font-weight="700" text-anchor="start">The app compares dates</text>
+ <text x="64" y="539" font-size="20" fill="#c0d0e5" font-weight="400" text-anchor="start">Both notices still list the same</text>
+<text x="64" y="564" font-size="20" fill="#c0d0e5" font-weight="400" text-anchor="start">deadlines for bids and questions.</text>
+ <g transform="translate(64 581) scale(0.825)"><g>
+ <rect x="0" y="0" width="448" height="135" rx="12" fill="#19273d" stroke="#374d67" stroke-width="1.5"/>
+ <path d="M1 43H447M1 88H447M167 0V135" fill="none" stroke="#364b65" stroke-width="1.5"/>
+ <text x="19" y="29" font-size="21" fill="#97d1ff" font-weight="650" text-anchor="start">Due dates</text><text x="237" y="29" font-size="21" fill="#97d1ff" font-weight="650" text-anchor="middle">Original</text><text x="372" y="29" font-size="21" fill="#97d1ff" font-weight="650" text-anchor="middle">Update</text>
+ <text x="19" y="74" font-size="23" fill="#eff6ff" font-weight="590" text-anchor="start">Bids</text><text x="19" y="119" font-size="23" fill="#eff6ff" font-weight="590" text-anchor="start">Questions</text>
+ <text x="237" y="74" font-size="24" fill="#eff6ff" font-weight="600" text-anchor="middle">30 Jan</text><text x="237" y="119" font-size="24" fill="#eff6ff" font-weight="600" text-anchor="middle">9 Jan</text><text x="372" y="74" font-size="24" fill="#eff6ff" font-weight="600" text-anchor="middle">30 Jan</text><text x="372" y="119" font-size="24" fill="#eff6ff" font-weight="600" text-anchor="middle">9 Jan</text>
+</g></g>
+
+ </g>
+<g>
+ <path d="M31 762v213" stroke="#34506e" stroke-width="2.5" stroke-dasharray="4 7"/>
+ <circle cx="31" cy="745" r="17" fill="#ffd08a"/>
+ <text x="31" y="752" font-size="20" fill="#112135" font-weight="750" text-anchor="middle">3</text>
+ <text x="64" y="753" font-size="24" fill="#eff6ff" font-weight="700" text-anchor="start">The app shows the wording</text>
+ <text x="64" y="784" font-size="20" fill="#c0d0e5" font-weight="400" text-anchor="start">The optional AI review caught a</text>
+<text x="64" y="809" font-size="20" fill="#c0d0e5" font-weight="400" text-anchor="start">conflict the date fields missed.</text>
+ <g transform="translate(64 826) scale(0.825)"><g>
+ <rect x="0" y="0" width="448" height="135" rx="12" fill="#302922" stroke="#69503b" stroke-width="1.5"/>
+ <text x="21" y="34" font-size="21" fill="#ffd08a" font-weight="650" text-anchor="start">Buyer’s note</text>
+ <text x="20" y="73" font-size="28" fill="#fff0d6" font-weight="600" text-anchor="start">“extended by 4 weeks”</text>
+ <path d="M23 90h4v22h22m-8-7 8 7-8 7" fill="none" stroke="#d7a663" stroke-width="2.5"/>
+ <text x="64" y="120" font-size="25" fill="#ffd08a" font-weight="700" text-anchor="start">Bid due 27 Feb</text>
+</g></g>
+
+ </g>
+<g>
+
+ <circle cx="31" cy="990" r="17" fill="#84e1bf"/>
+ <text x="31" y="997" font-size="20" fill="#112135" font-weight="750" text-anchor="middle">4</text>
+ <text x="64" y="998" font-size="24" fill="#eff6ff" font-weight="700" text-anchor="start">You record your decision</text>
+ <text x="64" y="1029" font-size="20" fill="#c0d0e5" font-weight="400" text-anchor="start">Reopen this review later to see</text>
+<text x="64" y="1054" font-size="20" fill="#c0d0e5" font-weight="400" text-anchor="start">who made the decision and why.</text>
+ <g transform="translate(64 1071) scale(0.825)"><g>
+ <rect x="0" y="0" width="448" height="130" rx="12" fill="#122f32" stroke="#2c5a58" stroke-width="1.5"/>
+ <path d="M22 18h19v26l-9.5-6-9.5 6Z" fill="#84e1bf"/>
+ <text x="56" y="40" font-size="25" fill="#84e1bf" font-weight="700" text-anchor="start">Needs confirmation</text>
+ <text x="21" y="78" font-size="23" fill="#e2f5ee" font-weight="400" text-anchor="start">Keep aiming for 30 Jan until the</text>
+<text x="21" y="107" font-size="23" fill="#e2f5ee" font-weight="400" text-anchor="start">buyer confirms 27 Feb.</text>
+</g></g>
+
+ </g>
+ </g>
+ <rect x="1" y="1" width="458" height="1223" rx="22" fill="none" stroke="#3a4b64" stroke-width="1.5"/>
+</svg>

@@ -35,6 +35,8 @@ docs/interactive-demo.svg
 docs/investigation.md
 docs/local-model.md
 docs/roadmap.md
+docs/workflow-phone.svg
+docs/workflow.svg
 scripts/__init__.py
 scripts/compare_deadlines.py
 scripts/evidence.py

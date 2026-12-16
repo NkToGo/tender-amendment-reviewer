@@ -4,303 +4,500 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0c121e">
+<meta name="theme-color" content="#0c1320">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Review a deadline change · Tender Amendment Reviewer</title>
+<title>Tender Amendment Reviewer · Practice reviews</title>
 <style>
 * { box-sizing: border-box }
-[hidden] { display: none !important }
 :root {
   color-scheme: dark;
-  --page: #0c121e; --surface: #151f30; --raised: #1b2c43; --line: #33445b;
-  --ink: #f0f5fc; --muted: #b6c5d9; --accent: #94ceff; --on-accent: #0b1c31;
-  --warning: #ffd18c; --warning-bg: #30261e; --warning-line: #604932;
-  --serif: Georgia, "Times New Roman", serif;
+  --bg: #0c1320;
+  --paper: #151f30;
+  --edge: #354862;
+  --ink: #f0f5ff;
+  --dim: #b7c8de;
+  --sky: #94ceff;
+  --orange: #ffd18c;
+  --green: #83e5bb;
 }
-body { margin: 0; color: var(--ink); background: var(--page); font: 16px/1.5 "Segoe UI", Arial, sans-serif }
-.wrap { width: min(1056px, 91%); margin-inline: auto }
-a, button, summary { color: var(--accent); cursor: pointer; font-weight: 600; text-underline-offset: .23em }
-:focus-visible { outline: 3px solid var(--warning); outline-offset: 4px }
-a:hover, summary:hover, button:hover { text-decoration: underline }
-.bar, .brand, .steps, .actions, footer, .sources, .aside, .outcome { display: flex; align-items: center }
-.bar, .actions, footer { justify-content: space-between; gap: 16px }
-header { background: var(--surface); border-bottom: 1px solid var(--line) }
-.bar { min-height: 68px }
-.brand { color: inherit; gap: 15px; font-size: 19px; letter-spacing: -.5px; text-decoration: none }
-.brand i { flex: 0 0 23px; height: 28px; border: 2px solid var(--ink); border-radius: 2px; position: relative; margin-left: 5px }
-.brand i::before, .brand i::after { content: ""; position: absolute }
-.brand i::before { inset: 3px 3px -6px -7px; border: solid var(--accent); border-width: 0 0 2px 2px }
-.brand i::after { inset: 6px 4px auto; height: 2px; background: var(--accent); box-shadow: 0 5px var(--accent), 0 10px var(--warning) }
-.mode { color: var(--muted); font-size: 14px }
-.mode::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 9px }
-nav { border-bottom: 1px solid var(--line) }
-.steps { gap: clamp(20px,5vw,70px) }
-.steps a { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 15px; padding: 16px 0 13px; border-bottom: 3px solid transparent; text-decoration: none }
-.steps b, .code { font: 13px Consolas, monospace; color: var(--muted) }
-.steps a[aria-current], .steps a:hover { color: var(--accent); border-color: var(--accent) }
-.steps a[aria-current] b { color: inherit }
-main { padding-block: clamp(30px,5vh,58px) 34px }
-section + section { margin-top: 40px }
-section[hidden] + section { margin-top: 0 }
-.label { color: var(--accent); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.35px; margin: 0 }
-.label span { color: #8096b3; margin: 0 7px }
-h1, h2, .date { font-family: var(--serif); font-weight: 400; line-height: 1.12; text-wrap: balance }
-h1 { margin: 12px 0; font-size: clamp(36px,4vw,48px); letter-spacing: -.035em }
-h1:focus, #receipt:focus { outline: none }
-h2 { font-size: 25px; margin: 7px 0 }
-p { margin: 0 }
-.intro { font-size: 18px; color: var(--muted); margin: 0 0 27px }
-.sheet { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; box-shadow: 0 6px 20px #0002 }
-.compare, .practice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) }
-.compare article, .practice > * { padding: clamp(22px,2.4vw,34px) }
-.wording { background: var(--warning-bg); border-left: 1px solid var(--warning-line); border-top-right-radius: 12px }
-.wording .label, .wording .date { color: var(--warning) }
-.date { display: block; font-size: clamp(38px,4.4vw,58px); margin: 10px 0 3px; letter-spacing: -.045em }
-.compare p, .ledger { color: var(--muted); font-size: 15px }
-.ledger { margin: 20px 0 0 }
-.ledger div { display: flex; justify-content: space-between; padding: 6px 0; border-top: 1px solid var(--line) }
-dd { font-weight: 600; margin: 0; color: var(--ink) }
-blockquote { border-left: 3px solid var(--accent); margin: 16px 0 0; padding-left: 15px; font: 18px/1.45 var(--serif); white-space: pre-line }
-.wording blockquote { border-color: var(--warning); margin-top: 20px }
-mark { background: #694818; color: #fff0c8; white-space: nowrap }
-.aside { gap: 22px; border-top: 1px solid var(--line); padding: 18px clamp(22px,2.4vw,34px); font-size: 15px }
-.aside strong { color: var(--accent); white-space: nowrap }
-.actions { margin-top: 24px; align-items: baseline }
-.actions > a, button { text-decoration: none; flex: none }
-button { border: 0; font: inherit; font-weight: 600; background: none; padding: 12px 16px }
-.primary { display: inline-flex; align-items: center; gap: 20px; color: var(--on-accent); background: var(--accent); padding: 13px 22px; border-radius: 7px; font-weight: 600 }
-.primary span { font-size: 21px; line-height: 1 }
-.primary:hover { text-decoration: none; background: #bddfff }
-summary { list-style: none }
-summary::-webkit-details-marker { display: none }
-summary::before { content: "+"; font: 21px/1 monospace; margin-right: 10px; color: var(--accent) }
-details[open] > summary::before { content: "−" }
-.proof p, .small, .hint { margin: 15px 0; color: var(--muted); font-size: 15px }
-.sources { flex-wrap: wrap; gap: 10px 24px; font-size: 14px }
-.methods article, .cases summary { display: grid; grid-template-columns: 1fr 1.9fr 145px; align-items: center; gap: 24px; padding: 25px }
-.methods .status { justify-self: end }
-.methods article, .cases details + details { border-top: 1px solid var(--line) }
-.methods article:first-child { border: 0 }
-.methods article:last-of-type { background: var(--raised); border-bottom: 1px solid var(--line) }
-.methods p { color: var(--muted) }
-.methods details { padding: 20px 25px }
-.status { width: fit-content; color: #8be8bd; background: #153f39; padding: 5px 12px; font-size: 14px; border-radius: 5px; font-weight: 600 }
-.caution { color: var(--warning); background: #49341e }
-.trace { padding: 0 0 0 24px; max-width: 580px }
-.trace li { padding: 7px; border-bottom: 1px solid var(--line) }
-.trace time { float: right; font-weight: 600 }
-.practice { position: relative; align-items: center }
-fieldset { margin: 0; min-width: 0; border: none }
-legend { font-size: 18px; font-weight: 600; position: relative; top: 20px }
-label { cursor: pointer; display: block; padding: 11px; border: 1px solid #617692; border-radius: 6px; margin-top: 9px }
-label:hover { border-color: var(--accent) }
-label:has(:checked) { background: var(--raised); border-color: var(--accent); color: var(--accent); font-weight: 600 }
-input { accent-color: var(--accent); margin-right: 8px }
-#history { grid-column: 1 / -1 }
-.practice p { margin: 12px 0 20px; max-width: 48ch }
-.outcome { background: var(--raised); border: 1px solid var(--line); border-radius: 10px; gap: 26px; padding: 18px 26px; margin: 22px 0 }
-.outcome strong { white-space: nowrap; color: var(--warning); font: 46px var(--serif) }
-.outcome em { font-size: 28px }
-.cases summary { padding: 16px 24px; grid-template-columns: 195px auto max-content 16px; gap: 16px; color: var(--ink) }
-.cases summary::before { grid-column: 4; grid-row: 1 }
-.cases summary:hover, .cases details[open] summary { background: var(--raised); border-radius: 12px; text-decoration: none }
-.detail { padding: 0 24px 24px }
-.detail p { margin: 14px 0 }
-table { margin-top: 20px; text-align: left; width: 100%; border-collapse: collapse; font-size: 15px; table-layout: fixed }
-th, td { padding: 6px 10px; border-bottom: 1px solid var(--line) }
-th:first-child { width: 25% }
-thead, tr:nth-child(4) { background: var(--raised) }
-footer { border-top: 1px solid var(--line); color: var(--muted); padding-block: 18px 30px; font-size: 13px }
-footer a { white-space: nowrap }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 "Segoe UI",Arial,sans-serif }
+.wrap { width: min(1090px,92%); margin: auto }
+header { background: #151f30; border-bottom: 1px solid var(--edge) }
+header .wrap, footer, .controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap }
+header .wrap { padding: 16px 0 }
+.brand { font-size: 19px; font-weight: 650; letter-spacing: -.4px; display: flex; align-items: center; gap: 13px }
+.brand i { width: 20px; height: 24px; border: 2px solid #e6f4ff; box-shadow: -4px 4px #151f30,-6px 6px var(--sky); margin: 0 0 4px 6px }
+.brand i::after { content: ""; display: block; width: 10px; height: 2px; margin: 4px auto; background: var(--sky); box-shadow: 0 5px var(--sky),0 10px var(--orange) }
+p, blockquote, h1, h2, h3 { margin: 0 }
+p, .muted { color: var(--dim) }
+.muted { font-size: 14px }
+a, summary { color: var(--sky); text-underline-offset: .18em }
+button, summary, .lots a, .controls a { font: inherit; font-weight: 600; cursor: pointer }
+button, .lots a, .controls a, nav a { color: var(--ink); background: none; border: 1px solid #536a88; border-radius: 8px; padding: 10px 14px; text-align: left }
+button:hover, nav a:hover, .lots a:hover { border-color: var(--sky); background: #253851 }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px }
+nav { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin: 26px auto 28px }
+nav a { text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 12px; color: #cad9ed; background: #121d2f; border-color: var(--edge); padding: 14px 17px }
+nav a span { font-size: 15px; font-variant-numeric: tabular-nums; color: var(--sky) }
+nav a[aria-current], .lots a[aria-current] { color: var(--sky); border-color: var(--sky); background: #1b304a }
+.tag { color: var(--sky); font-weight: 700; font-size: 12px; letter-spacing: 1.55px; text-transform: uppercase }
+h1 { font: 400 clamp(29px,3.8vw,42px)/1.13 Georgia,serif; letter-spacing: -.8px; margin: 9px 0 12px; text-wrap: balance }
+.lead { font-size: 18px; max-width: 83ch; margin-bottom: 24px }
+.pair { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: start }
+.panel { padding: clamp(18px,2.1vw,27px); background: var(--paper); border: 1px solid var(--edge); border-radius: 14px; min-width: 0 }
+h2 { font-size: 21px; line-height: 1.3; font-weight: 650; letter-spacing: -.3px }
+h3 { font-size: 17px }
+table { width: 100%; margin: 16px 0; border-spacing: 0; font-variant-numeric: tabular-nums }
+th, td { font-weight: 500; padding: 9px 0 10px; text-align: left; border-bottom: 1px solid var(--edge) }
+th { font-weight: 600 }
+thead th { font-size: 14px; color: var(--dim) }
+td.changed { color: var(--green); font-weight: 650 }
+td small { display: block; color: var(--dim) }
+.action, .controls .action { background: var(--sky); border-color: transparent; color: #0b1c31; font-weight: 650; text-align: center; padding: 11px 17px }
+.action:hover { background: #b4dfff }
+.reveal { margin: 6px 0; display: block; width: 100% }
+.quote { border-radius: 9px; background: #302822; margin-top: 20px; padding: 17px 19px }
+.quote h3 { color: var(--orange); margin-bottom: 7px }
+blockquote { font-family: Georgia,serif; font-size: 17px; color: #fff4de; overflow-wrap: anywhere }
+mark { background: #644a27; color: #fff1b7; border-radius: 3px; padding: 1px 2px }
+details { border-top: 1px solid var(--edge); margin-top: 19px; padding-top: 14px }
+details p { font-size: 15px; margin-top: 9px }
+.links { display: flex; flex-wrap: wrap; font-size: 14px; gap: 6px 18px; margin-top: 16px }
+.reply .tag { margin-bottom: 12px }
+.reply h2 + p { margin-top: 11px }
+.tip { margin-top: 18px; border-left: 3px solid var(--sky); padding-left: 13px }
+.lots, #ledger, #ledger div { display: flex; align-items: center; flex-wrap: wrap; gap: 10px }
+.lots { margin-bottom: 16px }
+.lots a { padding: 7px 15px }
+.lots a, .controls a, #ledger a { text-decoration: none }
+fieldset { min-width: 0; border: 0; margin: 0; padding: 0 }
+legend { padding: 0; font-size: 21px; line-height: 1.3; font-weight: 650; letter-spacing: -.3px }
+.options { display: grid; gap: 10px; margin: 19px 0 }
+.options label {
+  display: flex; align-items: center; gap: 12px; cursor: pointer; font-weight: 500;
+  line-height: 1.4; padding: 13px; border: 1px solid #617692; border-radius: 8px;
+}
+.options input { margin: 0; accent-color: var(--sky); flex: none }
+.options label:hover { border-color: var(--sky); background: #253851 }
+.options label:has(:checked) { color: var(--sky); border-color: var(--sky); background: #1b304a }
+.feedback strong { display: block; color: var(--orange) }
+.feedback p { margin: 6px 0 14px }
+.feedback .good, .receipt h2 { color: var(--green) }
+.receipt .entry { color: var(--ink); border-left: 3px solid var(--green); padding-left: 14px; margin: 17px 0 }
+.controls { margin-top: 22px }
+#ledger { margin: 24px 0; padding-top: 17px; border-top: 1px solid var(--edge) }
+#ledger h2 { font-size: 17px }
+#ledger a { padding: 9px 13px; border: 1px solid #536a88; border-radius: 8px; font-size: 14px; font-weight: 600 }
+#ledger a:hover { background: #253851 }
+footer { border-top: 1px solid var(--edge); margin-top: 24px; padding: 17px 0 30px; color: var(--dim); font-size: 14px }
+[hidden] { display: none !important }
+:focus:not(:focus-visible), [tabindex="-1"]:focus { outline: 0 }
 code { overflow-wrap: anywhere }
+
+.ai article { margin-top: 15px }
+.status { display: inline-block; background: #153f39; color: var(--green); padding: 4px 10px; border-radius: 5px; font-size: 14px; font-weight: 600 }
+.caution { color: var(--orange); background: #49341e }
+.ai .status { margin-top: 7px }
+.trace { padding: 0 0 0 22px }
+.trace li { padding: 7px; border-bottom: 1px solid var(--edge) }
+.trace time { display: block; font-weight: 600 }
+.ai blockquote, .cases blockquote { margin-top: 16px; border-left: 3px solid var(--sky); padding-left: 15px; color: var(--ink); white-space: pre-line }
+#results .tag { margin: 24px 0 6px }
+.outcome { display: flex; align-items: center; background: #1b2c43; border-radius: 10px; gap: 26px; padding: 16px 22px; margin: 16px 0 }
+.outcome p { margin: 0; color: var(--ink) }
+.outcome strong { white-space: nowrap; color: var(--orange); font: 42px Georgia, serif }
+.outcome em { font-size: 26px }
+.cases { border: 1px solid var(--edge); background: var(--paper); border-radius: 12px; margin: 16px 0 }
+.cases details { margin: 0; padding: 0 }
+.cases details:first-child { border-top: none }
+.cases summary { padding: 16px 20px; color: var(--ink); display: grid; grid-template-columns: 190px auto max-content 16px; gap: 12px; align-items: center }
+.cases summary::-webkit-details-marker { display: none }
+.cases summary::after { content: "+"; color: var(--sky); font-size: 20px }
+.cases details[open] summary::after { content: "−" }
+.cases summary:hover, .cases details[open] summary { background: #1b2c43; border-radius: 10px }
+.code { font: 13px Consolas, monospace; color: var(--dim) }
+.detail { padding: 0 22px 22px }
+.detail table { table-layout: fixed; font-size: 15px; overflow-wrap: anywhere }
+.detail th, .detail td { padding: 6px 10px }
+.detail th:first-child { width: 25% }
+.detail thead, .detail tr:nth-child(4) { background: #1b2c43 }
+.sources { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 12px; font-size: 14px }
+
 @media (max-width: 820px) {
+  .pair { grid-template-columns: 1fr }
+  nav a { font-size: 15px; padding: 10px; gap: 8px }
+  nav { gap: 7px }
   .cases summary { grid-template-columns: 1fr auto 16px; gap: 5px 12px }
-  .cases summary::before { grid-column: 3; grid-row: 1 / 3 }
+  .cases summary::after { grid-column: 3; grid-row: 1 / 3 }
   .cases summary strong { grid-column: 1; grid-row: 2 }
   .cases summary .status { grid-column: 2; grid-row: 1 / 3 }
-  .methods article { grid-template-columns: 1fr auto; gap: 12px }
-  .methods article p { grid-column: 1 / -1; grid-row: 2 }
-  .actions { flex-wrap: wrap }
-  .actions details[open] { width: 100% }
-  footer { flex-wrap: wrap; gap: 6px }
 }
-@media (max-width: 680px) {
-  body { font-size: 15px }
-  .bar { min-height: 58px }
-  .brand { font-size: 16px; gap: 10px; line-height: 1.2 }
-  .brand i { transform: scale(.8) }
-  .mode { font-size: 12px; text-align: right }
-  .mode::before { display: none }
-  .steps { gap: 0; justify-content: space-between }
-  .steps a { font-size: 14px; padding: 11px 1px 9px }
-  .steps b { display: none }
-  main { padding-block: 24px }
-  .intro { font-size: 16px; margin-bottom: 18px }
-  .label { font-size: 11px; letter-spacing: .8px; text-wrap: balance }
-  .label span { margin: 0 2px }
-  .compare, .practice { grid-template-columns: 1fr }
-  .compare article, .practice > *, .methods article, .methods details { padding: 18px }
-  .wording { border: 0; border-top: 1px solid var(--warning-line); border-radius: 0 }
-  .ledger, .wording blockquote { margin-top: 14px }
-  .date { margin-top: 5px }
-  .aside, .actions, .outcome { flex-direction: column; align-items: stretch }
-  .aside, .outcome { padding: 15px 18px; gap: 5px }
-  .actions { margin-top: 20px }
-  .primary { justify-content: center; text-align: center }
-  .methods article { display: flex; flex-direction: column; align-items: flex-start }
-  .trace time { display: block; float: none }
+@media (max-width: 620px) {
+  header .wrap { gap: 4px }
+  .brand { font-size: 17px }
+  .lead { font-size: 16px; margin-bottom: 18px }
+  nav { grid-template-columns: 1fr; gap: 5px; margin: 14px 0 19px }
+  nav a { padding: 8px 12px; min-height: 40px }
+  th, td { font-size: 14px }
+  td small, thead th { font-size: 12px }
+  .panel { padding: 15px }
+  h2, legend { font-size: 19px }
+  .pair { gap: 14px }
+  .options label { font-size: 15px }
+  .quote { padding: 14px }
+  th:first-child { width: 32% }
+  .muted { font-size: 13px }
+  .outcome { flex-direction: column; align-items: stretch; padding: 15px; gap: 5px }
   .cases summary { grid-template-columns: 1fr 18px; padding: 15px }
-  .cases summary .status { grid-column: 1; grid-row: 3 }
-  .cases summary::before { grid-column: 2; grid-row: 1 / 4 }
+  .cases summary .status { grid-column: 1; grid-row: 3; width: fit-content }
+  .cases summary::after { grid-column: 2; grid-row: 1 / 4 }
   .detail { padding: 0 15px 20px }
-  table { font-size: 13px; overflow-wrap: anywhere }
-  th, td { padding: 6px 3px }
-  th:first-child { width: 33% }
-  blockquote { font-size: 17px }
+  .detail th, .detail td { font-size: 13px; padding: 6px 3px }
+  .detail th:first-child { width: 33% }
 }
 @media print {
-  :root { color-scheme: light; --line: #aaa }
+  :root { color-scheme: light; --edge: #aaa }
   body, body * { background: transparent !important; color: black !important; box-shadow: none !important }
-  header, nav, .actions > a, button { display: none !important }
-  section[hidden], details > * { display: block !important }
-  section { break-before: page }
-  section:first-of-type { break-before: auto }
+  header, nav, button, .lots, .role, .exercise, .controls, #ledger { display: none !important }
+  .review[hidden], .quote[hidden], .ai[hidden], details > * { display: block !important }
+  .review, #results { break-before: page }
+  .review:first-of-type { break-before: auto }
   .cases details { break-inside: avoid }
 }
 </style>
 </head>
 <body>
 <header>
-  <div class="wrap bar">
-    <a class="brand" href="#evidence"><i aria-hidden="true"></i>Tender Amendment Reviewer</a>
-    <span class="mode">Interactive demo</span>
+  <div class="wrap">
+    <div class="brand"><i aria-hidden="true"></i>Tender Amendment Reviewer</div>
+    <div class="muted">Practice demo · Three real updates</div>
   </div>
 </header>
-<nav aria-label="Walkthrough chapters">
-  <div class="wrap steps">
-    <a href="#evidence"><b>01</b> Evidence</a>
-    <a href="#investigation"><b>02</b> AI review</a>
-    <a href="#decision"><b>03</b> Decision</a>
-    <a href="#results"><b>04</b> Results</a>
-  </div>
-</nav>
 <main class="wrap">
-  <noscript>Read the four chapters in order. Enable JavaScript to try the practice decision.</noscript>
-  <section id="evidence" aria-labelledby="evidence-title">
-    <p class="label">TED 34468-2025 <span>/</span> LOT-0001 <span>/</span> Published 17 Jan 2025</p>
-    <h1 tabindex="-1" id="evidence-title">Which submission date should we use?</h1>
-    <p class="intro">Your bid team is updating its calendar. One amendment gives two different answers.</p>
-    <div class="sheet">
-      <div class="compare">
-        <article>
-          <div class="label">Submission field</div>
-          <time class="date" datetime="2025-01-30T12:00:00+01:00">30 Jan 2025</time>
-          <p>12:00 CET · Same in both notices</p>
-          <dl class="ledger">
-            <div><dt>Original notice</dt><dd>30 Jan 2025</dd></div>
-            <div><dt>Amendment</dt><dd>30 Jan 2025</dd></div>
-          </dl>
-        </article>
-        <article class="wording">
-          <div class="label">Buyer’s change description</div>
-          <time class="date" datetime="2025-02-27T12:00:00+01:00">27 Feb 2025</time>
-          <p>12:00 CET · Four weeks later</p>
-          <blockquote>The Deadline for receipt of tenders has been extended by 4 weeks (from 30/01/2025 to <mark>27/02/2025, 12:00:00 CET</mark>)</blockquote>
-        </article>
-      </div>
-      <div class="aside"><strong>Questions deadline</strong><span>9 Jan 2025 at 23:59:59 CET. The buyer explicitly left this date unchanged.</span></div>
-    </div>
-    <div class="actions">
-      <details class="proof">
-        <summary>Inspect the source notices</summary>
-        <p>Full TED XML · LOT-0001 · Submission and question fields from both notices. The buyer’s complete change description reads</p>
-        <blockquote>The Deadline for receipt of tenders has been extended by 4 weeks (from 30/01/2025 to 27/02/2025, 12:00:00 CET) - The tender opening date is now foreseen on 28/02/2025 - NO change to Deadline for requesting additional information</blockquote>
-        <p>28 February is the opening date. Keep it separate from submission.</p>
-        <div class="sources">
-          <a target="_blank" rel="noopener" href="https://ted.europa.eu/en/notice/751779-2024/xml">Original 751779-2024 ↗</a>
-          <a target="_blank" rel="noopener" href="https://ted.europa.eu/en/notice/34468-2025/xml">Amendment 34468-2025 ↗</a>
+  <nav aria-label="Choose a case">
+    <a href="#extension"><span>01</span> A later deadline</a>
+    <a href="#evidence"><span>02</span> Conflicting dates</a>
+    <a href="#lot-3"><span>03</span> One part changes</a>
+  </nav>
+  <noscript>Read the cases and recorded results below. Enable JavaScript to try decisions and keep a practice log.</noscript>
+
+  <section class="review" id="extension" data-lot="LOT-0001" data-label="A later deadline" aria-labelledby="extension-title">
+    <div class="tag">Case 01 / 03 &nbsp; · &nbsp; Lot 1</div>
+    <h1 id="extension-title" tabindex="-1">Can the team use two more weeks?</h1>
+    <p class="lead">You are preparing an offer for a public contract. The buyer has published a new version of the invitation to bid. Your team wants to know which dates to put in its plan.</p>
+    <div class="pair">
+      <div class="panel proof">
+        <h2>Compare the two notices</h2>
+        <table aria-label="Deadlines for Lot 1">
+          <thead><tr><th scope="col">Due in 2025</th><th scope="col">Original</th><th scope="col">Update</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Bids</th><td><time datetime="2025-01-15T12:00:00+01:00">15 Jan <small>12:00 CET</small></time></td><td class="changed"><time datetime="2025-01-29T12:00:00+01:00">29 Jan <small>12:00 CET</small></time></td></tr>
+            <tr><th scope="row">Questions</th><td>Missing</td><td>Missing</td></tr>
+          </tbody>
+        </table>
+        <button class="reveal action" hidden>Read the buyer’s update →</button>
+        <div class="quote">
+          <h3 tabindex="-1">Buyer’s update for Lot 1</h3>
+          <blockquote>The Submission Deadline will be extended from 15th January to <mark>29th January 2025</mark>.</blockquote>
         </div>
-      </details>
-      <a class="primary" href="#investigation">See the AI review <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
-
-  <section id="investigation" aria-labelledby="ai-title">
-    <p class="label">TED 34468-2025 <span>/</span> LOT-0001 <span>/</span> Recorded local runs</p>
-    <h1 tabindex="-1" id="ai-title">What did the AI catch?</h1>
-    <p class="intro">Comparing date fields alone misses the extension. We tested two approaches on this known example.</p>
-    <div class="sheet methods">
-      <article id="direct">
-        <div><div class="label">First run</div><h2>AI assesses the dates</h2></div>
-        <p>The model reported a change that disagreed with the date fields. Validation stopped the review before either finding was accepted.</p>
-        <strong class="status caution">Stopped</strong>
-      </article>
-      <article id="wording">
-        <div><div class="label">Second run</div><h2>AI reads the wording</h2></div>
-        <p>Python compared the dates. The model found the four-week extension in the text. Together they flagged submission for confirmation and left questions unchanged.</p>
-        <strong class="status">Possible conflict</strong>
-      </article>
-      <details class="proof">
-        <summary>Follow the six lookups in the second run</summary>
-        <ol class="trace">
-          <li>Inspect the linked notices and LOT-0001.</li>
-          <li>Original submission <time datetime="2025-01-30T12:00:00+01:00">30 Jan 2025 · 12:00 CET</time></li>
-          <li>Original questions <time datetime="2025-01-09T23:59:59+01:00">9 Jan 2025 · 23:59:59 CET</time></li>
-          <li>Amended submission <time datetime="2025-01-30T12:00:00+01:00">30 Jan 2025 · 12:00 CET</time></li>
-          <li>Amended questions <time datetime="2025-01-09T23:59:59+01:00">9 Jan 2025 · 23:59:59 CET</time></li>
-          <li>Read the <a href="#evidence">change description</a>. The model selected two passages.</li>
-        </ol>
-        <blockquote>The Deadline for receipt of tenders has been extended by 4 weeks (from 30/01/2025 to 27/02/2025, 12:00:00 CET)</blockquote>
-        <blockquote>NO change to Deadline for requesting additional information</blockquote>
-        <p>Both recordings used Qwen3-4B-Instruct-2507 locally. Each made seven model requests, including the final response. The separate scripted replay uses hand-written tool choices and findings. Neither recording comes from that replay.</p>
-      </details>
-    </div>
-    <div class="actions">
-      <a href="#evidence">← Check the dates</a>
-      <a class="primary" href="#decision">Make a decision <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
-
-  <section id="decision" aria-labelledby="decision-title">
-    <p class="label">TED 34468-2025 <span>/</span> LOT-0001 <span>/</span> Practice only</p>
-    <h1 tabindex="-1" id="decision-title">What would you record?</h1>
-    <p class="intro">The field says 30 January. The text says 27 February. You have only these two notices to go on.</p>
-    <div class="sheet practice">
-      <fieldset id="choices">
-        <legend>Submission deadline</legend>
-        <label><input type="radio" name="choice" value="check" checked> Needs confirmation</label>
-        <label><input type="radio" name="choice" value="change"> Change confirmed</label>
-        <label><input type="radio" name="choice" value="same"> No change</label>
-      </fieldset>
-      <div id="advice" aria-live="polite">
-        <div class="label">Review note</div>
-        <p id="reason">Ask the buyer which submission date applies before moving the bid calendar.</p>
-        <button id="record" type="button" class="primary" hidden>Record practice decision</button>
+        <div class="links">
+          <a target="_blank" rel="noopener noreferrer" href="https://ted.europa.eu/en/notice/782019-2024/xml">Original 782019-2024 ↗</a>
+          <a target="_blank" rel="noopener noreferrer" href="https://ted.europa.eu/en/notice/16365-2025/xml">Update 16365-2025 ↗</a>
+        </div>
+        <details class="ai">
+          <summary>What the recorded AI review found</summary>
+          <p>The recorded model identified the extension to 29 January. It gave no answer for questions because the dates were missing. The date comparison alone also found this extension.</p>
+        </details>
       </div>
-      <div id="history" hidden>
-        <div class="label" id="history-label">Practice history</div>
-        <h2 tabindex="-1" id="receipt"></h2>
-        <p id="note"></p>
-        <button id="toggle" type="button" class="primary">Close entry</button>
-        <button id="reset" type="button">Start over</button>
+      <div class="panel reply">
+        <div class="role">
+          <div class="tag">Your role</div>
+          <h2>Review the change for your team</h2>
+          <p>First, check the submission date. Then see if the buyer also gave you more time to ask questions.</p>
+          <p class="tip" hidden>Read the buyer’s update to try a decision.</p>
+        </div>
+        <div class="exercise" hidden>
+          <div class="tag">Your call · Practice only</div>
+          <fieldset>
+            <legend tabindex="-1">What would you tell the team?</legend>
+            <div class="options">
+              <label><input type="radio" name="extension"><span>Move both deadlines to 29 January.</span></label>
+              <label><input type="radio" name="extension" data-supported><span>Use 29 January for bids. Check the question deadline separately.</span></label>
+              <label><input type="radio" name="extension"><span>Stick to 15 January for bids.</span></label>
+            </div>
+          </fieldset>
+          <div class="feedback" role="status">
+            <strong></strong>
+            <div>
+              <p hidden>Neither notice gives a deadline for questions. Moving it to 29 January would be a guess.</p>
+              <p hidden>The new bid date appears in both the updated field and the buyer’s note. Neither notice gives a question deadline.</p>
+              <p hidden>The old date appears only in the original field and as the starting date in the note. The update explicitly extends it.</p>
+            </div>
+          </div>
+          <button class="save action" hidden>Add to practice log</button>
+        </div>
+        <div class="receipt" hidden>
+          <div class="tag">Practice log · Lot 1</div>
+          <h2 tabindex="-1">Change confirmed · Bids</h2>
+          <p class="entry"></p>
+          <p class="reason"></p>
+          <div class="controls">
+            <button class="again">Try again</button>
+            <a class="action" href="#evidence">Try conflicting dates →</a>
+          </div>
+        </div>
       </div>
     </div>
-    <p class="small">This exercise lets you record “Needs confirmation” in the open page. Reloading clears the entry. The local application can save any of the three decisions against the exact notice files and lot. Neither changes your calendar.</p>
-    <details class="proof">
-      <summary>Save and reopen a decision in the local application</summary>
-      <p>From the extracted reviewer folder, run <code>python tender.py sample --record</code>. Enter initials, choose Submission and Needs confirmation, add your follow-up and confirm with <code>y</code>.</p>
-      <p>Run <code>python tender.py sample</code> to reopen the entry. The application stores practice decisions in a separate SQLite database by default.</p>
-    </details>
-    <div class="actions">
-      <a href="#investigation">← Review the findings</a>
-      <a class="primary" href="#results">Check four more tenders <span aria-hidden="true">→</span></a>
+  </section>
+
+  <section class="review" id="evidence" data-lot="LOT-0001" data-label="Conflicting dates" aria-labelledby="evidence-title">
+    <div class="tag">Case 02 / 03 &nbsp; · &nbsp; Lot 1</div>
+    <h1 id="evidence-title" tabindex="-1">Can you rely on the extension?</h1>
+    <p class="lead">Your firm is bidding to study an offshore wind farm. A colleague checked the date fields and sees no change. Before the team finalizes its schedule, check what the buyer wrote.</p>
+    <div class="pair">
+      <div class="panel proof">
+        <h2>Compare the two notices</h2>
+        <table aria-label="Deadlines for Lot 1">
+          <thead><tr><th scope="col">Due in 2025</th><th scope="col">Original</th><th scope="col">Update</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Bids</th><td><time datetime="2025-01-30T12:00:00+01:00">30 Jan <small>12:00 CET</small></time></td><td><time datetime="2025-01-30T12:00:00+01:00">30 Jan <small>12:00 CET</small></time></td></tr>
+            <tr><th scope="row">Questions</th><td><time datetime="2025-01-09T23:59:59+01:00">9 Jan <small>23:59:59 CET</small></time></td><td><time datetime="2025-01-09T23:59:59+01:00">9 Jan <small>23:59:59 CET</small></time></td></tr>
+          </tbody>
+        </table>
+        <button class="reveal action" hidden>Read the buyer’s update →</button>
+        <div class="quote" id="buyer-note">
+          <h3 tabindex="-1">Buyer’s update for Lot 1</h3>
+          <blockquote>The Deadline for receipt of tenders has been extended by 4 weeks (from 30/01/2025 to <mark>27/02/2025</mark>, 12:00:00 CET) - The tender opening date is now foreseen on 28/02/2025 - NO change to Deadline for requesting additional information</blockquote>
+        </div>
+        <div class="links">
+          <a target="_blank" rel="noopener noreferrer" href="https://ted.europa.eu/en/notice/751779-2024/xml">Original 751779-2024 ↗</a>
+          <a target="_blank" rel="noopener noreferrer" href="https://ted.europa.eu/en/notice/34468-2025/xml">Update 34468-2025 ↗</a>
+        </div>
+        <details class="ai" id="investigation">
+          <summary>What the recorded AI review found</summary>
+          <p>Recorded local runs on this example</p>
+          <article id="direct">
+            <h3>First run · AI assesses the dates</h3>
+            <strong class="status caution">Stopped</strong>
+            <p>The model reported a change that disagreed with the date fields. Validation stopped the review before either finding was accepted.</p>
+          </article>
+          <article id="wording">
+            <h3>Second run · AI reads the wording</h3>
+            <strong class="status">Possible conflict</strong>
+            <p>Python compared the dates. The model found the four-week extension in the text. Together they flagged submission for confirmation and left questions unchanged.</p>
+          </article>
+          <details>
+            <summary>Follow the six lookups in the second run</summary>
+            <ol class="trace">
+              <li>Inspect the linked notices and LOT-0001.</li>
+              <li>Original submission <time datetime="2025-01-30T12:00:00+01:00">30 Jan 2025 · 12:00 CET</time></li>
+              <li>Original questions <time datetime="2025-01-09T23:59:59+01:00">9 Jan 2025 · 23:59:59 CET</time></li>
+              <li>Amended submission <time datetime="2025-01-30T12:00:00+01:00">30 Jan 2025 · 12:00 CET</time></li>
+              <li>Amended questions <time datetime="2025-01-09T23:59:59+01:00">9 Jan 2025 · 23:59:59 CET</time></li>
+              <li>Read the <a href="#buyer-note">change description</a>. The model selected two passages.</li>
+            </ol>
+            <blockquote>The Deadline for receipt of tenders has been extended by 4 weeks (from 30/01/2025 to 27/02/2025, 12:00:00 CET)</blockquote>
+            <blockquote>NO change to Deadline for requesting additional information</blockquote>
+            <p>Both recordings used Qwen3-4B-Instruct-2507 locally. Each made seven model requests, including the final response. The separate scripted replay uses hand-written tool choices and findings. Neither recording comes from that replay.</p>
+          </details>
+        </details>
+      </div>
+      <div class="panel reply" id="decision">
+        <div class="role">
+          <div class="tag">Your role</div>
+          <h2>Review the change for your team</h2>
+          <p>See if the dates alone tell the full story. Keep the date when the buyer opens bids separate from the date when you must submit yours.</p>
+          <p class="tip" hidden>Read the buyer’s update to try a decision.</p>
+        </div>
+        <div class="exercise" hidden>
+          <div class="tag">Your call · Practice only</div>
+          <fieldset>
+            <legend tabindex="-1">How would you plan the work?</legend>
+            <div class="options">
+              <label><input type="radio" name="evidence"><span>Treat 27 February as confirmed.</span></label>
+              <label><input type="radio" name="evidence"><span>Wait until bids open on 28 February.</span></label>
+              <label><input type="radio" name="evidence" data-supported><span>Keep aiming for 30 January and ask the buyer to confirm 27 February.</span></label>
+            </div>
+          </fieldset>
+          <div class="feedback" role="status">
+            <strong></strong>
+            <div>
+              <p hidden>The note gives 27 February, but the updated field still says 30 January. Waiting for February could put the bid at risk.</p>
+              <p hidden>28 February is when the buyer expects to open the bids. The team needs the submission deadline.</p>
+              <p hidden>The buyer’s note and date field disagree. Record the conflict and get confirmation. The question deadline stayed at 9 January.</p>
+            </div>
+          </div>
+          <button class="save action" hidden>Add to practice log</button>
+        </div>
+        <div class="receipt" hidden>
+          <div class="tag">Practice log · Lot 1</div>
+          <h2 tabindex="-1">Needs confirmation · Bids</h2>
+          <p class="entry"></p>
+          <p class="reason"></p>
+          <div class="controls">
+            <button class="again">Try again</button>
+            <a class="action" href="#lot-3">Try the lot comparison →</a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="results" aria-labelledby="results-title">
-    <p class="label">Four held-out reviews <span>/</span> Recorded local AI</p>
-    <h1 tabindex="-1" id="results-title">Which alerts reached reviewers?</h1>
+  <section class="review" id="lot-3" data-lot="LOT-0003" data-label="Lot 3" aria-labelledby="lot-3-title">
+    <div class="tag">Case 03 / 03 &nbsp; · &nbsp; Lot 3</div>
+    <h1 id="lot-3-title" tabindex="-1">Does the update apply to your bid?</h1>
+    <p class="lead">A buyer splits one contract into parts called lots. Your company is looking at Lot 3, for plastic containers, and Lot 1. Switch between them to see which instructions each team receives.</p>
+    <div class="lots" role="group" aria-label="Contract part">
+      <a href="#lot-3">Lot 3</a>
+      <a href="#lot-1">Lot 1</a>
+    </div>
+    <div class="pair">
+      <div class="panel proof">
+        <h2>Compare the two notices</h2>
+        <table aria-label="Deadlines for Lot 3">
+          <thead><tr><th scope="col">Due in 2025</th><th scope="col">Original</th><th scope="col">Update</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Bids</th><td><time datetime="2025-03-14T11:00:00+01:00">14 Mar <small>11:00 CET</small></time></td><td><time datetime="2025-03-14T11:00:00+01:00">14 Mar <small>11:00 CET</small></time></td></tr>
+            <tr><th scope="row">Questions</th><td><time datetime="2025-02-21T16:00:00+01:00">21 Feb <small>16:00 CET</small></time></td><td><time datetime="2025-02-21T16:00:00+01:00">21 Feb <small>16:00 CET</small></time></td></tr>
+          </tbody>
+        </table>
+        <button class="reveal action" hidden>Read the buyer’s update →</button>
+        <div class="quote">
+          <h3 tabindex="-1">Buyer’s update for Lot 3</h3>
+          <blockquote>The ANNEX II + III: TECHNICAL SPECIFICATIONS + TECHNICAL OFFER for <mark>Lot 3 - Plastic containers</mark> is modified.</blockquote>
+        </div>
+        <div class="links">
+          <a target="_blank" rel="noopener noreferrer" href="https://ted.europa.eu/en/notice/17175-2025/xml">Original 17175-2025 ↗</a>
+          <a target="_blank" rel="noopener noreferrer" href="https://ted.europa.eu/en/notice/138130-2025/xml">Update 138130-2025 ↗</a>
+        </div>
+        <details class="ai">
+          <summary>What the recorded AI review found</summary>
+          <p>The first AI attempt stopped. The second claimed that both deadlines were unchanged using a quote about specifications. The app’s later evidence check withheld those claims in a replay. The attachment itself still needs review.</p>
+        </details>
+      </div>
+      <div class="panel reply">
+        <div class="role">
+          <div class="tag">Your role</div>
+          <h2>Review the change for your team</h2>
+          <p>Look beyond the dates. Find out which part of the contract the buyer is talking about and what you still need to obtain.</p>
+          <p class="tip" hidden>Read the buyer’s update to try a decision.</p>
+        </div>
+        <div class="exercise" hidden>
+          <div class="tag">Your call · Practice only</div>
+          <fieldset>
+            <legend tabindex="-1">What does the Lot 3 team need?</legend>
+            <div class="options">
+              <label><input type="radio" name="lot-3" data-supported><span>Get the revised specifications before finalizing the offer.</span></label>
+              <label><input type="radio" name="lot-3"><span>Assume the requirements are unchanged because the dates match.</span></label>
+              <label><input type="radio" name="lot-3"><span>Apply the change to every lot.</span></label>
+            </div>
+          </fieldset>
+          <div class="feedback" role="status">
+            <strong></strong>
+            <div>
+              <p hidden>The buyer changed a technical attachment for Lot 3. The notice does not include its contents. Only the revised document can tell the team what to change.</p>
+              <p hidden>Matching date fields say nothing about the product specifications. The buyer says an attachment changed.</p>
+              <p hidden>The notice identifies only Lot 3. Switch to Lot 1 to see what carries over.</p>
+            </div>
+          </div>
+          <button class="save action" hidden>Add to practice log</button>
+        </div>
+        <div class="receipt" hidden>
+          <div class="tag">Practice log · Lot 3</div>
+          <h2 tabindex="-1">Follow-up · Lot 3</h2>
+          <p class="entry"></p>
+          <p class="reason"></p>
+          <div class="controls">
+            <button class="again">Try again</button>
+            <a class="action" href="#lot-1">Compare Lot 1 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="review" id="lot-1" data-lot="LOT-0001" data-label="Lot 1" aria-labelledby="lot-1-title">
+    <div class="tag">Case 03 / 03 &nbsp; · &nbsp; Lot 1</div>
+    <h1 id="lot-1-title" tabindex="-1">Does the update apply to your bid?</h1>
+    <p class="lead">The same buyer, the same notices, a different part of the contract. Check what the update says about Lot 1 before passing along the instructions for plastic containers.</p>
+    <div class="lots" role="group" aria-label="Contract part">
+      <a href="#lot-3">Lot 3</a>
+      <a href="#lot-1">Lot 1</a>
+    </div>
+    <div class="pair">
+      <div class="panel proof">
+        <h2>Compare the two notices</h2>
+        <table aria-label="Deadlines for Lot 1">
+          <thead><tr><th scope="col">Due in 2025</th><th scope="col">Original</th><th scope="col">Update</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Bids</th><td><time datetime="2025-03-14T11:00:00+01:00">14 Mar <small>11:00 CET</small></time></td><td><time datetime="2025-03-14T11:00:00+01:00">14 Mar <small>11:00 CET</small></time></td></tr>
+            <tr><th scope="row">Questions</th><td><time datetime="2025-02-21T16:00:00+01:00">21 Feb <small>16:00 CET</small></time></td><td><time datetime="2025-02-21T16:00:00+01:00">21 Feb <small>16:00 CET</small></time></td></tr>
+          </tbody>
+        </table>
+        <button class="reveal action" hidden>Read the buyer’s update →</button>
+        <div class="quote">
+          <h3 tabindex="-1">Buyer’s update for Lot 1</h3>
+          <p>No English change description names Lot 1. Check the full notice for anything that could affect your offer.</p>
+        </div>
+        <div class="links">
+          <a target="_blank" rel="noopener noreferrer" href="https://ted.europa.eu/en/notice/17175-2025/xml">Original 17175-2025 ↗</a>
+          <a target="_blank" rel="noopener noreferrer" href="https://ted.europa.eu/en/notice/138130-2025/xml">Update 138130-2025 ↗</a>
+        </div>
+        <details class="ai">
+          <summary>What the recorded AI review found</summary>
+          <p>The recorded model made no claims about either deadline. The tool found no English change description that named Lot 1.</p>
+        </details>
+      </div>
+      <div class="panel reply">
+        <div class="role">
+          <div class="tag">Your role</div>
+          <h2>Review the change for your team</h2>
+          <p>A lot is one part of a contract. Check whether the buyer specifically linked the change to this part.</p>
+          <p class="tip" hidden>Read the buyer’s update to try a decision.</p>
+        </div>
+        <div class="exercise" hidden>
+          <div class="tag">Your call · Practice only</div>
+          <fieldset>
+            <legend tabindex="-1">What should the Lot 1 team do?</legend>
+            <div class="options">
+              <label><input type="radio" name="lot-1"><span>Apply the new plastic container requirements to Lot 1.</span></label>
+              <label><input type="radio" name="lot-1" data-supported><span>Keep the Lot 3 change separate and check the full notice for Lot 1.</span></label>
+              <label><input type="radio" name="lot-1"><span>Assume nothing else has changed.</span></label>
+            </div>
+          </fieldset>
+          <div class="feedback" role="status">
+            <strong></strong>
+            <div>
+              <p hidden>The change in the attachment identifies Lot 3 only. It gives you no basis for applying the same change to Lot 1.</p>
+              <p hidden>The reviewer found no English change description for Lot 1. That keeps the other lot’s instructions separate. You still need to check the full notice.</p>
+              <p hidden>The absence of a matching passage does not establish that nothing has changed. Check the full notice.</p>
+            </div>
+          </div>
+          <button class="save action" hidden>Add to practice log</button>
+        </div>
+        <div class="receipt" hidden>
+          <div class="tag">Practice log · Lot 1</div>
+          <h2 tabindex="-1">Follow-up · Lot 1</h2>
+          <p class="entry"></p>
+          <p class="reason"></p>
+          <div class="controls">
+            <button class="again">Try again</button>
+            <a class="action" href="#extension">Return to case 1 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ledger" hidden>
+    <h2>Practice log</h2>
+    <div></div>
+  </section>
+  <details id="results">
+    <summary>See how the AI performed on four other tenders</summary>
+    <p class="tag">Recorded local AI · Four separate reviews</p>
+    <h2>Which alerts reached reviewers?</h2>
     <div class="outcome">
       <strong>1 <em>of</em> 3</strong>
       <p>The model found all three extensions supported by the text. The application displayed one as a change alert. Its wording check sent two valid alerts and two unsupported claims to manual review.</p>
@@ -406,66 +603,133 @@ opening date 20/10/2025 at 16h30</blockquote>
       <p>“Insufficient evidence” means the model made no claim. “Manual review” means the application withheld a claim. “Expected” is the independent target for what the wording supports. A field change still needs attention even if the wording explains nothing.</p>
       <p>This small test cannot establish reliability on new tenders. Read the source text and check both fields before acting.</p>
     </details>
-    <div class="actions">
-      <a href="#decision">← Practice decision</a>
-      <a class="primary" href="#evidence">Return to the first review <span aria-hidden="true">↑</span></a>
-    </div>
-  </section>
+  </details>
+  <details id="local">
+    <summary>Save and reopen a decision in the local application</summary>
+    <p>From the extracted folder, run <code>python tender.py sample --record</code> for the wind farm example. Enter initials, choose Submission and Needs confirmation, add your follow-up and confirm with <code>y</code>.</p>
+    <p>Run <code>python tender.py sample</code> to reopen the entry. The local app saves decisions about bid and question deadlines for the exact files and lot. The browser exercises also let you practice following up on missing information.</p>
+  </details>
 </main>
 <footer class="wrap">
-  <span>TED · Publications Office of the European Union · <a target="_blank" rel="noopener" href="https://ted.europa.eu/en/legal-notice">Reuse terms ↗</a></span>
-  <span>No live AI. Only external links require a connection.</span>
+  <span>Practice notes clear on reload. No calendar changes or live AI calls.</span>
+  <span>TED · Publications Office of the European Union · <a target="_blank" rel="noopener noreferrer" href="https://ted.europa.eu/en/legal-notice">Reuse terms ↗</a></span>
 </footer>
 <script>
-const byId = id => document.getElementById(id);
-const chapters = Array.from(document.querySelectorAll("main > section"));
+const reviews = Array.from(document.querySelectorAll(".review"));
+const ledger = document.getElementById("ledger");
+const results = document.getElementById("results");
 
-function navigate() {
-  const active = chapters.find(section => "#" + section.id === location.hash) || chapters[0];
-  chapters.forEach(section => { section.hidden = section !== active; });
-  for (const link of document.querySelectorAll("nav a")) {
-    if (link.hash === "#" + active.id) link.setAttribute("aria-current", "step");
+function focusOn(element) {
+  element.focus({preventScroll: true});
+  const rect = element.getBoundingClientRect();
+  if (rect.top < 0 || rect.bottom > innerHeight - 80) {
+    element.scrollIntoView({block: "center"});
+  }
+}
+
+// Each lot owns its own controls and entry. No decision leaves this page.
+function prepare(review) {
+  const find = selector => review.querySelector(selector);
+  const reveal = find(".reveal");
+  const options = find(".options");
+  const feedback = find(".feedback strong");
+  const explanations = Array.from(review.querySelectorAll(".feedback p"));
+  const save = find(".save");
+  const receipt = find(".receipt");
+  const exercise = find(".exercise");
+  const logLink = document.createElement("a");
+  logLink.href = "#" + review.id;
+  logLink.textContent = review.dataset.label;
+  logLink.addEventListener("click", event => {
+    event.preventDefault();
+    if (location.hash !== logLink.hash) history.pushState(null, "", logLink.hash);
+    showReview(review);
+    focusOn(receipt.querySelector("h2"));
+  });
+
+  reveal.hidden = false;
+  find(".tip").hidden = false;
+  find(".quote").hidden = true;
+  find(".ai").hidden = true;
+
+  reveal.addEventListener("click", () => {
+    reveal.hidden = true;
+    find(".role").hidden = true;
+    find(".quote").hidden = false;
+    find(".ai").hidden = false;
+    exercise.hidden = false;
+    focusOn(find(".quote h3"));
+  });
+
+  const choices = Array.from(options.querySelectorAll("input"));
+  function updateChoice() {
+    const index = choices.findIndex(choice => choice.checked);
+    const supported = index >= 0 && choices[index].hasAttribute("data-supported");
+    explanations.forEach((note, i) => { note.hidden = i !== index; });
+    feedback.textContent = index < 0 ? "" : supported ? "Supported by the evidence" : "Check that choice again";
+    feedback.classList.toggle("good", supported);
+    save.hidden = !supported;
+  }
+  options.addEventListener("change", updateChoice);
+
+  save.addEventListener("click", () => {
+    const selected = find("input[data-supported]:checked");
+    if (!selected) return;
+    find(".entry").textContent = selected.nextElementSibling.textContent;
+    find(".reason").textContent = explanations[choices.indexOf(selected)].textContent;
+    exercise.hidden = true;
+    receipt.hidden = false;
+    ledger.querySelector("div").append(logLink);
+    ledger.hidden = false;
+    focusOn(receipt.querySelector("h2"));
+  });
+
+  find(".again").addEventListener("click", () => {
+    logLink.remove();
+    ledger.hidden = !ledger.querySelector("a");
+    choices.forEach(choice => { choice.checked = false; });
+    updateChoice();
+    receipt.hidden = true;
+    exercise.hidden = false;
+    focusOn(find("legend"));
+  });
+}
+
+function showReview(active) {
+  for (const review of reviews) review.hidden = review !== active;
+  for (const link of document.querySelectorAll("nav a, .lots a")) {
+    const current = link.hash === "#" + active.id ||
+      (active.id === "lot-1" && link.matches("nav a") && link.hash === "#lot-3");
+    if (current) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
   }
-  if (location.hash) active.querySelector("h1").focus({preventScroll: true});
-  window.scrollTo(0, 0);
 }
+
+function navigate() {
+  const target = document.getElementById(location.hash.slice(1));
+  const active = target?.closest(".review") || reviews[0];
+  showReview(active);
+  if (target && results.contains(target)) {
+    results.open = true;
+    if (target.matches("details")) target.open = true;
+    target.scrollIntoView();
+    return;
+  }
+  // Existing links to the investigation and decision open the conflict exercise.
+  if (target && active.contains(target) && target !== active) {
+    const reveal = active.querySelector(".reveal");
+    if (!reveal.hidden) reveal.click();
+    if (target.matches("details")) target.open = true;
+    target.scrollIntoView();
+    return;
+  }
+  window.scrollTo(0, 0);
+  if (target) active.querySelector("h1").focus({preventScroll: true});
+}
+
+reviews.forEach(prepare);
 window.addEventListener("hashchange", navigate);
 navigate();
-
-// This exercise uses fixed text and keeps no persistent history.
-const notes = {
-  check: byId("reason").textContent,
-  change: "The text reports an extension, but the deadline field still says 30 January. Ask for confirmation before treating the change as final.",
-  same: "Matching fields miss the four-week extension in the text. Ask for confirmation before keeping the old date."
-};
-function advise() {
-  const value = document.querySelector("input[name=choice]:checked").value;
-  byId("reason").textContent = notes[value];
-  byId("record").hidden = value !== "check";
-}
-byId("choices").addEventListener("change", advise);
-advise();
-
-function showEntry(open) {
-  byId("receipt").textContent = open ? "Submission · Needs confirmation" : "Practice entry closed";
-  byId("note").hidden = !open;
-  byId("toggle").textContent = open ? "Close entry" : "Reopen entry";
-  byId("receipt").focus();
-}
-byId("record").onclick = () => {
-  byId("choices").hidden = byId("advice").hidden = true;
-  byId("history").hidden = false;
-  byId("note").textContent = notes.check;
-  showEntry(true);
-};
-byId("toggle").onclick = () => showEntry(byId("note").hidden);
-byId("reset").onclick = () => {
-  byId("history").hidden = true;
-  byId("choices").hidden = byId("advice").hidden = false;
-  byId("note").textContent = "";
-  document.querySelector("input:checked").focus();
-};
 </script>
 </body>
 </html>
